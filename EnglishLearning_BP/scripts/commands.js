@@ -86,7 +86,6 @@ export function showHelp(player) {
   reply(player, "§e§l📘 English Learning 命令§r");
   reply(player, "§a───────────────────────§r");
   reply(player, "§b/eng:words §7— 查看自己的单词图鉴§r");
-  reply(player, "§b/eng:album §7— 同 /eng:words§r");
   reply(player, "§b/eng:progress [玩家] §7— 查看学习进度与当前任务，支持离线玩家（需管理员）§r");
   reply(player, "§b/eng:commands §7— 显示本命令列表§r");
 }
@@ -143,16 +142,6 @@ export function registerCommands(registry) {
   registry.registerCommand(
     {
       name: "eng:words",
-      description: "Show the English word album / 查看英语图鉴",
-      permissionLevel: CommandPermissionLevel.Any,
-      cheatsRequired: false,
-    },
-    makeCallback((player) => showAlbum(player))
-  );
-
-  registry.registerCommand(
-    {
-      name: "eng:album",
       description: "Show the English word album / 查看英语图鉴",
       permissionLevel: CommandPermissionLevel.Any,
       cheatsRequired: false,

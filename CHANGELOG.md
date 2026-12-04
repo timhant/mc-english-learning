@@ -1,5 +1,14 @@
 # Changelog | 更新日志
 
+## v3.3.1 (2026-12-04)
+
+### Removed
+- 删除重复命令 `/eng:album`。它与 `/eng:words` 调用同一函数，旧版 `/album` 聊天命令已无法使用，保留没有实际兼容价值
+
+### Changed
+- 命令列表、README 与 `npm test` 同步移除 `/eng:album`
+- 版本升级到 3.3.1
+
 ## v3.3.0 (2026-12-04)
 
 ### Added

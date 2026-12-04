@@ -231,7 +231,7 @@ const mainSource = fs.readFileSync(path.join(BP, "scripts/main.js"), "utf8");
 const registeredCommands = new Set(
   [...commandSource.matchAll(/name:\s*"(eng:[a-z_]+)"/g)].map((m) => m[1])
 );
-const expectedCommands = ["eng:words", "eng:album", "eng:progress", "eng:commands"];
+const expectedCommands = ["eng:words", "eng:progress", "eng:commands"];
 for (const name of expectedCommands) {
   if (!registeredCommands.has(name)) fail("commands", `custom command ${name} is not registered`);
 }
