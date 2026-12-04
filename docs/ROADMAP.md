@@ -1,5 +1,6 @@
 # MC English Learning — Product Roadmap
 *Created: 2026-02-23*
+*Updated: 2026-12-04 — current release v3.3.1*
 
 ## Vision | 愿景
 让我的世界成为孩子从 5 岁到 12 岁持续学习英语的伙伴。不是教育软件，是让游戏本身变成学习工具。
@@ -25,6 +26,7 @@
 - **Target**: +300-400 phrases on top of Phase 1 nouns
 - **Learning**: Do action → Hear sentence → Understand context
 - **Status**: v3.0 (done)
+- **Parent tools (v3.2-3.3)**: `/eng:progress` online and offline progress lookup, `/eng:commands` command list
 
 ### Phase 3: Situational Dialogue 情景对话（Age 10-12）
 - **Trigger**: Village trading, achievements, game events

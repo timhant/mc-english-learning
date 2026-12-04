@@ -73,6 +73,22 @@ const topEntry = changelog.match(/^## v?([0-9]+\.[0-9]+\.[0-9]+)/m);
 if (!topEntry || topEntry[1] !== PKG.version) {
   fail("docs", `CHANGELOG top entry ${topEntry ? topEntry[1] : "missing"} != ${PKG.version}`);
 }
+if (rpManifest && !readme.includes(rpManifest.header.uuid)) {
+  fail("docs", "README does not list the resource pack uuid");
+}
+const activationVersion = `[${PKG.version.split(".").join(", ")}]`;
+if (!readme.includes(activationVersion)) {
+  fail("docs", `README activation example does not use version ${activationVersion}`);
+}
+if (/Enable \*\*Beta APIs\*\*/i.test(readme)) {
+  fail("docs", "README still asks users to enable Beta APIs");
+}
+if (readme.includes("EnglishLearning_BP/config.js")) {
+  fail("docs", "README points to the removed config.js path");
+}
+if (readme.includes("/eng:album")) {
+  fail("docs", "README documents the removed /eng:album command");
+}
 
 // ---------------------------------------------------------------- vocabulary
 const blocks = new Set(Object.values(MinecraftBlockTypes));

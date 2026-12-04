@@ -130,30 +130,28 @@ Parents type `/eng:words` to check collection progress — like a Pokédex for E
    EnglishLearning_RP → resource_packs/
    ```
 
-3. Add to `world_behavior_packs.json`:
+3. Register the behavior pack in `worlds/<world_name>/world_behavior_packs.json`:
    ```json
-   { "pack_id": "a3f1d7e2-8c4b-4f6a-9d2e-1b5c8a3f7e90", "version": [3, 0, 1] }
+   [{ "pack_id": "a3f1d7e2-8c4b-4f6a-9d2e-1b5c8a3f7e90", "version": [3, 3, 1] }]
    ```
 
-4. Add to `world_resource_packs.json`:
+4. Register the resource pack in `worlds/<world_name>/world_resource_packs.json`:
    ```json
-   { "pack_id": "b4e2c8f1-7d3a-5e9b-8f1c-2a6d9b4e7f01", "version": [3, 0, 1] }
+   [{ "pack_id": "d4e5f6a7-1b2c-3d4e-5f6a-7b8c9d0e1f2a", "version": [3, 3, 1] }]
    ```
 
-5. **Enable Beta APIs / Experiments** in your world | 启用 Beta APIs 实验功能
-
-6. Restart the server | 重启服务器
+5. Restart the server. Minecraft 1.26.60+ does not require experiments for this stable Script API version | 重启服务器。1.26.60+ 不需要开启实验功能
 
 ### For Single Player | 单人游戏
 
-1. Copy both packs to your Minecraft packs directory:
+1. Copy `EnglishLearning_BP` into `behavior_packs/` and `EnglishLearning_RP` into `resource_packs/` under:
    - **Windows**: `%localappdata%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\games\com.mojang\`
    - **Android**: `/storage/emulated/0/Android/data/com.mojang.minecraftpe/files/games/com.mojang/`
    - **iOS**: `Minecraft/games/com.mojang/`
 
 2. Create/edit world → activate both behavior pack and resource pack
 
-3. Enable **Beta APIs** in Experiments
+3. Minecraft 1.26.60+ does not require experiments for this stable Script API version
 
 ---
 
@@ -213,7 +211,7 @@ EnglishLearning_RP/              # Resource Pack (audio + UI)
 
 ## ⚙️ Configuration | 配置
 
-Edit `EnglishLearning_BP/config.js`:
+Edit `EnglishLearning_BP/scripts/config.js`:
 
 | Setting | Default | Description |
 |:---|:---:|:---|
@@ -226,6 +224,21 @@ Edit `EnglishLearning_BP/config.js`:
 
 ---
 
+## ✅ Testing | 测试
+
+The repository includes a zero-dependency validation test:
+
+```bash
+npm install
+npm test
+```
+
+It validates manifest versions, vocabulary ids, phrase targets, audio definitions, command registration, and Script API events.
+
+仓库包含零依赖静态校验测试，覆盖 manifest 版本、词条 ID、短语目标、音频定义、命令注册与脚本事件 API。
+
+---
+
 ## 🛠️ Technical Details | 技术细节
 
 - **Platform**: Minecraft Bedrock Edition 1.26.60+
@@ -235,7 +248,7 @@ Edit `EnglishLearning_BP/config.js`:
 - **Triggers**: Entity proximity · Block break/place · Item switch · Player actions
 - **Display**: Custom JSON UI Override for HUD repositioning
 - **Cooldown**: Shared cooldown pool (nouns & phrases, phrases prioritized)
-- **Progress**: Dynamic Properties (survives restarts)
+- **Progress**: Dynamic Properties with an offline player name index (survives restarts)
 - **Multiplayer**: Each player has independent progress
 - **Performance**: Proximity check once per second, minimal impact
 
