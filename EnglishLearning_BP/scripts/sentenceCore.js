@@ -9,6 +9,16 @@ import { sentenceDurations } from "./sentenceDurations.js";
 const SITUATION_COOLDOWN_TICKS = 200;
 const lastShown = new Map(); // "playerId:situationId" -> tick
 
+// The phrase system reacts to some of the same events. Suppress its
+// one-line phrase when a longer situation speaks for the same event.
+const PHRASE_SUPPRESS = {
+  death: ["player_death"],
+  respawn: ["respawn"],
+  lowHealth: ["low_health"],
+  onFire: ["fire"],
+};
+const WEATHER_PHRASE = { Rain: "rain", Thunder: "thunder", Clear: "clear" };
+
 function speakerPrefix(speaker) {
   if (speaker === "You") return "§b[You] ";
   if (speaker === "Villager") return "§6[Villager] ";
@@ -65,23 +75,42 @@ export function showSituation(player, situation, matchedTarget) {
 
   if (situation.dimension && player.dimension.id !== situation.dimension) return false;
 
-  if (situation.time === "night") {
+  // `time` is a gate for interaction situations, but a trigger match for
+  // situations fired by the world clock.
+  if (situation.time !== undefined && situation.trigger !== "time") {
     let time = 0;
     try { time = world.getTimeOfDay(); } catch (e) {}
-    if (time < 12500 || time > 23500) return false;
+    const isNight = time >= 12500 && time <= 23500;
+    const isDawn = time >= 23000 || time <= 1000;
+    const isMidnight = time >= 18000 && time < 23000;
+    if (situation.time === "night" && !isNight) return false;
+    if (situation.time === "dawn" && !isDawn) return false;
+    if (situation.time === "midnight" && !isMidnight) return false;
   }
 
   if (situation.once && hasSituation(player, situation.id)) return false;
 
   const cooldownKey = player.id + ":" + situation.id;
   const last = lastShown.get(cooldownKey);
-  if (last !== undefined && system.currentTick - last < SITUATION_COOLDOWN_TICKS) return false;
+  const cooldown = situation.cooldown || SITUATION_COOLDOWN_TICKS;
+  if (last !== undefined && system.currentTick - last < cooldown) return false;
   lastShown.set(cooldownKey, system.currentTick);
 
   // Replace the matching one-line phrase and noun audio on the same event.
   if (matchedTarget && (situation.trigger === "kill" || situation.trigger === "place" || situation.trigger === "break")) {
     setCooldown(player.id, "phrase:" + matchedTarget);
     setCooldown(player.id, matchedTarget);
+  }
+
+  for (const phraseId of PHRASE_SUPPRESS[situation.trigger] || []) {
+    setCooldown(player.id, "phrase:" + phraseId);
+  }
+  if (situation.trigger === "time" && situation.time === "night") {
+    setCooldown(player.id, "phrase:night");
+  }
+  if (situation.trigger === "weather") {
+    const phraseId = WEATHER_PHRASE[situation.weather];
+    if (phraseId) setCooldown(player.id, "phrase:" + phraseId);
   }
 
   const isNew = inLevel ? unlockSentence(player, situation.id, situation.level) : false;

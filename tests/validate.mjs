@@ -172,7 +172,20 @@ for (const phrase of phraseEntries) {
 }
 
 // ---------------------------------------------------------------- sentences
-const validTriggers = new Set(["join", "interact", "interactBlock", "pickup", "kill", "place"]);
+const validTriggers = new Set([
+  "join", "interact", "interactBlock", "pickup", "kill", "place",
+  "death", "respawn", "lowHealth", "hunger", "toolBreak", "time", "weather", "onFire",
+]);
+const validCauses = new Set([
+  "anvil", "blockExplosion", "campfire", "charging", "contact", "drowning",
+  "entityAttack", "entityExplosion", "fall", "fallingBlock", "fire", "fireTick",
+  "fireworks", "flyIntoWall", "freezing", "lava", "lightning", "maceSmash",
+  "magic", "magma", "none", "override", "piston", "projectile", "ramAttack",
+  "selfDestruct", "sonicBoom", "soulCampfire", "stalactite", "stalagmite",
+  "starve", "suffocation", "temperature", "thorns", "void", "wither",
+]);
+const validTimePhases = new Set(["night", "dawn", "midnight"]);
+const validWeather = new Set(["Clear", "Rain", "Thunder"]);
 const situationIds = new Set();
 const situationLines = new Set();
 for (const situation of allSituations) {
@@ -198,8 +211,40 @@ for (const situation of allSituations) {
       fail("sentences", `${situation.id} uses the legacy villager id; use minecraft:villager_v2`);
     }
   }
-  if (situation.time !== undefined && situation.time !== "night") {
+  if (situation.time !== undefined && !validTimePhases.has(situation.time)) {
     fail("sentences", `${situation.id} has unsupported time ${situation.time}`);
+  }
+  if (situation.weather !== undefined && !validWeather.has(situation.weather)) {
+    fail("sentences", `${situation.id} has unsupported weather ${situation.weather}`);
+  }
+  if (situation.weather !== undefined && situation.trigger !== "weather") {
+    fail("sentences", `${situation.id} has weather on trigger ${situation.trigger}`);
+  }
+  if (situation.cause !== undefined) {
+    if (situation.trigger !== "death") fail("sentences", `${situation.id} has cause on trigger ${situation.trigger}`);
+    for (const cause of (Array.isArray(situation.cause) ? situation.cause : [situation.cause])) {
+      if (!validCauses.has(cause)) fail("sentences", `${situation.id} has invalid cause ${cause}`);
+    }
+  }
+  if (situation.threshold !== undefined) {
+    if (situation.trigger !== "lowHealth" && situation.trigger !== "hunger") {
+      fail("sentences", `${situation.id} has threshold on trigger ${situation.trigger}`);
+    }
+    if (!Number.isFinite(situation.threshold)) {
+      fail("sentences", `${situation.id} has invalid threshold ${situation.threshold}`);
+    }
+  }
+  if (situation.trigger === "time" && situation.time === undefined) {
+    fail("sentences", `${situation.id} time trigger has no phase`);
+  }
+  if (situation.trigger === "weather" && situation.weather === undefined) {
+    fail("sentences", `${situation.id} weather trigger has no weather`);
+  }
+  if (situation.trigger === "lowHealth" && situation.threshold === undefined) {
+    fail("sentences", `${situation.id} lowHealth trigger has no threshold`);
+  }
+  if (situation.cooldown !== undefined && (!Number.isInteger(situation.cooldown) || situation.cooldown <= 0)) {
+    fail("sentences", `${situation.id} has invalid cooldown ${situation.cooldown}`);
   }
   if (situation.item && !items.has(situation.item)) {
     fail("sentences", `${situation.id} item ${situation.item} is not a valid item id`);

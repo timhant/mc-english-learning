@@ -64,6 +64,90 @@ export const sentenceDurations = {
     "en": 3.65,
     "cn": 3.29
   },
+  "death_fall.0": {
+    "en": 4.1,
+    "cn": 3.05
+  },
+  "death_lava.0": {
+    "en": 4.13,
+    "cn": 3.48
+  },
+  "death_drown.0": {
+    "en": 4.01,
+    "cn": 3.41
+  },
+  "death_mob.0": {
+    "en": 4.58,
+    "cn": 3.7
+  },
+  "death_freezing.0": {
+    "en": 3.91,
+    "cn": 3.6
+  },
+  "death_explosion.0": {
+    "en": 4.22,
+    "cn": 3
+  },
+  "death_projectile.0": {
+    "en": 3.55,
+    "cn": 3.1
+  },
+  "death_generic.0": {
+    "en": 6.46,
+    "cn": 4.78
+  },
+  "death_generic.1": {
+    "en": 2.52,
+    "cn": 3.05
+  },
+  "respawn_back.0": {
+    "en": 4.13,
+    "cn": 3.31
+  },
+  "low_health_critical.0": {
+    "en": 3.84,
+    "cn": 3.26
+  },
+  "low_health.0": {
+    "en": 3.67,
+    "cn": 3.65
+  },
+  "hungry.0": {
+    "en": 3.89,
+    "cn": 3.31
+  },
+  "tool_break.0": {
+    "en": 3.91,
+    "cn": 3.67
+  },
+  "night_fall.0": {
+    "en": 3.79,
+    "cn": 2.95
+  },
+  "midnight_monsters.0": {
+    "en": 3.89,
+    "cn": 3.02
+  },
+  "sunrise.0": {
+    "en": 3.72,
+    "cn": 3.34
+  },
+  "rain_start.0": {
+    "en": 3.74,
+    "cn": 3.62
+  },
+  "thunder_start.0": {
+    "en": 3.48,
+    "cn": 3.31
+  },
+  "rain_stop.0": {
+    "en": 3.91,
+    "cn": 2.83
+  },
+  "on_fire.0": {
+    "en": 3.77,
+    "cn": 3.17
+  },
   "villager_hello.0": {
     "en": 4.13,
     "cn": 3.74

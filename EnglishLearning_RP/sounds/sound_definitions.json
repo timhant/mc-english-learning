@@ -13414,6 +13414,426 @@
           "volume": 1.0
         }
       ]
+    },
+    "eng.sentence.death_fall.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.death_fall.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.death_fall.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.death_fall.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.death_lava.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.death_lava.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.death_lava.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.death_lava.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.death_drown.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.death_drown.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.death_drown.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.death_drown.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.death_mob.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.death_mob.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.death_mob.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.death_mob.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.death_freezing.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.death_freezing.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.death_freezing.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.death_freezing.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.death_explosion.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.death_explosion.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.death_explosion.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.death_explosion.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.death_projectile.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.death_projectile.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.death_projectile.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.death_projectile.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.death_generic.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.death_generic.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.death_generic.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.death_generic.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.death_generic.1_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.death_generic.1_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.death_generic.1_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.death_generic.1_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.respawn_back.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.respawn_back.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.respawn_back.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.respawn_back.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.low_health_critical.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.low_health_critical.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.low_health_critical.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.low_health_critical.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.low_health.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.low_health.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.low_health.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.low_health.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.hungry.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.hungry.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.hungry.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.hungry.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.tool_break.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.tool_break.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.tool_break.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.tool_break.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.night_fall.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.night_fall.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.night_fall.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.night_fall.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.midnight_monsters.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.midnight_monsters.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.midnight_monsters.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.midnight_monsters.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.sunrise.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.sunrise.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.sunrise.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.sunrise.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.rain_start.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.rain_start.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.rain_start.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.rain_start.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.thunder_start.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.thunder_start.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.thunder_start.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.thunder_start.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.rain_stop.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.rain_stop.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.rain_stop.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.rain_stop.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.on_fire.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.on_fire.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.on_fire.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.on_fire.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
     }
   }
 }

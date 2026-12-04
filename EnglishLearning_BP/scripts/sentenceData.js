@@ -1,5 +1,5 @@
-// sentenceData.js - v4.0 situational sentences and dialogues
-// Trigger types: join | interact | interactBlock | pickup | kill | place
+// sentenceData.js - v4.1 situational sentences and dialogues
+// Trigger types: join | interact | interactBlock | pickup | kill | place | death | respawn | lowHealth | hunger | toolBreak | time | weather | onFire
 // Each situation unlocks once per player when its level is reached.
 
 export const situationsByLevel = {
@@ -114,6 +114,172 @@ export const situationsByLevel = {
       once: true,
       lines: [
         { speaker: "You", en: "A bone! Wolves love bones.", cn: "一根骨头！狼喜欢骨头。" },
+      ],
+    },
+    // v4.1 survival feedback. Specific death causes come before the generic one.
+    {
+      id: "death_fall",
+      trigger: "death",
+      cause: "fall",
+      lines: [
+        { speaker: "Narrator", en: "That was a long fall. Watch your step.", cn: "摔得很重。注意脚下。" },
+      ],
+    },
+    {
+      id: "death_lava",
+      trigger: "death",
+      cause: "lava",
+      lines: [
+        { speaker: "Narrator", en: "Lava is dangerous! Stay away from it.", cn: "岩浆很危险！离它远一点。" },
+      ],
+    },
+    {
+      id: "death_drown",
+      trigger: "death",
+      cause: "drowning",
+      lines: [
+        { speaker: "Narrator", en: "You ran out of air. Take a deep breath.", cn: "你的氧气用完了。深呼吸。" },
+      ],
+    },
+    {
+      id: "death_mob",
+      trigger: "death",
+      cause: "entityAttack",
+      lines: [
+        { speaker: "Narrator", en: "A monster got you. Let's fight back next time.", cn: "怪物打败了你。下次我们反击。" },
+      ],
+    },
+    {
+      id: "death_freezing",
+      trigger: "death",
+      cause: "freezing",
+      lines: [
+        { speaker: "Narrator", en: "You froze! Let's go somewhere warm.", cn: "你冻僵了！我们去暖和的地方吧。" },
+      ],
+    },
+    {
+      id: "death_explosion",
+      trigger: "death",
+      cause: ["entityExplosion", "blockExplosion"],
+      lines: [
+        { speaker: "Narrator", en: "An explosion! Be careful with TNT.", cn: "爆炸了！小心炸药。" },
+      ],
+    },
+    {
+      id: "death_projectile",
+      trigger: "death",
+      cause: "projectile",
+      lines: [
+        { speaker: "Narrator", en: "Arrows can hurt. Keep moving!", cn: "箭会伤人。保持移动！" },
+      ],
+    },
+    {
+      id: "death_generic",
+      trigger: "death",
+      lines: [
+        { speaker: "Narrator", en: "Oh no! You died. Don't worry. Try again!", cn: "哦不！你死了。别担心，再试一次！" },
+        { speaker: "Narrator", en: "Every mistake helps you learn.", cn: "每一次失误都会帮助你学习。" },
+      ],
+    },
+    {
+      id: "respawn_back",
+      trigger: "respawn",
+      lines: [
+        { speaker: "Narrator", en: "You're back! Let's continue our adventure.", cn: "你回来了！我们继续冒险吧。" },
+      ],
+    },
+    {
+      id: "low_health_critical",
+      trigger: "lowHealth",
+      threshold: 3,
+      cooldown: 1200,
+      lines: [
+        { speaker: "Narrator", en: "You're almost out of health! Run away!", cn: "你的生命值快没了！快跑！" },
+      ],
+    },
+    {
+      id: "low_health",
+      trigger: "lowHealth",
+      threshold: 6,
+      cooldown: 1200,
+      lines: [
+        { speaker: "Narrator", en: "Your health is low. Eat something!", cn: "你的生命值很低。吃点东西吧！" },
+      ],
+    },
+    {
+      id: "hungry",
+      trigger: "hunger",
+      threshold: 6,
+      cooldown: 1200,
+      lines: [
+        { speaker: "Narrator", en: "You're hungry. Let's find some food.", cn: "你饿了。我们去找点吃的吧。" },
+      ],
+    },
+    {
+      id: "tool_break",
+      trigger: "toolBreak",
+      cooldown: 400,
+      lines: [
+        { speaker: "Narrator", en: "Your tool broke. Let's make a new one.", cn: "你的工具坏了。我们做一把新的吧。" },
+      ],
+    },
+    {
+      id: "night_fall",
+      trigger: "time",
+      time: "night",
+      lines: [
+        { speaker: "Narrator", en: "It's getting dark. Let's go home.", cn: "天黑了。我们回家吧。" },
+      ],
+    },
+    {
+      id: "midnight_monsters",
+      trigger: "time",
+      time: "midnight",
+      lines: [
+        { speaker: "Narrator", en: "It's midnight. Monsters are nearby.", cn: "午夜了。怪物在附近。" },
+      ],
+    },
+    {
+      id: "sunrise",
+      trigger: "time",
+      time: "dawn",
+      lines: [
+        { speaker: "Narrator", en: "Good morning! A new day begins.", cn: "早上好！新的一天开始了。" },
+      ],
+    },
+    {
+      id: "rain_start",
+      trigger: "weather",
+      weather: "Rain",
+      cooldown: 600,
+      lines: [
+        { speaker: "Narrator", en: "It's raining. Let's find shelter.", cn: "下雨了。我们找个地方躲雨吧。" },
+      ],
+    },
+    {
+      id: "thunder_start",
+      trigger: "weather",
+      weather: "Thunder",
+      cooldown: 600,
+      lines: [
+        { speaker: "Narrator", en: "Thunder! Let's stay inside.", cn: "打雷了！我们待在室内吧。" },
+      ],
+    },
+    {
+      id: "rain_stop",
+      trigger: "weather",
+      weather: "Clear",
+      cooldown: 600,
+      lines: [
+        { speaker: "Narrator", en: "The rain stopped. Let's go outside.", cn: "雨停了。我们出去吧。" },
+      ],
+    },
+    {
+      id: "on_fire",
+      trigger: "onFire",
+      cooldown: 400,
+      lines: [
+        { speaker: "Narrator", en: "You're on fire! Jump into water!", cn: "你着火了！快跳进水里！" },
       ],
     },
   ],

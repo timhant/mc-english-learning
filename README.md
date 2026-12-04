@@ -3,7 +3,7 @@
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft-Bedrock%201.26.60%2B-green?logo=minecraft)](https://www.minecraft.net/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Script API](https://img.shields.io/badge/Script%20API-2.11.0-orange)](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/)
-[![Version](https://img.shields.io/badge/Version-4.0.2-brightgreen)]()
+[![Version](https://img.shields.io/badge/Version-4.1.0-brightgreen)]()
 
 **Learn English while playing Minecraft! 边玩我的世界，边学英语！**
 
@@ -64,26 +64,30 @@ Auto quests every 5 minutes — find an entity or mine/place a block. Rewards fo
 ### 🔊 Audio System
 
 - **Bilingual TTS**: English first (JennyNeural), then Chinese (XiaoxiaoNeural)
-- **1428 audio files** via Microsoft Edge TTS
+- **1470 audio files** via Microsoft Edge TTS
 - **Playback lock** (2s) prevents audio overlap — clean, calm, child-friendly
 
-### 💬 60 条情景对话
+### 💬 80 条情景对话
 
 由真实游戏行为触发的简短对话：
 
 - 与村民交易
 - 首次发现钻石、下界合金、鞘翅等
 - 喂动物、驯服狼、睡觉等互动
+- 死亡、重生、低生命值、饥饿、工具损坏
+- 夜晚、午夜、日出、下雨、雷暴、着火
 
 每句在聊天栏显示，并先读英文，再读中文。
 
-### 💬 60 Situational Dialogues
+### 💬 80 Situational Dialogues
 
 Short dialogues triggered by real gameplay:
 
 - Trading with villagers
 - First discoveries: diamonds, netherite, elytra, and more
 - Feeding animals, taming wolves, sleeping, and other interactions
+- Death, respawn, low health, hunger, and tool breakage
+- Nightfall, midnight, sunrise, rain, thunder, and fire
 
 Each line is shown in chat and read aloud in English, then Chinese.
 
@@ -133,7 +137,7 @@ Parents type `/eng:words` to check collection progress — like a Pokédex for E
 ### 🔊 音频系统
 
 - **双语 TTS**：先英文（JennyNeural），后中文（XiaoxiaoNeural）
-- **1428 音频文件**，Microsoft Edge TTS 生成
+- **1470 音频文件**，Microsoft Edge TTS 生成
 - **播放锁**（2秒）防止音频重叠 — 干净、平静、儿童友好
 
 ---
@@ -152,12 +156,12 @@ Parents type `/eng:words` to check collection progress — like a Pokédex for E
 
 3. Register the behavior pack in `worlds/<world_name>/world_behavior_packs.json`:
    ```json
-   [{ "pack_id": "a3f1d7e2-8c4b-4f6a-9d2e-1b5c8a3f7e90", "version": [4, 0, 2] }]
+   [{ "pack_id": "a3f1d7e2-8c4b-4f6a-9d2e-1b5c8a3f7e90", "version": [4, 1, 0] }]
    ```
 
 4. Register the resource pack in `worlds/<world_name>/world_resource_packs.json`:
    ```json
-   [{ "pack_id": "d4e5f6a7-1b2c-3d4e-5f6a-7b8c9d0e1f2a", "version": [4, 0, 2] }]
+   [{ "pack_id": "d4e5f6a7-1b2c-3d4e-5f6a-7b8c9d0e1f2a", "version": [4, 1, 0] }]
    ```
 
 5. Restart the server. Minecraft 1.26.60+ does not require experiments for this stable Script API version | 重启服务器。1.26.60+ 不需要开启实验功能
@@ -201,7 +205,7 @@ EnglishLearning_BP/              # Behavior Pack (logic)
 └── scripts/
     ├── main.js                   # Entry point, event registration
     ├── commands.js               # Custom commands and parent progress view
-    ├── sentenceData.js           # 60 situational sentences and dialogues
+    ├── sentenceData.js           # 80 situational sentences and dialogues
     ├── sentenceCore.js           # Dialogue display, audio, and cooldown
     ├── sentenceTrigger.js        # Interaction and discovery triggers
     ├── sentenceAudio.js          # Sentence audio key mapping
@@ -229,7 +233,7 @@ EnglishLearning_RP/              # Resource Pack (audio + UI)
 │   └── hud_screen.json           # Custom HUD positioning (JSON UI Override)
 └── sounds/
     ├── sound_definitions.json
-    └── eng/                      # 1428 audio files
+    └── eng/                      # 1470 audio files
 ```
 
 ---
@@ -268,9 +272,9 @@ It validates manifest versions, vocabulary ids, phrase targets, situation trigge
 
 - **Platform**: Minecraft Bedrock Edition 1.26.60+
 - **API**: `@minecraft/server` 2.11.0 (Script API)
-- **Audio**: 1428 OGG files, Microsoft Edge TTS
-- **Vocabulary**: 480 words (5 levels), 156 action phrases, 60 situational dialogues
-- **Triggers**: Entity proximity · Block break/place · Item switch · Player actions · Trading and discoveries
+- **Audio**: 1470 OGG files, Microsoft Edge TTS
+- **Vocabulary**: 480 words (5 levels), 156 action phrases, 80 situational dialogues
+- **Triggers**: Entity proximity · Block break/place · Item switch · Player actions · Trading and discoveries · Death, health, hunger, weather, and time
 - **Display**: Custom JSON UI Override for HUD repositioning
 - **Cooldown**: Shared cooldown pool (nouns & phrases, phrases prioritized)
 - **Progress**: Dynamic Properties with an offline player name index (survives restarts)
