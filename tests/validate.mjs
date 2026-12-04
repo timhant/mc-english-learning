@@ -225,6 +225,27 @@ for (const file of walk(path.join(BP, "scripts")).filter((f) => f.endsWith(".js"
   }
 }
 
+// ---------------------------------------------------------------- commands
+const commandSource = fs.readFileSync(path.join(BP, "scripts/commands.js"), "utf8");
+const mainSource = fs.readFileSync(path.join(BP, "scripts/main.js"), "utf8");
+const registeredCommands = new Set(
+  [...commandSource.matchAll(/name:\s*"(eng:[a-z_]+)"/g)].map((m) => m[1])
+);
+const expectedCommands = ["eng:words", "eng:album", "eng:progress", "eng:commands"];
+for (const name of expectedCommands) {
+  if (!registeredCommands.has(name)) fail("commands", `custom command ${name} is not registered`);
+}
+for (const name of registeredCommands) {
+  if (!expectedCommands.includes(name)) fail("commands", `unexpected custom command ${name}`);
+  if (!readme.includes(`/${name}`)) fail("docs", `README does not document /${name}`);
+}
+if (!mainSource.includes("registerCommands(")) {
+  fail("commands", "main.js does not call registerCommands()");
+}
+if (!commandSource.includes("CustomCommandParamType.PlayerSelector")) {
+  fail("commands", "eng:progress does not accept a PlayerSelector parameter");
+}
+
 // ---------------------------------------------------------------- report
 if (failures.length) {
   console.error(`Validation failed with ${failures.length} problem(s):\n`);

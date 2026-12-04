@@ -3,7 +3,7 @@
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft-Bedrock%201.26.60%2B-green?logo=minecraft)](https://www.minecraft.net/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Script API](https://img.shields.io/badge/Script%20API-2.11.0-orange)](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/)
-[![Version](https://img.shields.io/badge/Version-3.1.0-brightgreen)]()
+[![Version](https://img.shields.io/badge/Version-3.2.0-brightgreen)]()
 
 **Learn English while playing Minecraft! 边玩我的世界，边学英语！**
 
@@ -67,9 +67,9 @@ Auto quests every 5 minutes — find an entity or mine/place a block. Rewards fo
 - **1272 audio files** via Microsoft Edge TTS
 - **Playback lock** (2s) prevents audio overlap — clean, calm, child-friendly
 
-### 📖 Word Album
+### 📖 Word Album & Parent View
 
-Parents type `/eng:words` to check collection progress — like a Pokédex for English words!
+Parents type `/eng:words` to check collection progress — like a Pokédex for English words. Use `/eng:progress <player>` to check another player's level, word count, phrase count, and current quest.
 
 ---
 
@@ -167,6 +167,9 @@ Parents type `/eng:words` to check collection progress — like a Pokédex for E
 | Jump/eat/attack/sneak… 跳跃/吃/攻击/潜行 | English phrase + voice 英语短语 + 语音 |
 | Wait 5 minutes 等待5分钟 | Auto quest 自动任务 |
 | `/eng:words` | View word album 查看单词图鉴 |
+| `/eng:album` | Same as `/eng:words` 同查看图鉴 |
+| `/eng:progress [player]` | View a player's progress and current quest 查看玩家进度与当前任务（需管理员） |
+| `/eng:commands` | List all commands 查看命令列表 |
 
 **Tip for parents**: Play together! Voice narration reads everything aloud — even parents who aren't confident in English can learn alongside their kids.
 
@@ -179,6 +182,7 @@ EnglishLearning_BP/              # Behavior Pack (logic)
 ├── manifest.json
 └── scripts/
     ├── main.js                   # Entry point, event registration
+    ├── commands.js               # Custom commands and parent progress view
     ├── config.js                 # Runtime configuration
     ├── proximity.js              # Entity proximity detection
     ├── blockLearn.js             # Block break/place learning

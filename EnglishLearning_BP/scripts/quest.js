@@ -101,6 +101,10 @@ function cancel(p) {
   }
 }
 
+export function getActiveQuest(playerId) {
+  return activeQuests.get(playerId) || null;
+}
+
 export function startQuestSystem() {
   // ── Assign quests & timeout check ────────────────────────────────────────
   system.runInterval(() => {

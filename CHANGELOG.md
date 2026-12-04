@@ -1,5 +1,19 @@
 # Changelog | 更新日志
 
+## v3.2.0 (2026-12-04)
+
+### Added
+- 新增 `/eng:progress [玩家]` 命令：家长可查看指定玩家的等级、单词数、短语数、任务完成数与当前任务。需要管理员权限，目标玩家须在线
+- 新增 `/eng:commands` 命令：列出所有英语启蒙命令
+- 新增 `commands.js`：集中管理自定义命令与家长进度视图
+- `quest.js` 导出 `getActiveQuest()`，供进度视图读取当前任务
+- `npm test` 新增命令注册与 README 文档一致性校验
+
+### Changed
+- `/eng:words` 与 `/eng:album` 迁移到 `commands.js`，行为不变
+- 首次进入提示增加 `/eng:commands` 说明
+- 版本升级到 3.2.0
+
 ## v3.1.0 (2026-12-04)
 
 ### Added
