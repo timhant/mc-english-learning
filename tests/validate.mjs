@@ -242,8 +242,24 @@ for (const name of registeredCommands) {
 if (!mainSource.includes("registerCommands(")) {
   fail("commands", "main.js does not call registerCommands()");
 }
-if (!commandSource.includes("CustomCommandParamType.PlayerSelector")) {
-  fail("commands", "eng:progress does not accept a PlayerSelector parameter");
+if (!commandSource.includes("CustomCommandParamType.String")) {
+  fail("commands", "eng:progress does not accept a player name string");
+}
+
+const progressSource = fs.readFileSync(path.join(BP, "scripts/progress.js"), "utf8");
+for (const fn of ["getProgressById", "findPlayerRecord", "rememberPlayer", "markPlayerOffline"]) {
+  if (!progressSource.includes(`export function ${fn}`)) {
+    fail("commands", `progress.js is missing ${fn}()`);
+  }
+}
+if (!progressSource.includes("eng_player_index")) {
+  fail("commands", "progress.js does not persist the player name index");
+}
+if (!mainSource.includes("rememberPlayer(") || !mainSource.includes("playerLeave")) {
+  fail("commands", "main.js does not keep the offline player index up to date");
+}
+if (!/offline|离线/i.test(readme)) {
+  fail("docs", "README does not document offline progress lookup");
 }
 
 // ---------------------------------------------------------------- report

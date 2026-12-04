@@ -4,6 +4,7 @@ import { levels, getWordCount, getTotalWordCount } from "./vocab/index.js";
 import { CONFIG } from "./config.js";
 
 const PROP_PREFIX = "eng_v2_";
+const NAME_INDEX_PROP = "eng_player_index";
 
 function defaultProgress() {
   return {
@@ -16,9 +17,90 @@ function defaultProgress() {
   };
 }
 
-export function getProgress(player) {
+function normalizeName(name) {
+  return String(name == null ? "" : name).trim().toLowerCase();
+}
+
+function readNameIndex() {
   try {
-    const raw = world.getDynamicProperty(PROP_PREFIX + player.id);
+    const raw = world.getDynamicProperty(NAME_INDEX_PROP);
+    if (typeof raw === "string") {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") return parsed;
+    }
+  } catch (e) {}
+  return {};
+}
+
+function writeNameIndex(index) {
+  try {
+    world.setDynamicProperty(NAME_INDEX_PROP, JSON.stringify(index));
+  } catch (e) {}
+}
+
+/** Record a player name to id mapping so the progress can be read offline. */
+export function rememberPlayer(player) {
+  try {
+    const index = readNameIndex();
+    const key = normalizeName(player.name);
+    for (const name of Object.keys(index)) {
+      if (index[name] && index[name].id === player.id && name !== key) delete index[name];
+    }
+    index[key] = { id: player.id, name: player.name, lastSeen: Date.now() };
+    writeNameIndex(index);
+  } catch (e) {}
+}
+
+export function markPlayerOffline(playerName, playerId) {
+  try {
+    const index = readNameIndex();
+    const key = normalizeName(playerName);
+    if (index[key] && index[key].id === playerId) {
+      index[key].lastSeen = Date.now();
+      writeNameIndex(index);
+    }
+  } catch (e) {}
+}
+
+/**
+ * Resolve a player name or id to { id, name, lastSeen }.
+ * Falls back to scanning stored progress so older data can still be found.
+ */
+export function findPlayerRecord(query) {
+  const raw = String(query == null ? "" : query).trim();
+  if (!raw) return null;
+  const key = normalizeName(raw);
+
+  const index = readNameIndex();
+  if (index[key]) return index[key];
+  for (const record of Object.values(index)) {
+    if (record && record.id === raw) return record;
+  }
+
+  try {
+    for (const prop of world.getDynamicPropertyIds()) {
+      if (!prop.startsWith(PROP_PREFIX)) continue;
+      const stored = world.getDynamicProperty(prop);
+      if (typeof stored !== "string") continue;
+      try {
+        const parsed = JSON.parse(stored);
+        if (parsed && parsed.name && normalizeName(parsed.name) === key) {
+          return {
+            id: prop.slice(PROP_PREFIX.length),
+            name: parsed.name,
+            lastSeen: parsed.lastSeen || 0,
+          };
+        }
+      } catch (e) {}
+    }
+  } catch (e) {}
+
+  return null;
+}
+
+export function getProgressById(playerId) {
+  try {
+    const raw = world.getDynamicProperty(PROP_PREFIX + playerId);
     if (raw) {
       try {
         const p = JSON.parse(raw);
@@ -39,8 +121,14 @@ export function getProgress(player) {
   return defaultProgress();
 }
 
+export function getProgress(player) {
+  return getProgressById(player.id);
+}
+
 function saveProgress(player, progress) {
   try {
+    progress.name = player.name;
+    progress.lastSeen = Date.now();
     world.setDynamicProperty(PROP_PREFIX + player.id, JSON.stringify(progress));
   } catch (e) {}
 }

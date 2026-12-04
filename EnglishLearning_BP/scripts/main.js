@@ -1,4 +1,4 @@
-// main.js - English Learning Addon v3.2 Entry Point
+// main.js - English Learning Addon v3.3 Entry Point
 import { world, system } from "@minecraft/server";
 import { startProximityDetection } from "./proximity.js";
 import { startBlockLearning } from "./blockLearn.js";
@@ -6,18 +6,18 @@ import { startItemLearning } from "./itemLearn.js";
 import { startQuestSystem } from "./quest.js";
 import { startPhraseKill } from "./phraseKill.js";
 import { startPhraseEvents } from "./phraseEvent.js";
-import { getProgress } from "./progress.js";
+import { getProgress, rememberPlayer, markPlayerOffline } from "./progress.js";
 import { registerCommands } from "./commands.js";
 import { levels, getTotalWordCount } from "./vocab/index.js";
 import { getPhraseCount } from "./phraseData.js";
 
-console.warn("[English Learning v3.2] Loading...");
-try { startProximityDetection(); console.warn("[English Learning v3.2] Proximity OK"); } catch (e) { console.warn("[English Learning v3.2] Proximity FAIL: " + e); }
-try { startBlockLearning(); console.warn("[English Learning v3.2] BlockLearn OK"); } catch (e) { console.warn("[English Learning v3.2] BlockLearn FAIL: " + e); }
-try { startItemLearning(); console.warn("[English Learning v3.2] ItemLearn OK"); } catch (e) { console.warn("[English Learning v3.2] ItemLearn FAIL: " + e); }
-try { startQuestSystem(); console.warn("[English Learning v3.2] Quest OK"); } catch (e) { console.warn("[English Learning v3.2] Quest FAIL: " + e); }
-try { startPhraseKill(); console.warn("[English Learning v3.2] PhraseKill OK"); } catch (e) { console.warn("[English Learning v3.2] PhraseKill FAIL: " + e); }
-try { startPhraseEvents(); console.warn("[English Learning v3.2] PhraseEvents OK"); } catch (e) { console.warn("[English Learning v3.2] PhraseEvents FAIL: " + e); }
+console.warn("[English Learning v3.3] Loading...");
+try { startProximityDetection(); console.warn("[English Learning v3.3] Proximity OK"); } catch (e) { console.warn("[English Learning v3.3] Proximity FAIL: " + e); }
+try { startBlockLearning(); console.warn("[English Learning v3.3] BlockLearn OK"); } catch (e) { console.warn("[English Learning v3.3] BlockLearn FAIL: " + e); }
+try { startItemLearning(); console.warn("[English Learning v3.3] ItemLearn OK"); } catch (e) { console.warn("[English Learning v3.3] ItemLearn FAIL: " + e); }
+try { startQuestSystem(); console.warn("[English Learning v3.3] Quest OK"); } catch (e) { console.warn("[English Learning v3.3] Quest FAIL: " + e); }
+try { startPhraseKill(); console.warn("[English Learning v3.3] PhraseKill OK"); } catch (e) { console.warn("[English Learning v3.3] PhraseKill FAIL: " + e); }
+try { startPhraseEvents(); console.warn("[English Learning v3.3] PhraseEvents OK"); } catch (e) { console.warn("[English Learning v3.3] PhraseEvents FAIL: " + e); }
 
 // Custom commands: /eng:words, /eng:album, /eng:progress, /eng:commands
 try {
@@ -25,11 +25,12 @@ try {
     registerCommands(event.customCommandRegistry);
   });
 } catch (e) {
-  console.warn("[English Learning v3.2] Command registration FAIL: " + e);
+  console.warn("[English Learning v3.3] Command registration FAIL: " + e);
 }
 
 // Welcome message on first spawn
 world.afterEvents.playerSpawn.subscribe((event) => {
+  try { rememberPlayer(event.player); } catch (e) {}
   if (event.initialSpawn) {
     const p = event.player;
     system.runTimeout(() => {
@@ -39,7 +40,7 @@ world.afterEvents.playerSpawn.subscribe((event) => {
         const progress = getProgress(p);
         const lvl = levels[progress.level - 1];
         const msg = JSON.stringify({ rawtext: [{ text:
-          "§a§l🎓 英语启蒙 English Learning v3.2§r\n" +
+          "§a§l🎓 英语启蒙 English Learning v3.3§r\n" +
           "§f当前等级: " + lvl.star + " Lv." + progress.level + " " + lvl.nameCn + "§r\n" +
           "§7靠近动物 · 挖/放方块 · 切换手持物品 · 击杀怪物 来学习英语§r\n" +
           "§7输入 /eng:words 查看图鉴 · /eng:commands 查看命令§r"
@@ -50,4 +51,9 @@ world.afterEvents.playerSpawn.subscribe((event) => {
   }
 });
 
-console.warn("[English Learning v3.2] Addon loaded! 5 levels, " + getTotalWordCount() + " words, " + getPhraseCount() + " phrases");
+// Keep the offline name index up to date
+world.afterEvents.playerLeave.subscribe((event) => {
+  try { markPlayerOffline(event.playerName, event.playerId); } catch (e) {}
+});
+
+console.warn("[English Learning v3.3] Addon loaded! 5 levels, " + getTotalWordCount() + " words, " + getPhraseCount() + " phrases");
