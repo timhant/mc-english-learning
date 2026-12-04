@@ -14,6 +14,7 @@ import {
 } from "./progress.js";
 import { levels, getTotalWordCount, getWordCount } from "./vocab/index.js";
 import { getPhraseCount } from "./phraseData.js";
+import { getSituationCount, getLevelSituationCount } from "./sentenceData.js";
 import { getActiveQuest } from "./quest.js";
 
 function reply(player, text) {
@@ -71,6 +72,7 @@ export function showPlayerProgress(viewer, target) {
   reply(viewer, "  " + levelLine + "§r");
 
   reply(viewer, "§a短语: §f" + progress.totalPhrases + " / " + maxPhrases + "§r");
+  reply(viewer, "§a情景: §f" + progress.totalSentences + " / " + getSituationCount() + "§r");
   reply(viewer, "§a任务: §f已完成 " + progress.questsCompleted + " 个§r");
 
   const quest = target.online ? getActiveQuest(target.id) : null;
@@ -82,10 +84,35 @@ export function showPlayerProgress(viewer, target) {
   }
 }
 
+export function showSentenceAlbum(player) {
+  const progress = getProgress(player);
+  const total = progress.totalSentences;
+  const max = getSituationCount();
+
+  reply(player, "§e§l💬 情景对话 (" + total + "/" + max + ") §dLv." + progress.level + "§r");
+  reply(player, "§a───────────────────────§r");
+
+  for (let i = 0; i < levels.length; i++) {
+    const num = i + 1;
+    const lvl = levels[i];
+    const unlocked = (progress.sentences["level" + num] || []).length;
+    const count = getLevelSituationCount(num);
+    if (num > progress.level) {
+      reply(player, "§7" + lvl.star + " " + lvl.nameCn + " 🔒§r");
+    } else {
+      reply(player, "§b" + lvl.star + " " + lvl.nameCn + " (" + unlocked + "/" + count + ")§r");
+    }
+  }
+
+  reply(player, "§a───────────────────────§r");
+  reply(player, "§e🏆 Total: " + total + " / " + max + "§r");
+}
+
 export function showHelp(player) {
   reply(player, "§e§l📘 English Learning 命令§r");
   reply(player, "§a───────────────────────§r");
   reply(player, "§b/eng:words §7— 查看自己的单词图鉴§r");
+  reply(player, "§b/eng:sentences §7— 查看情景对话收集§r");
   reply(player, "§b/eng:progress [玩家] §7— 查看学习进度与当前任务，支持离线玩家（需管理员）§r");
   reply(player, "§b/eng:commands §7— 显示本命令列表§r");
 }
@@ -147,6 +174,16 @@ export function registerCommands(registry) {
       cheatsRequired: false,
     },
     makeCallback((player) => showAlbum(player))
+  );
+
+  registry.registerCommand(
+    {
+      name: "eng:sentences",
+      description: "Show the situational dialogue collection / 查看情景对话收集",
+      permissionLevel: CommandPermissionLevel.Any,
+      cheatsRequired: false,
+    },
+    makeCallback((player) => showSentenceAlbum(player))
   );
 
   registry.registerCommand(

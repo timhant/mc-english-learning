@@ -6,6 +6,9 @@ import { fileURLToPath } from "node:url";
 import { MinecraftBlockTypes, MinecraftEntityTypes, MinecraftItemTypes } from "@minecraft/vanilla-data";
 import { levels, entityMap, blockMap, itemMap } from "../EnglishLearning_BP/scripts/vocab/index.js";
 import { phrasesByLevel } from "../EnglishLearning_BP/scripts/phraseData.js";
+import { allSituations, getSituationCount } from "../EnglishLearning_BP/scripts/sentenceData.js";
+import { getSentenceAudioKey } from "../EnglishLearning_BP/scripts/sentenceAudio.js";
+import { sentenceDurations } from "../EnglishLearning_BP/scripts/sentenceDurations.js";
 import { getAudioKey } from "../EnglishLearning_BP/scripts/audioKeys.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -168,6 +171,65 @@ for (const phrase of phraseEntries) {
   }
 }
 
+// ---------------------------------------------------------------- sentences
+const validTriggers = new Set(["join", "interact", "interactBlock", "pickup", "kill", "place"]);
+const situationIds = new Set();
+const situationLines = new Set();
+for (const situation of allSituations) {
+  if (situationIds.has(situation.id)) fail("sentences", `duplicate situation id ${situation.id}`);
+  situationIds.add(situation.id);
+
+  if (!Number.isInteger(situation.level) || situation.level < 1 || situation.level > 5) {
+    fail("sentences", `${situation.id} has invalid level ${situation.level}`);
+  }
+  if (!validTriggers.has(situation.trigger)) {
+    fail("sentences", `${situation.id} has invalid trigger ${situation.trigger}`);
+  }
+
+  const targets = situation.target === undefined ? [] : (Array.isArray(situation.target) ? situation.target : [situation.target]);
+  let targetPool = null;
+  if (situation.trigger === "interact" || situation.trigger === "kill") targetPool = entities;
+  else if (situation.trigger === "interactBlock" || situation.trigger === "place") targetPool = blocks;
+  else if (situation.trigger === "pickup") targetPool = items;
+  for (const target of targets) {
+    if (!targetPool) fail("sentences", `${situation.id} has a target but trigger ${situation.trigger} takes none`);
+    else if (!targetPool.has(target)) fail("sentences", `${situation.id} target ${target} is not a valid id`);
+    if (target === "minecraft:villager") {
+      fail("sentences", `${situation.id} uses the legacy villager id; use minecraft:villager_v2`);
+    }
+  }
+  if (situation.time !== undefined && situation.time !== "night") {
+    fail("sentences", `${situation.id} has unsupported time ${situation.time}`);
+  }
+  if (situation.item && !items.has(situation.item)) {
+    fail("sentences", `${situation.id} item ${situation.item} is not a valid item id`);
+  }
+
+  for (const requiresId of situation.requires || []) {
+    if (!allIds.has(requiresId)) fail("sentences", `${situation.id} requires unknown word ${requiresId}`);
+  }
+
+  if (!Array.isArray(situation.lines) || situation.lines.length === 0) {
+    fail("sentences", `${situation.id} has no lines`);
+    continue;
+  }
+  for (const line of situation.lines) {
+    if (!["Narrator", "You", "Villager"].includes(line.speaker)) {
+      fail("sentences", `${situation.id} has invalid speaker ${line.speaker}`);
+    }
+    if (!line.en || !line.cn) fail("sentences", `${situation.id} has a line without en/cn`);
+    const key = `${line.speaker}|${line.en}`;
+    if (situationLines.has(key)) fail("sentences", `duplicate line "${line.en}"`);
+    situationLines.add(key);
+  }
+  situation.lines.forEach((line, index) => {
+    const duration = sentenceDurations[situation.id + "." + index];
+    if (!duration || typeof duration.en !== "number" || typeof duration.cn !== "number") {
+      fail("sentences", `${situation.id} line ${index} has no audio duration entry`);
+    }
+  });
+}
+
 // ---------------------------------------------------------------- audio
 const soundDefs = readJson("EnglishLearning_RP/sounds/sound_definitions.json")?.sound_definitions || {};
 
@@ -180,7 +242,7 @@ function checkSound(section, soundId) {
     fail(section, `missing sound definition ${soundId}`);
     return;
   }
-  for (const sound of def.sounds) {
+  for (const sound of def.sounds || []) {
     const name = typeof sound === "string" ? sound : sound.name;
     if (!fs.existsSync(path.join(RP, name + ".ogg"))) {
       fail(section, `sound ${soundId} points to missing file ${name}.ogg`);
@@ -202,6 +264,15 @@ for (const phrase of phraseEntries) {
     usedSounds.add(id);
     checkSound("audio", id);
   }
+}
+for (const situation of allSituations) {
+  situation.lines.forEach((line, index) => {
+    for (const lang of ["en", "cn"]) {
+      const id = `eng.${getSentenceAudioKey(situation.id, index, lang)}`;
+      usedSounds.add(id);
+      checkSound("audio", id);
+    }
+  });
 }
 for (const id of Object.keys(soundDefs)) {
   if (!usedSounds.has(id)) fail("audio", `unused sound definition ${id}`);
@@ -247,7 +318,7 @@ const mainSource = fs.readFileSync(path.join(BP, "scripts/main.js"), "utf8");
 const registeredCommands = new Set(
   [...commandSource.matchAll(/name:\s*"(eng:[a-z_]+)"/g)].map((m) => m[1])
 );
-const expectedCommands = ["eng:words", "eng:progress", "eng:commands"];
+const expectedCommands = ["eng:words", "eng:sentences", "eng:progress", "eng:commands"];
 for (const name of expectedCommands) {
   if (!registeredCommands.has(name)) fail("commands", `custom command ${name} is not registered`);
 }
@@ -286,4 +357,4 @@ if (failures.length) {
 }
 
 const counts = levels.map((level, i) => `Lv${i + 1}=${level.entities.length + level.blocks.length + (level.items || []).length}`);
-console.log(`Validation passed: ${words.length} words (${counts.join(", ")}), ${phraseEntries.length} phrases, ${Object.keys(soundDefs).length} sounds.`);
+console.log(`Validation passed: ${words.length} words (${counts.join(", ")}), ${phraseEntries.length} phrases, ${getSituationCount()} situations, ${Object.keys(soundDefs).length} sounds.`);

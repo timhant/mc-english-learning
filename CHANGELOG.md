@@ -1,5 +1,24 @@
 # Changelog | 更新日志
 
+## v4.0.0 (2026-12-04)
+
+### Added
+- 新增情景对话系统：60 条情景、78 行对白，覆盖村民交易、首次发现、动物互动、Boss 击杀与特殊方块放置
+- 新增 `/eng:sentences` 命令：按等级查看情景对话收集进度
+- 新增 156 个双语音频文件（Edge TTS Jenny + Xiaoxiao）
+- 情景触发使用 `playerInteractWithEntity`、`playerInteractWithBlock`、`entityItemPickup`、`entityDie`、`playerPlaceBlock` 与 `playerSpawn`
+- 新增背包扫描，覆盖合成、村民交易与容器取物获得的新物品
+- 情景对白逐行显示在聊天栏，并按英文、中文顺序播放，音频间隔按实际时长计算
+- 情景触发时会抑制同一事件的单词短语，避免重复提示
+- `progress.js` 新增 `sentences` 与 `totalSentences`，并兼容旧存档
+- `npm test` 新增情景数据、触发目标、对白音频与命令校验
+
+### Changed
+- `/eng:progress` 增加情景对话数量
+- 音频总数从 1272 增加到 1428
+- README 增加情景对话说明、命令与项目结构
+- 版本升级到 4.0.0
+
 ## v3.3.1 (2026-12-04)
 
 ### Removed

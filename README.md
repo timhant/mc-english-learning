@@ -3,7 +3,7 @@
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft-Bedrock%201.26.60%2B-green?logo=minecraft)](https://www.minecraft.net/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Script API](https://img.shields.io/badge/Script%20API-2.11.0-orange)](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/)
-[![Version](https://img.shields.io/badge/Version-3.3.1-brightgreen)]()
+[![Version](https://img.shields.io/badge/Version-4.0.0-brightgreen)]()
 
 **Learn English while playing Minecraft! 边玩我的世界，边学英语！**
 
@@ -64,12 +64,32 @@ Auto quests every 5 minutes — find an entity or mine/place a block. Rewards fo
 ### 🔊 Audio System
 
 - **Bilingual TTS**: English first (JennyNeural), then Chinese (XiaoxiaoNeural)
-- **1272 audio files** via Microsoft Edge TTS
+- **1428 audio files** via Microsoft Edge TTS
 - **Playback lock** (2s) prevents audio overlap — clean, calm, child-friendly
+
+### 💬 60 条情景对话
+
+由真实游戏行为触发的简短对话：
+
+- 与村民交易
+- 首次发现钻石、下界合金、鞘翅等
+- 喂动物、驯服狼、睡觉等互动
+
+每句在聊天栏显示，并先读英文，再读中文。
+
+### 💬 60 Situational Dialogues
+
+Short dialogues triggered by real gameplay:
+
+- Trading with villagers
+- First discoveries: diamonds, netherite, elytra, and more
+- Feeding animals, taming wolves, sleeping, and other interactions
+
+Each line is shown in chat and read aloud in English, then Chinese.
 
 ### 📖 Word Album & Parent View
 
-Parents type `/eng:words` to check collection progress — like a Pokédex for English words. Use `/eng:progress <player>` to check another player's level, word count, phrase count, and current quest. Offline players can also be checked by name.
+Parents type `/eng:words` to check collection progress — like a Pokédex for English words. Use `/eng:progress <player>` to check another player's level, word count, phrase count, sentence count, and current quest. Offline players can also be checked by name. Use `/eng:sentences` to see the situational dialogue collection.
 
 ---
 
@@ -113,7 +133,7 @@ Parents type `/eng:words` to check collection progress — like a Pokédex for E
 ### 🔊 音频系统
 
 - **双语 TTS**：先英文（JennyNeural），后中文（XiaoxiaoNeural）
-- **1272 音频文件**，Microsoft Edge TTS 生成
+- **1428 音频文件**，Microsoft Edge TTS 生成
 - **播放锁**（2秒）防止音频重叠 — 干净、平静、儿童友好
 
 ---
@@ -132,12 +152,12 @@ Parents type `/eng:words` to check collection progress — like a Pokédex for E
 
 3. Register the behavior pack in `worlds/<world_name>/world_behavior_packs.json`:
    ```json
-   [{ "pack_id": "a3f1d7e2-8c4b-4f6a-9d2e-1b5c8a3f7e90", "version": [3, 3, 1] }]
+   [{ "pack_id": "a3f1d7e2-8c4b-4f6a-9d2e-1b5c8a3f7e90", "version": [4, 0, 0] }]
    ```
 
 4. Register the resource pack in `worlds/<world_name>/world_resource_packs.json`:
    ```json
-   [{ "pack_id": "d4e5f6a7-1b2c-3d4e-5f6a-7b8c9d0e1f2a", "version": [3, 3, 1] }]
+   [{ "pack_id": "d4e5f6a7-1b2c-3d4e-5f6a-7b8c9d0e1f2a", "version": [4, 0, 0] }]
    ```
 
 5. Restart the server. Minecraft 1.26.60+ does not require experiments for this stable Script API version | 重启服务器。1.26.60+ 不需要开启实验功能
@@ -165,6 +185,7 @@ Parents type `/eng:words` to check collection progress — like a Pokédex for E
 | Jump/eat/attack/sneak… 跳跃/吃/攻击/潜行 | English phrase + voice 英语短语 + 语音 |
 | Wait 5 minutes 等待5分钟 | Auto quest 自动任务 |
 | `/eng:words` | View word album 查看单词图鉴 |
+| `/eng:sentences` | View situational dialogue collection 查看情景对话收集 |
 | `/eng:progress [player]` | View a player's progress and current quest, online or offline 查看玩家进度与当前任务，支持离线玩家（需管理员，带空格的名字加引号） |
 | `/eng:commands` | List all commands 查看命令列表 |
 
@@ -180,6 +201,10 @@ EnglishLearning_BP/              # Behavior Pack (logic)
 └── scripts/
     ├── main.js                   # Entry point, event registration
     ├── commands.js               # Custom commands and parent progress view
+    ├── sentenceData.js           # 60 situational sentences and dialogues
+    ├── sentenceCore.js           # Dialogue display, audio, and cooldown
+    ├── sentenceTrigger.js        # Interaction and discovery triggers
+    ├── sentenceAudio.js          # Sentence audio key mapping
     ├── config.js                 # Runtime configuration
     ├── proximity.js              # Entity proximity detection
     ├── blockLearn.js             # Block break/place learning
@@ -204,7 +229,7 @@ EnglishLearning_RP/              # Resource Pack (audio + UI)
 │   └── hud_screen.json           # Custom HUD positioning (JSON UI Override)
 └── sounds/
     ├── sound_definitions.json
-    └── eng/                      # 1272 audio files
+    └── eng/                      # 1428 audio files
 ```
 
 ---
@@ -233,9 +258,9 @@ npm install
 npm test
 ```
 
-It validates manifest versions, vocabulary ids, phrase targets, audio definitions, command registration, and Script API events.
+It validates manifest versions, vocabulary ids, phrase targets, situation triggers, audio definitions, command registration, and Script API events.
 
-仓库包含零依赖静态校验测试，覆盖 manifest 版本、词条 ID、短语目标、音频定义、命令注册与脚本事件 API。
+仓库包含零依赖静态校验测试，覆盖 manifest 版本、词条 ID、短语目标、情景触发、音频定义、命令注册与脚本事件 API。
 
 ---
 
@@ -243,9 +268,9 @@ It validates manifest versions, vocabulary ids, phrase targets, audio definition
 
 - **Platform**: Minecraft Bedrock Edition 1.26.60+
 - **API**: `@minecraft/server` 2.11.0 (Script API)
-- **Audio**: 1272 OGG files, Microsoft Edge TTS
-- **Vocabulary**: 480 words (5 levels) + 156 action phrases
-- **Triggers**: Entity proximity · Block break/place · Item switch · Player actions
+- **Audio**: 1428 OGG files, Microsoft Edge TTS
+- **Vocabulary**: 480 words (5 levels), 156 action phrases, 60 situational dialogues
+- **Triggers**: Entity proximity · Block break/place · Item switch · Player actions · Trading and discoveries
 - **Display**: Custom JSON UI Override for HUD repositioning
 - **Cooldown**: Shared cooldown pool (nouns & phrases, phrases prioritized)
 - **Progress**: Dynamic Properties with an offline player name index (survives restarts)

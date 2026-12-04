@@ -11,8 +11,10 @@ function defaultProgress() {
     level: 1,
     unlocked: { level1: [], level2: [], level3: [], level4: [], level5: [] },
     phrases: { level1: [], level2: [], level3: [], level4: [], level5: [] },
+    sentences: { level1: [], level2: [], level3: [], level4: [], level5: [] },
     totalWords: 0,
     totalPhrases: 0,
+    totalSentences: 0,
     questsCompleted: 0,
   };
 }
@@ -107,12 +109,17 @@ export function getProgressById(playerId) {
         if (!p.level) p.level = 1;
         if (!p.unlocked) p.unlocked = {};
         if (!p.phrases) p.phrases = {};
+        if (!p.sentences) p.sentences = {};
         for (let i = 1; i <= 5; i++) {
           if (!p.unlocked["level" + i]) p.unlocked["level" + i] = [];
           if (!p.phrases["level" + i]) p.phrases["level" + i] = [];
+          if (!p.sentences["level" + i]) p.sentences["level" + i] = [];
         }
         if (!p.totalWords) p.totalWords = 0;
         if (!p.totalPhrases) p.totalPhrases = 0;
+        let sentenceSum = 0;
+        for (let i = 1; i <= 5; i++) sentenceSum += (p.sentences["level" + i] || []).length;
+        if (!p.totalSentences) p.totalSentences = sentenceSum;
         if (!p.questsCompleted) p.questsCompleted = 0;
         return p;
       } catch {}
@@ -196,6 +203,27 @@ export function incrementQuests(player) {
   const progress = getProgress(player);
   progress.questsCompleted++;
   saveProgress(player, progress);
+}
+
+export function hasSituation(player, situationId) {
+  const progress = getProgress(player);
+  for (let i = 1; i <= 5; i++) {
+    const list = progress.sentences["level" + i] || [];
+    if (list.includes(situationId)) return true;
+  }
+  return false;
+}
+
+/** Unlock a situation. Returns true if it was new. */
+export function unlockSentence(player, situationId, situationLevel) {
+  const progress = getProgress(player);
+  const key = "level" + situationLevel;
+  if (!progress.sentences[key]) progress.sentences[key] = [];
+  if (progress.sentences[key].includes(situationId)) return false;
+  progress.sentences[key].push(situationId);
+  progress.totalSentences++;
+  saveProgress(player, progress);
+  return true;
 }
 
 export function showAlbum(player) {

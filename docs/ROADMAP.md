@@ -1,6 +1,6 @@
 # MC English Learning — Product Roadmap
 *Created: 2026-02-23*
-*Updated: 2026-12-04 — current release v3.3.1*
+*Updated: 2026-12-04 — current release v4.0.0*
 
 ## Vision | 愿景
 让我的世界成为孩子从 5 岁到 12 岁持续学习英语的伙伴。不是教育软件，是让游戏本身变成学习工具。
@@ -38,7 +38,8 @@
   - Death → "Never give up. Try again!"
 - **Target**: +200-300 sentences
 - **Learning**: Game situation → Hear practical sentence → Internalize
-- **Status**: next (v4.0)
+- **Status**: v4.0 core (done) — 60 situations, 78 spoken lines, trading and discovery triggers
+- **Next**: expand the situation library and add more dialogue contexts
 
 ## Age-Based Difficulty | 年龄匹配
 
