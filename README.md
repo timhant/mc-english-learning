@@ -3,7 +3,7 @@
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft-Bedrock%201.26.60%2B-green?logo=minecraft)](https://www.minecraft.net/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Script API](https://img.shields.io/badge/Script%20API-2.11.0-orange)](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/)
-[![Version](https://img.shields.io/badge/Version-4.0.0-brightgreen)]()
+[![Version](https://img.shields.io/badge/Version-4.0.1-brightgreen)]()
 
 **Learn English while playing Minecraft! 边玩我的世界，边学英语！**
 
@@ -152,12 +152,12 @@ Parents type `/eng:words` to check collection progress — like a Pokédex for E
 
 3. Register the behavior pack in `worlds/<world_name>/world_behavior_packs.json`:
    ```json
-   [{ "pack_id": "a3f1d7e2-8c4b-4f6a-9d2e-1b5c8a3f7e90", "version": [4, 0, 0] }]
+   [{ "pack_id": "a3f1d7e2-8c4b-4f6a-9d2e-1b5c8a3f7e90", "version": [4, 0, 1] }]
    ```
 
 4. Register the resource pack in `worlds/<world_name>/world_resource_packs.json`:
    ```json
-   [{ "pack_id": "d4e5f6a7-1b2c-3d4e-5f6a-7b8c9d0e1f2a", "version": [4, 0, 0] }]
+   [{ "pack_id": "d4e5f6a7-1b2c-3d4e-5f6a-7b8c9d0e1f2a", "version": [4, 0, 1] }]
    ```
 
 5. Restart the server. Minecraft 1.26.60+ does not require experiments for this stable Script API version | 重启服务器。1.26.60+ 不需要开启实验功能

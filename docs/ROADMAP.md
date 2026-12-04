@@ -1,6 +1,6 @@
 # MC English Learning — Product Roadmap
 *Created: 2026-02-23*
-*Updated: 2026-12-04 — current release v4.0.0*
+*Updated: 2026-12-04 — current release v4.0.1*
 
 ## Vision | 愿景
 让我的世界成为孩子从 5 岁到 12 岁持续学习英语的伙伴。不是教育软件，是让游戏本身变成学习工具。
