@@ -67,6 +67,7 @@ export function startItemLearning() {
           lastHeldItem.set(player.id, currentItemId);
           continue;
         }
+        const id = word.id;
 
         const playerLevel = getPlayerLevel(player);
         const inLevel = word.level <= playerLevel;
@@ -76,7 +77,7 @@ export function startItemLearning() {
           continue;
         }
 
-        const onCooldown = isOnCooldown(player.id, currentItemId, inLevel);
+        const onCooldown = isOnCooldown(player.id, id, inLevel);
         if (onCooldown) {
           lastHeldItem.set(player.id, currentItemId);
           continue;
@@ -85,21 +86,21 @@ export function startItemLearning() {
         lastHeldItem.set(player.id, currentItemId);
 
         // v3.0: phrase check
-        if (inLevel && hasLearnedNoun(player, currentItemId)) {
-          const phraseEntry = foodPhraseMap.get(currentItemId);
+        if (inLevel && hasLearnedNoun(player, id)) {
+          const phraseEntry = foodPhraseMap.get(id);
           if (phraseEntry) {
-            setCooldown(player.id, currentItemId);
+            setCooldown(player.id, id);
             showPhrase(player, phraseEntry, phraseEntry.level);
             continue;
           }
         }
 
-        setCooldown(player.id, currentItemId);
-        playWordAudio(player, currentItemId);
+        setCooldown(player.id, id);
+        playWordAudio(player, id, "items");
 
 
         if (inLevel) {
-          const result = unlockWord(player, "items", currentItemId, word.level);
+          const result = unlockWord(player, "items", id, word.level);
           showFullExperience(player, word, result.isNew);
           if (result.leveledUp) {
             system.runTimeout(() => { celebrateLevelUp(player, result.newLevel); }, 40);

@@ -9,7 +9,7 @@ export const CONFIG = {
   questTimeoutSeconds: 300,   // quest expires after N seconds
   voiceEnabled: true,         // TTS audio
   maxLevel: 5,
-  playLockTicks: 40,          // 4 seconds playback lock (prevent audio overlap)
+  playLockTicks: 40,          // 2 seconds playback lock (prevent audio overlap)
 };
 
 export const COOLDOWN_TICKS = CONFIG.cooldownSeconds * 20;

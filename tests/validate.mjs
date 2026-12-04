@@ -1,0 +1,236 @@
+// tests/validate.mjs - Static validation for the English Learning addon.
+// Run with: npm test
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { MinecraftBlockTypes, MinecraftEntityTypes, MinecraftItemTypes } from "@minecraft/vanilla-data";
+import { levels, entityMap, blockMap, itemMap } from "../EnglishLearning_BP/scripts/vocab/index.js";
+import { phrasesByLevel } from "../EnglishLearning_BP/scripts/phraseData.js";
+import { getAudioKey } from "../EnglishLearning_BP/scripts/audioKeys.js";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const BP = path.join(ROOT, "EnglishLearning_BP");
+const RP = path.join(ROOT, "EnglishLearning_RP");
+const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
+const TARGET_ENGINE = [1, 26, 60];
+
+const failures = [];
+function fail(section, message) {
+  failures.push(`[${section}] ${message}`);
+}
+function readJson(rel) {
+  const p = path.join(ROOT, rel);
+  try {
+    return JSON.parse(fs.readFileSync(p, "utf8"));
+  } catch (e) {
+    fail("json", `${rel}: ${e.message}`);
+    return null;
+  }
+}
+
+// ---------------------------------------------------------------- manifests
+const bpManifest = readJson("EnglishLearning_BP/manifest.json");
+const rpManifest = readJson("EnglishLearning_RP/manifest.json");
+
+function sameVersion(a, b) {
+  return Array.isArray(a) && a.length === b.length && a.every((v, i) => v === b[i]);
+}
+
+if (bpManifest) {
+  const v = PKG.version.split(".").map(Number);
+  if (!sameVersion(bpManifest.header.version, v)) {
+    fail("manifest", `BP header.version ${JSON.stringify(bpManifest.header.version)} != package.json ${PKG.version}`);
+  }
+  if (!sameVersion(bpManifest.modules[0].version, v)) {
+    fail("manifest", `BP module version != ${PKG.version}`);
+  }
+  if (!sameVersion(bpManifest.header.min_engine_version, TARGET_ENGINE)) {
+    fail("manifest", `BP min_engine_version != ${TARGET_ENGINE.join(".")}`);
+  }
+  const dep = bpManifest.dependencies.find((d) => d.module_name === "@minecraft/server");
+  if (!dep) fail("manifest", "BP is missing the @minecraft/server dependency");
+  else if (dep.version !== PKG.devDependencies["@minecraft/server"]) {
+    fail("manifest", `BP @minecraft/server ${dep.version} != package.json ${PKG.devDependencies["@minecraft/server"]}`);
+  }
+}
+
+if (rpManifest && bpManifest) {
+  const v = PKG.version.split(".").map(Number);
+  if (!sameVersion(rpManifest.header.version, v)) fail("manifest", `RP header.version != ${PKG.version}`);
+  if (!sameVersion(rpManifest.modules[0].version, v)) fail("manifest", `RP module version != ${PKG.version}`);
+  if (!sameVersion(rpManifest.header.min_engine_version, TARGET_ENGINE)) {
+    fail("manifest", `RP min_engine_version != ${TARGET_ENGINE.join(".")}`);
+  }
+  const dep = bpManifest.dependencies.find((d) => d.uuid === rpManifest.header.uuid);
+  if (!dep) fail("manifest", "BP does not depend on the RP uuid");
+}
+
+// ---------------------------------------------------------------- docs version
+const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+if (!readme.includes(`Version-${PKG.version}-`)) fail("docs", `README version badge is not ${PKG.version}`);
+const changelog = fs.readFileSync(path.join(ROOT, "CHANGELOG.md"), "utf8");
+const topEntry = changelog.match(/^## v?([0-9]+\.[0-9]+\.[0-9]+)/m);
+if (!topEntry || topEntry[1] !== PKG.version) {
+  fail("docs", `CHANGELOG top entry ${topEntry ? topEntry[1] : "missing"} != ${PKG.version}`);
+}
+
+// ---------------------------------------------------------------- vocabulary
+const blocks = new Set(Object.values(MinecraftBlockTypes));
+const entities = new Set(Object.values(MinecraftEntityTypes));
+const items = new Set(Object.values(MinecraftItemTypes));
+const validPool = { blocks, entities, items };
+
+const words = [];
+for (let i = 0; i < levels.length; i++) {
+  const level = i + 1;
+  for (const category of ["entities", "blocks", "items"]) {
+    for (const entry of levels[i][category] || []) {
+      words.push({ ...entry, category, level });
+    }
+  }
+}
+
+const seenIds = new Map();
+const seenAliases = new Map();
+const allIds = new Set();
+const seenWords = new Map();
+for (const word of words) {
+  const idKey = `${word.category}:${word.id}`;
+  if (seenIds.has(idKey)) fail("vocab", `duplicate ${word.category} id ${word.id}`);
+  seenIds.set(idKey, word);
+  allIds.add(word.id);
+
+  const pool = validPool[word.category];
+  if (!pool.has(word.id)) fail("vocab", `${word.id} is not a valid ${word.category} id in the target engine`);
+
+  for (const alias of word.aliases || []) {
+    if (!pool.has(alias)) fail("vocab", `${word.id} alias ${alias} is not a valid ${word.category} id`);
+    const aliasKey = `${word.category}:${alias}`;
+    if (seenIds.has(aliasKey) || seenAliases.has(aliasKey)) fail("vocab", `${word.id} alias ${alias} collides with another entry`);
+    seenAliases.set(aliasKey, word);
+  }
+
+  const key = `${word.en}|${word.cn}`;
+  if (seenWords.has(key)) fail("vocab", `duplicate word "${word.en} / ${word.cn}" (${seenWords.get(key)} and ${word.id})`);
+  seenWords.set(key, word.id);
+}
+
+const lookupMaps = { entities: entityMap, blocks: blockMap, items: itemMap };
+for (const word of words) {
+  const map = lookupMaps[word.category];
+  if (map.get(word.id)?.id !== word.id) {
+    fail("vocab", `${word.id} is missing from the ${word.category} lookup map`);
+  }
+  for (const alias of word.aliases || []) {
+    if (map.get(alias)?.id !== word.id) {
+      fail("vocab", `${word.id} alias ${alias} is not registered in the ${word.category} lookup map`);
+    }
+  }
+}
+
+// ---------------------------------------------------------------- phrases
+const phraseEntries = [];
+for (const key of Object.keys(phrasesByLevel)) {
+  for (const phrase of phrasesByLevel[key]) phraseEntries.push(phrase);
+}
+const seenPhraseText = new Set();
+for (const phrase of phraseEntries) {
+  if (seenPhraseText.has(phrase.en)) fail("phrases", `duplicate phrase "${phrase.en}"`);
+  seenPhraseText.add(phrase.en);
+
+  if (phrase.requires && !allIds.has(phrase.requires)) {
+    fail("phrases", `"${phrase.en}" requires unknown word ${phrase.requires}`);
+  }
+  if (phrase.trigger === "kill" && !entities.has(phrase.entity)) {
+    fail("phrases", `"${phrase.en}" kill target ${phrase.entity} is not a valid entity id`);
+  }
+  if (phrase.trigger === "break" || phrase.trigger === "place") {
+    if (!blocks.has(phrase.block)) fail("phrases", `"${phrase.en}" block target ${phrase.block} is not a valid block id`);
+  }
+  if (phrase.trigger === "food" && !items.has(phrase.item) && !blocks.has(phrase.item)) {
+    fail("phrases", `"${phrase.en}" item target ${phrase.item} is not a valid item id`);
+  }
+}
+
+// ---------------------------------------------------------------- audio
+const soundDefs = readJson("EnglishLearning_RP/sounds/sound_definitions.json")?.sound_definitions || {};
+
+function phraseSlug(en) {
+  return "phrase." + en.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/_+$/, "");
+}
+function checkSound(section, soundId) {
+  const def = soundDefs[soundId];
+  if (!def) {
+    fail(section, `missing sound definition ${soundId}`);
+    return;
+  }
+  for (const sound of def.sounds) {
+    const name = typeof sound === "string" ? sound : sound.name;
+    if (!fs.existsSync(path.join(RP, name + ".ogg"))) {
+      fail(section, `sound ${soundId} points to missing file ${name}.ogg`);
+    }
+  }
+}
+
+const usedSounds = new Set();
+for (const word of words) {
+  for (const suffix of ["_en", "_cn"]) {
+    const id = `eng.${getAudioKey(word.id, word.category)}${suffix}`;
+    usedSounds.add(id);
+    checkSound("audio", id);
+  }
+}
+for (const phrase of phraseEntries) {
+  for (const suffix of ["_en", "_cn"]) {
+    const id = `eng.${phraseSlug(phrase.en)}${suffix}`;
+    usedSounds.add(id);
+    checkSound("audio", id);
+  }
+}
+for (const id of Object.keys(soundDefs)) {
+  if (!usedSounds.has(id)) fail("audio", `unused sound definition ${id}`);
+}
+
+// ---------------------------------------------------------------- script API
+const serverTypes = fs.readFileSync(path.join(ROOT, "node_modules/@minecraft/server/index.d.ts"), "utf8");
+function classMembers(name) {
+  const start = serverTypes.indexOf(`export class ${name} {`);
+  if (start === -1) return null;
+  const body = serverTypes.slice(start);
+  const end = body.indexOf("\n}");
+  return new Set([...body.slice(0, end).matchAll(/readonly (\w+):/g)].map((m) => m[1]));
+}
+const eventClasses = {
+  "world.afterEvents": classMembers("WorldAfterEvents"),
+  "world.beforeEvents": classMembers("WorldBeforeEvents"),
+  "system.afterEvents": classMembers("SystemAfterEvents"),
+  "system.beforeEvents": classMembers("SystemBeforeEvents"),
+};
+
+function walk(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const p = path.join(dir, entry.name);
+    return entry.isDirectory() ? walk(p) : [p];
+  });
+}
+
+for (const file of walk(path.join(BP, "scripts")).filter((f) => f.endsWith(".js"))) {
+  const source = fs.readFileSync(file, "utf8");
+  for (const m of source.matchAll(/\b(world|system)\.(afterEvents|beforeEvents)\.(\w+)/g)) {
+    const key = `${m[1]}.${m[2]}`;
+    const members = eventClasses[key];
+    if (members && !members.has(m[3])) {
+      fail("api", `${path.relative(ROOT, file)} uses ${key}.${m[3]}, which does not exist in @minecraft/server ${PKG.devDependencies["@minecraft/server"]}`);
+    }
+  }
+}
+
+// ---------------------------------------------------------------- report
+if (failures.length) {
+  console.error(`Validation failed with ${failures.length} problem(s):\n`);
+  for (const failure of failures) console.error("  " + failure);
+  process.exit(1);
+}
+
+const counts = levels.map((level, i) => `Lv${i + 1}=${level.entities.length + level.blocks.length + (level.items || []).length}`);
+console.log(`Validation passed: ${words.length} words (${counts.join(", ")}), ${phraseEntries.length} phrases, ${Object.keys(soundDefs).length} sounds.`);

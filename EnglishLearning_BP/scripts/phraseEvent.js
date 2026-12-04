@@ -152,6 +152,16 @@ export function startPhraseEvents() {
     } catch (e) {}
   }, STATUS_CHECK_INTERVAL);
 
+  // --- Death detection ---
+  try {
+    world.afterEvents.entityDie.subscribe((event) => {
+      const entity = event.deadEntity;
+      if (!entity || entity.typeId !== "minecraft:player") return;
+      const phrase = statusPhrases.find(p => p.event === "player_death");
+      if (phrase) showPhrase(entity, phrase, phrase.level);
+    });
+  } catch (e) {}
+
   // --- Death/Respawn detection ---
   try {
     world.afterEvents.playerSpawn.subscribe((event) => {

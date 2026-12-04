@@ -11,7 +11,7 @@
 - **Content**: Nouns — animal names, block names, item names
 - **Target**: 400-500 words
 - **Learning**: See → Hear → Remember
-- **Status**: v2.x (current focus)
+- **Status**: v3.1 (done)
 
 ### Phase 2: Phrase Composition 短语组合（Age 8-10）
 - **Trigger**: Player actions (kill, craft, feed, trade, weather events)
@@ -24,7 +24,7 @@
   - On fire → "You're on fire!" / "你着火了！"
 - **Target**: +300-400 phrases on top of Phase 1 nouns
 - **Learning**: Do action → Hear sentence → Understand context
-- **Status**: v3.0 (planned)
+- **Status**: v3.0 (done)
 
 ### Phase 3: Situational Dialogue 情景对话（Age 10-12）
 - **Trigger**: Village trading, achievements, game events
@@ -36,7 +36,7 @@
   - Death → "Never give up. Try again!"
 - **Target**: +200-300 sentences
 - **Learning**: Game situation → Hear practical sentence → Internalize
-- **Status**: Long-term (v4.0+)
+- **Status**: next (v4.0)
 
 ## Age-Based Difficulty | 年龄匹配
 

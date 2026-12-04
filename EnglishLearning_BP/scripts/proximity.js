@@ -57,16 +57,17 @@ export function startProximityDetection() {
             const typeId = entity.typeId;
             const word = entityMap.get(typeId);
             if (!word) continue;
+            const id = word.id;
 
             const inLevel = word.level <= playerLevel;
 
             if (inLevel) {
-              if (isOnCooldown(player.id, typeId, true)) continue;
-              setCooldown(player.id, typeId);
+              if (isOnCooldown(player.id, id, true)) continue;
+              setCooldown(player.id, id);
 
-              playWordAudio(player, typeId);
+              playWordAudio(player, id, "entities");
 
-              const result = unlockWord(player, "entities", typeId, word.level);
+              const result = unlockWord(player, "entities", id, word.level);
               showFullExperience(player, word, result.isNew);
 
               if (result.leveledUp) {
@@ -75,10 +76,10 @@ export function startProximityDetection() {
                 }, 40);
               }
             } else if (CONFIG.outOfLevelEnabled) {
-              if (isOnCooldown(player.id, typeId, false)) continue;
-              setCooldown(player.id, typeId);
+              if (isOnCooldown(player.id, id, false)) continue;
+              setCooldown(player.id, id);
 
-              playWordAudio(player, typeId);
+              playWordAudio(player, id, "entities");
 
               showLightExperience(player, word);
             }

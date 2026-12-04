@@ -16,14 +16,20 @@ for (let i = 0; i < levels.length; i++) {
   const lvl = levels[i];
   const levelNum = i + 1;
   for (const e of lvl.entities) {
-    entityMap.set(e.id, { ...e, level: levelNum });
+    const entry = { ...e, level: levelNum };
+    entityMap.set(e.id, entry);
+    for (const alias of e.aliases || []) entityMap.set(alias, entry);
   }
   for (const b of lvl.blocks) {
-    blockMap.set(b.id, { ...b, level: levelNum });
+    const entry = { ...b, level: levelNum };
+    blockMap.set(b.id, entry);
+    for (const alias of b.aliases || []) blockMap.set(alias, entry);
   }
   if (lvl.items) {
     for (const item of lvl.items) {
-      itemMap.set(item.id, { ...item, level: levelNum });
+      const entry = { ...item, level: levelNum };
+      itemMap.set(item.id, entry);
+      for (const alias of item.aliases || []) itemMap.set(alias, entry);
     }
   }
 }

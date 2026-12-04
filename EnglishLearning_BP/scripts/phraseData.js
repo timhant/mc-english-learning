@@ -27,7 +27,7 @@ export const phrasesByLevel = {
     { trigger: "break", block: "minecraft:copper_ore", en: "Mine copper ore", cn: "挖掘铜矿", requires: "minecraft:copper_ore" },
     { trigger: "break", block: "minecraft:clay", en: "Dig the clay", cn: "挖掘粘土", requires: "minecraft:clay" },
     { trigger: "break", block: "minecraft:grass_block", en: "Dig the grass", cn: "挖掘草方块", requires: "minecraft:grass_block" },
-    { trigger: "break", block: "minecraft:leaves", en: "Break the leaves", cn: "打碎树叶", requires: "minecraft:leaves" },
+    { trigger: "break", block: "minecraft:oak_leaves", en: "Break the leaves", cn: "打碎树叶", requires: "minecraft:oak_leaves" },
 
     // Place phrases
     { trigger: "place", block: "minecraft:torch", en: "Place a torch", cn: "放置火把", requires: "minecraft:torch" },
@@ -35,8 +35,8 @@ export const phrasesByLevel = {
     { trigger: "place", block: "minecraft:crafting_table", en: "Place a crafting table", cn: "放置工作台", requires: "minecraft:crafting_table" },
     { trigger: "place", block: "minecraft:furnace", en: "Place a furnace", cn: "放置熔炉", requires: "minecraft:furnace" },
     { trigger: "place", block: "minecraft:chest", en: "Place a chest", cn: "放置箱子", requires: "minecraft:chest" },
-    { trigger: "place", block: "minecraft:door", en: "Place a door", cn: "放置门", requires: "minecraft:door" },
-    { trigger: "place", block: "minecraft:fence", en: "Build a fence", cn: "建造栅栏", requires: "minecraft:fence" },
+    { trigger: "place", block: "minecraft:wooden_door", en: "Place a door", cn: "放置门", requires: "minecraft:wooden_door" },
+    { trigger: "place", block: "minecraft:oak_fence", en: "Build a fence", cn: "建造栅栏", requires: "minecraft:oak_fence" },
     { trigger: "place", block: "minecraft:ladder", en: "Place a ladder", cn: "放置梯子", requires: "minecraft:ladder" },
     { trigger: "place", block: "minecraft:cobblestone", en: "Build with cobblestone", cn: "用圆石建造", requires: "minecraft:cobblestone" },
     { trigger: "place", block: "minecraft:oak_planks", en: "Build with oak planks", cn: "用橡木板建造", requires: "minecraft:oak_planks" },
@@ -44,8 +44,8 @@ export const phrasesByLevel = {
     // Food phrases
     { trigger: "food", item: "minecraft:apple", en: "Eat an apple", cn: "吃苹果", requires: "minecraft:apple" },
     { trigger: "food", item: "minecraft:bread", en: "Eat some bread", cn: "吃面包", requires: "minecraft:bread" },
-    { trigger: "food", item: "minecraft:raw_beef", en: "Hold raw beef", cn: "拿着生牛肉", requires: "minecraft:raw_beef" },
-    { trigger: "food", item: "minecraft:raw_chicken", en: "Hold raw chicken", cn: "拿着生鸡肉", requires: "minecraft:raw_chicken" },
+    { trigger: "food", item: "minecraft:beef", en: "Hold raw beef", cn: "拿着生牛肉", requires: "minecraft:beef" },
+    { trigger: "food", item: "minecraft:chicken", en: "Hold raw chicken", cn: "拿着生鸡肉", requires: "minecraft:chicken" },
 
     // Weather/Status phrases
     { trigger: "weather", event: "rain", en: "It's raining", cn: "下雨了", requires: null },
@@ -119,9 +119,9 @@ export const phrasesByLevel = {
 
     // Break phrases
     { trigger: "break", block: "minecraft:amethyst_block", en: "Mine the amethyst", cn: "挖掘紫水晶", requires: "minecraft:amethyst_block" },
-    { trigger: "break", block: "minecraft:cobweb", en: "Break the cobweb", cn: "打碎蛛网", requires: "minecraft:cobweb" },
+    { trigger: "break", block: "minecraft:web", en: "Break the cobweb", cn: "打碎蛛网", requires: "minecraft:web" },
     { trigger: "break", block: "minecraft:moss_block", en: "Break the moss", cn: "打碎苔藓", requires: "minecraft:moss_block" },
-    { trigger: "break", block: "minecraft:coral_block", en: "Break the coral", cn: "打碎珊瑚", requires: "minecraft:coral_block" },
+    { trigger: "break", block: "minecraft:brain_coral_block", en: "Break the coral", cn: "打碎珊瑚", requires: "minecraft:brain_coral_block" },
     { trigger: "break", block: "minecraft:dripstone_block", en: "Mine the dripstone", cn: "挖掘滴水石", requires: "minecraft:dripstone_block" },
     { trigger: "break", block: "minecraft:bone_block", en: "Mine the bone block", cn: "挖掘骨块", requires: "minecraft:bone_block" },
     { trigger: "break", block: "minecraft:sponge", en: "Break the sponge", cn: "打碎海绵", requires: "minecraft:sponge" },
@@ -202,7 +202,7 @@ export const phrasesByLevel = {
     // Place phrases
     { trigger: "place", block: "minecraft:beacon", en: "Place a beacon", cn: "放置信标", requires: "minecraft:beacon" },
     { trigger: "place", block: "minecraft:conduit", en: "Place a conduit", cn: "放置潮涌核心", requires: "minecraft:conduit" },
-    { trigger: "place", block: "minecraft:shulker_box", en: "Place a shulker box", cn: "放置潜影盒", requires: "minecraft:shulker_box" },
+    { trigger: "place", block: "minecraft:undyed_shulker_box", en: "Place a shulker box", cn: "放置潜影盒", requires: "minecraft:undyed_shulker_box" },
     { trigger: "place", block: "minecraft:lodestone", en: "Place a lodestone", cn: "放置磁石", requires: "minecraft:lodestone" },
     { trigger: "place", block: "minecraft:end_rod", en: "Place an end rod", cn: "放置末地烛", requires: "minecraft:end_rod" },
 

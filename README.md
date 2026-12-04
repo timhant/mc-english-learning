@@ -1,9 +1,9 @@
 # 🎓 MC English Learning | 我的世界基岩版英语启蒙 Addon
 
-[![Minecraft Bedrock](https://img.shields.io/badge/Minecraft-Bedrock%201.21.60%2B-green?logo=minecraft)](https://www.minecraft.net/)
+[![Minecraft Bedrock](https://img.shields.io/badge/Minecraft-Bedrock%201.26.60%2B-green?logo=minecraft)](https://www.minecraft.net/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Script API](https://img.shields.io/badge/Script%20API-2.0.0-orange)](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/)
-[![Version](https://img.shields.io/badge/Version-3.0.1-brightgreen)]()
+[![Script API](https://img.shields.io/badge/Script%20API-2.11.0-orange)](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/)
+[![Version](https://img.shields.io/badge/Version-3.1.0-brightgreen)]()
 
 **Learn English while playing Minecraft! 边玩我的世界，边学英语！**
 
@@ -19,19 +19,18 @@ A Minecraft Bedrock Edition addon that helps **preschool and early-school childr
 
 ## Features
 
-### 📚 484 Words — 5-Level Gameplay Progression
+### 📚 480 Words — 5-Level Gameplay Progression
 
 Words are organized into 5 levels that mirror natural Minecraft progression:
 
 | Level | Theme | Words |
 |:---:|:---|:---:|
-| ⭐ Lv1 | First Day — farm animals, basic blocks, first night | 96 |
-| ⭐⭐ Lv2 | First Week — building, mining, villagers, early farms | 118 |
-| ⭐⭐⭐ Lv3 | Exploration — biomes, ruins, hostile mobs, deep caves | 95 |
-| ⭐⭐⭐⭐ Lv4 | Nether Journey — nether mobs, brewing, enchanting | 70 |
+| ⭐ Lv1 | First Day — farm animals, basic blocks, first night | 101 |
+| ⭐⭐ Lv2 | First Week — building, mining, villagers, early farms | 136 |
+| ⭐⭐⭐ Lv3 | Exploration — biomes, ruins, hostile mobs, deep caves | 115 |
+| ⭐⭐⭐⭐ Lv4 | Nether Journey — nether mobs, brewing, enchanting | 73 |
 | ⭐⭐⭐⭐⭐ Lv5 | The End — endgame content, rare blocks, final boss | 55 |
-| | + v2.7 Supplementary | 49 |
-| | **Total** | **484** |
+| | **Total** | **480** |
 
 Unlock 80% of words in your current level to advance!
 
@@ -65,28 +64,27 @@ Auto quests every 5 minutes — find an entity or mine/place a block. Rewards fo
 ### 🔊 Audio System
 
 - **Bilingual TTS**: English first (JennyNeural), then Chinese (XiaoxiaoNeural)
-- **1276+ audio files** via Microsoft Edge TTS
+- **1272 audio files** via Microsoft Edge TTS
 - **Playback lock** (2s) prevents audio overlap — clean, calm, child-friendly
 
 ### 📖 Word Album
 
-Parents type `/words` to check collection progress — like a Pokédex for English words!
+Parents type `/eng:words` to check collection progress — like a Pokédex for English words!
 
 ---
 
 ## 功能介绍
 
-### 📚 484 个单词 — 5 级游戏进程分级
+### 📚 480 个单词 — 5 级游戏进程分级
 
 | 等级 | 主题 | 词数 |
 |:---:|:---|:---:|
-| ⭐ Lv1 | 第一天 — 农场动物、基础方块、第一夜 | 96 |
-| ⭐⭐ Lv2 | 第一周 — 建造、挖矿、村民、早期农场 | 118 |
-| ⭐⭐⭐ Lv3 | 探索期 — 生态群系、遗迹、敌对怪物、深层洞穴 | 95 |
-| ⭐⭐⭐⭐ Lv4 | 下界征途 — 下界生物、药水酿造、附魔 | 70 |
+| ⭐ Lv1 | 第一天 — 农场动物、基础方块、第一夜 | 101 |
+| ⭐⭐ Lv2 | 第一周 — 建造、挖矿、村民、早期农场 | 136 |
+| ⭐⭐⭐ Lv3 | 探索期 — 生态群系、遗迹、敌对怪物、深层洞穴 | 115 |
+| ⭐⭐⭐⭐ Lv4 | 下界征途 — 下界生物、药水酿造、附魔 | 73 |
 | ⭐⭐⭐⭐⭐ Lv5 | 终末之地 — 末地内容、稀有方块、最终 Boss | 55 |
-| | + v2.7 补充词汇 | 49 |
-| | **总计** | **484** |
+| | **总计** | **480** |
 
 解锁当前等级 80% 单词即可升级！
 
@@ -115,7 +113,7 @@ Parents type `/words` to check collection progress — like a Pokédex for Engli
 ### 🔊 音频系统
 
 - **双语 TTS**：先英文（JennyNeural），后中文（XiaoxiaoNeural）
-- **1276+ 音频文件**，Microsoft Edge TTS 生成
+- **1272 音频文件**，Microsoft Edge TTS 生成
 - **播放锁**（2秒）防止音频重叠 — 干净、平静、儿童友好
 
 ---
@@ -168,7 +166,7 @@ Parents type `/words` to check collection progress — like a Pokédex for Engli
 | Switch held item 切换手持物品 | Item name + voice 物品名称 + 语音 |
 | Jump/eat/attack/sneak… 跳跃/吃/攻击/潜行 | English phrase + voice 英语短语 + 语音 |
 | Wait 5 minutes 等待5分钟 | Auto quest 自动任务 |
-| `/words` | View word album 查看单词图鉴 |
+| `/eng:words` | View word album 查看单词图鉴 |
 
 **Tip for parents**: Play together! Voice narration reads everything aloud — even parents who aren't confident in English can learn alongside their kids.
 
@@ -179,22 +177,25 @@ Parents type `/words` to check collection progress — like a Pokédex for Engli
 ```
 EnglishLearning_BP/              # Behavior Pack (logic)
 ├── manifest.json
-├── config.json                   # Runtime settings
 └── scripts/
     ├── main.js                   # Entry point, event registration
-    ├── config.js                 # Config reader
+    ├── config.js                 # Runtime configuration
     ├── proximity.js              # Entity proximity detection
     ├── blockLearn.js             # Block break/place learning
     ├── itemLearn.js              # Item hold/switch learning
-    ├── phraseLearn.js            # Action phrase triggers
+    ├── phraseKill.js             # Kill phrase triggers
+    ├── phraseEvent.js            # Weather/status phrase triggers
+    ├── phraseCore.js             # Phrase display and prerequisite checks
+    ├── phraseData.js             # 156 action phrases
     ├── quest.js                  # Auto quests
     ├── progress.js               # Player progress tracking
     ├── levelUp.js                # Level-up celebration & rewards
+    ├── cooldown.js               # Shared cooldown tracking
     ├── voice.js                  # Voice playback + playback lock
+    ├── audioKeys.js              # Word id to audio key mapping
     └── vocab/
         ├── index.js              # Vocabulary aggregator
-        ├── level1.js ~ level5.js # Word definitions per level
-        └── phrases.js            # 156 action phrases
+        └── level1.js ~ level5.js # Word definitions per level
 
 EnglishLearning_RP/              # Resource Pack (audio + UI)
 ├── manifest.json
@@ -202,7 +203,7 @@ EnglishLearning_RP/              # Resource Pack (audio + UI)
 │   └── hud_screen.json           # Custom HUD positioning (JSON UI Override)
 └── sounds/
     ├── sound_definitions.json
-    └── eng/                      # 1276+ audio files
+    └── eng/                      # 1272 audio files
 ```
 
 ---
@@ -224,10 +225,10 @@ Edit `EnglishLearning_BP/config.js`:
 
 ## 🛠️ Technical Details | 技术细节
 
-- **Platform**: Minecraft Bedrock Edition 1.21.60+
-- **API**: `@minecraft/server` 2.0.0 (Script API)
-- **Audio**: 1276+ OGG files, Microsoft Edge TTS
-- **Vocabulary**: 484 words (5 levels) + 156 action phrases
+- **Platform**: Minecraft Bedrock Edition 1.26.60+
+- **API**: `@minecraft/server` 2.11.0 (Script API)
+- **Audio**: 1272 OGG files, Microsoft Edge TTS
+- **Vocabulary**: 480 words (5 levels) + 156 action phrases
 - **Triggers**: Entity proximity · Block break/place · Item switch · Player actions
 - **Display**: Custom JSON UI Override for HUD repositioning
 - **Cooldown**: Shared cooldown pool (nouns & phrases, phrases prioritized)

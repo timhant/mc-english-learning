@@ -38,32 +38,33 @@ function handleBlock(player, blockId, actionType) {
   try {
     const word = blockMap.get(blockId);
     if (!word) return;
+    const id = word.id;
 
     const playerLevel = getPlayerLevel(player);
     const inLevel = word.level <= playerLevel;
     const tick = system.currentTick;
 
     if (!inLevel && !CONFIG.outOfLevelEnabled) return;
-    if (isOnCooldown(player.id, blockId, inLevel)) return;
+    if (isOnCooldown(player.id, id, inLevel)) return;
 
     // v3.0: If noun is already learned, try to show phrase instead
-    if (inLevel && hasLearnedNoun(player, blockId)) {
+    if (inLevel && hasLearnedNoun(player, id)) {
       const phraseMap = actionType === "break" ? breakPhraseMap : placePhraseMap;
-      const phraseEntry = phraseMap.get(blockId);
+      const phraseEntry = phraseMap.get(id);
       if (phraseEntry) {
-        setCooldown(player.id, blockId);
+        setCooldown(player.id, id);
         showPhrase(player, phraseEntry, phraseEntry.level);
         return;
       }
     }
 
     // Fall through to noun display
-    setCooldown(player.id, blockId);
+    setCooldown(player.id, id);
 
-    playWordAudio(player, blockId);
+    playWordAudio(player, id, "blocks");
 
     if (inLevel) {
-      const result = unlockWord(player, "blocks", blockId, word.level);
+      const result = unlockWord(player, "blocks", id, word.level);
       showFullExperience(player, word, result.isNew);
 
       if (result.leveledUp) {

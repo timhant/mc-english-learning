@@ -6,7 +6,7 @@ Thank you for your interest in contributing! 感谢你的关注和贡献！
 
 ### Adding Vocabulary | 添加词汇
 
-1. Edit `EnglishLearning_BP/scripts/vocabulary.js`
+1. Edit the matching file under `EnglishLearning_BP/scripts/vocab/` (`level1.js` to `level5.js`)
 2. Add entries following the existing format:
 
 ```javascript
@@ -15,18 +15,19 @@ Thank you for your interest in contributing! 感谢你的关注和贡献！
 
 3. Make sure the `id` matches the **Bedrock Edition** entity/block ID (may differ from Java Edition)
 4. Add the phonetic transcription using IPA symbols
+5. Run `npm test` to validate ids, phrase targets, and audio files
 
 ### Adding a New Language | 添加新语言
 
 1. Fork the repository
-2. In `vocabulary.js`, add a new property to each entry (e.g., `ja` for Japanese, `ko` for Korean)
+2. In the files under `vocab/`, add a new property to each entry (e.g., `ja` for Japanese, `ko` for Korean)
 3. Update the display functions in `proximity.js` and `blockLearn.js` to show the new language
 4. Update `README.md` with the new language info
 5. Submit a Pull Request
 
 ### Testing | 测试
 
-- Test on BDS 1.21.60+ (or latest)
+- Test on BDS 1.26.60+ (or latest)
 - Test on single player (Windows, Android, iOS if possible)
 - Verify that proximity detection works correctly
 - Check that progress saves and loads properly across sessions

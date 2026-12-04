@@ -1,5 +1,35 @@
 # Changelog | 更新日志
 
+## v3.1.0 (2026-12-04)
+
+### Added
+- 新增零依赖静态校验测试 `npm test`：校验 manifest 版本一致性、词条 ID 合法性、短语触发目标、音频定义与文件对应、脚本事件 API 可用性
+- 新增 `audioKeys.js`：把词条 ID 到音频 key 的映射从 `voice.js` 中解耦，并支持按类别区分同名 ID
+- 新增 `player_death` 状态短语触发（`world.afterEvents.entityDie`）
+- 通用词条支持 `aliases` 多 ID 映射（羊毛、地毯、台阶、楼梯、门、栅栏、告示牌、按钮、压力板、混凝土、陶瓦、树叶、珊瑚块、潜影盒、染料、地图等）
+
+### Fixed
+- 修复 `/words` 与 `/album` 命令不可用的问题：`world.afterEvents.chatSend` 在 `@minecraft/server` 2.x 中不存在，改用启动事件注册原生自定义命令 `/eng:words` 与 `/eng:album`
+- 修正 45 个在目标引擎中不存在的词条 ID，例如 `raw_beef → beef`、`cobweb → web`、`gold_sword → golden_sword`、`item_frame → frame`、`lily_pad → waterlily`、`sugarcane → reeds`、`note_block → noteblock`、`stonebrick → stone_bricks`
+- 修正 8 个无效短语触发目标：`leaves`、`door`、`fence`、`cobweb`、`coral_block`、`shulker_box`、`raw_beef`、`raw_chicken`
+- 删除无法触发的重复或不存在词条：`evoker`、`zombified_piglin`、`tipped_arrow`、`spectral_arrow`，词数由 484 调整为 480
+- 删除 4 个孤立音频定义与音频文件
+
+### Changed
+- 目标引擎升级到 Minecraft Bedrock 1.26.60，`@minecraft/server` 升级到 2.11.0
+- 统一 BP、RP、README、`package.json` 版本为 3.1.0
+- 删除死代码 `vocabulary.js` 与无效配置 `config.json`，运行时配置统一由 `config.js` 提供
+- 修正 README 词数表、音频数量与命令说明
+
+---
+
+## v3.0.2 (2026-02-26)
+
+### Fixed
+- 状态短语改为边沿触发：着火、溺水、低血量、鞘翅飞行只在状态切换时触发一次，不再持续刷屏
+
+---
+
 ## v3.0.1 (2026-02-25)
 
 ### Added
