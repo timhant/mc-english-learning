@@ -18,3 +18,15 @@ package-lock.json
 *.mcaddon
 mc_audio_edge/
 *.bak
+
+# AI agent configs (local only)
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursorrules
+.cursor/
+.claude/
+.codex/
+.opencode/
+.aider*
+.github/copilot-instructions.md
