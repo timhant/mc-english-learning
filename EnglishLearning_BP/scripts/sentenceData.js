@@ -1,5 +1,5 @@
-// sentenceData.js - v4.1 situational sentences and dialogues
-// Trigger types: join | interact | interactBlock | pickup | kill | place | death | respawn | lowHealth | hunger | toolBreak | time | weather | onFire
+// sentenceData.js - v4.2 situational sentences and dialogues
+// Trigger types: join | interact | interactBlock | pickup | kill | place | death | respawn | lowHealth | hunger | toolBreak | time | weather | onFire | break
 // Each situation unlocks once per player when its level is reached.
 
 export const situationsByLevel = {
@@ -282,6 +282,43 @@ export const situationsByLevel = {
         { speaker: "Narrator", en: "You're on fire! Jump into water!", cn: "你着火了！快跳进水里！" },
       ],
     },
+    // v4.2 crafting and station milestones.
+    {
+      id: "first_crafting_table",
+      trigger: "pickup",
+      target: "minecraft:crafting_table",
+      once: true,
+      lines: [
+        { speaker: "You", en: "A crafting table! Now we can make tools.", cn: "工作台！现在我们可以做工具了。" },
+      ],
+    },
+    {
+      id: "first_furnace",
+      trigger: "pickup",
+      target: "minecraft:furnace",
+      once: true,
+      lines: [
+        { speaker: "You", en: "A furnace! We can smelt ore now.", cn: "熔炉！现在我们可以冶炼矿石了。" },
+      ],
+    },
+    {
+      id: "first_chest",
+      trigger: "pickup",
+      target: "minecraft:chest",
+      once: true,
+      lines: [
+        { speaker: "You", en: "A chest! Let's store our things.", cn: "箱子！我们把东西存起来吧。" },
+      ],
+    },
+    {
+      id: "place_torch",
+      trigger: "place",
+      target: "minecraft:torch",
+      cooldown: 400,
+      lines: [
+        { speaker: "You", en: "A torch! Now it's brighter here.", cn: "火把！这里更亮了。" },
+      ],
+    },
   ],
 
   level2: [
@@ -400,6 +437,47 @@ export const situationsByLevel = {
         { speaker: "You", en: "A pumpkin! Let's make a jack-o'-lantern.", cn: "一个南瓜！我们来做南瓜灯吧。" },
       ],
     },
+    {
+      id: "first_iron_pickaxe",
+      trigger: "pickup",
+      target: "minecraft:iron_pickaxe",
+      once: true,
+      lines: [
+        {
+          speaker: "You",
+          en: "An iron pickaxe! It's stronger than stone.",
+          cn: "铁镐！它比石镐更强。",
+          cnTts: "铁稿！它比石稿更强。",
+        },
+      ],
+    },
+    {
+      id: "first_shield",
+      trigger: "pickup",
+      target: "minecraft:shield",
+      once: true,
+      lines: [
+        { speaker: "You", en: "A shield! It can block attacks.", cn: "盾牌！它可以挡住攻击。" },
+      ],
+    },
+    {
+      id: "first_bow",
+      trigger: "pickup",
+      target: "minecraft:bow",
+      once: true,
+      lines: [
+        { speaker: "You", en: "A bow! Let's practice shooting.", cn: "弓！我们来练习射箭吧。" },
+      ],
+    },
+    {
+      id: "first_fishing_rod",
+      trigger: "pickup",
+      target: "minecraft:fishing_rod",
+      once: true,
+      lines: [
+        { speaker: "You", en: "A fishing rod! Let's catch some fish.", cn: "钓鱼竿！我们去钓鱼吧。" },
+      ],
+    },
   ],
 
   level3: [
@@ -514,6 +592,42 @@ export const situationsByLevel = {
         { speaker: "You", en: "A map! Let's explore the world.", cn: "一张地图！我们去探索世界吧。" },
       ],
     },
+    {
+      id: "first_diamond_sword",
+      trigger: "pickup",
+      target: "minecraft:diamond_sword",
+      once: true,
+      lines: [
+        { speaker: "You", en: "A diamond sword! You are ready for battle.", cn: "钻石剑！你准备好战斗了。" },
+      ],
+    },
+    {
+      id: "use_enchanting_table",
+      trigger: "interactBlock",
+      target: "minecraft:enchanting_table",
+      cooldown: 1200,
+      lines: [
+        { speaker: "You", en: "Enchanting! Your gear can become stronger.", cn: "附魔！你的装备可以变得更强。" },
+      ],
+    },
+    {
+      id: "use_anvil",
+      trigger: "interactBlock",
+      target: "minecraft:anvil",
+      cooldown: 1200,
+      lines: [
+        { speaker: "You", en: "An anvil! We can repair and rename items.", cn: "铁砧！我们可以修理和命名物品。" },
+      ],
+    },
+    {
+      id: "use_grindstone",
+      trigger: "interactBlock",
+      target: "minecraft:grindstone",
+      cooldown: 1200,
+      lines: [
+        { speaker: "You", en: "A grindstone! We can repair your tools.", cn: "砂轮！我们可以修理工具。" },
+      ],
+    },
   ],
 
   level4: [
@@ -625,6 +739,43 @@ export const situationsByLevel = {
       once: true,
       lines: [
         { speaker: "You", en: "Magma cream! It can help us swim in lava.", cn: "岩浆膏！它可以帮助我们在岩浆里游泳。" },
+      ],
+    },
+    {
+      id: "use_brewing_stand",
+      trigger: "interactBlock",
+      target: "minecraft:brewing_stand",
+      cooldown: 1200,
+      lines: [
+        { speaker: "You", en: "A brewing stand! Let's make a potion.", cn: "酿造台！我们来酿一瓶药水。" },
+      ],
+    },
+    {
+      id: "use_smithing_table",
+      trigger: "interactBlock",
+      target: "minecraft:smithing_table",
+      cooldown: 1200,
+      lines: [
+        { speaker: "You", en: "A smithing table! Let's upgrade your gear.", cn: "锻造台！我们来升级装备。" },
+      ],
+    },
+    {
+      id: "harvest_wheat",
+      trigger: "break",
+      target: "minecraft:wheat",
+      cooldown: 600,
+      lines: [
+        { speaker: "You", en: "You harvested wheat! Let's make bread.", cn: "你收获了小麦！我们来做面包吧。" },
+      ],
+    },
+    {
+      id: "plant_seeds",
+      trigger: "interactBlock",
+      target: "minecraft:farmland",
+      item: "minecraft:wheat_seeds",
+      cooldown: 600,
+      lines: [
+        { speaker: "You", en: "You planted seeds! Wait for them to grow.", cn: "你种下了种子！等它们长大吧。" },
       ],
     },
   ],
@@ -741,8 +892,263 @@ export const situationsByLevel = {
         { speaker: "You", en: "The heart of the sea! We can make a conduit.", cn: "海洋之心！我们可以做潮涌核心了。" },
       ],
     },
+    {
+      id: "use_loom",
+      trigger: "interactBlock",
+      target: "minecraft:loom",
+      cooldown: 1200,
+      lines: [
+        { speaker: "You", en: "A loom! Let's make a banner.", cn: "织布机！我们来做一面旗帜。" },
+      ],
+    },
+    {
+      id: "use_cartography_table",
+      trigger: "interactBlock",
+      target: "minecraft:cartography_table",
+      cooldown: 1200,
+      lines: [
+        { speaker: "You", en: "A cartography table! Let's make a map.", cn: "制图台！我们来做一张地图。" },
+      ],
+    },
+    {
+      id: "shear_sheep",
+      trigger: "interact",
+      target: "minecraft:sheep",
+      item: "minecraft:shears",
+      cooldown: 600,
+      lines: [
+        { speaker: "You", en: "You got wool! Let's make a bed.", cn: "你得到了羊毛！我们做一张床吧。" },
+      ],
+    },
+    {
+      id: "place_bed",
+      trigger: "place",
+      target: "minecraft:bed",
+      cooldown: 600,
+      lines: [
+        { speaker: "You", en: "A bed! Now we have a place to sleep.", cn: "床！现在我们有地方睡觉了。" },
+      ],
+    },
   ],
 };
+
+const extraSituations = [
+  {
+    level: 1,
+    id: "feed_pig",
+    trigger: "interact",
+    target: "minecraft:pig",
+    item: "minecraft:carrot",
+    cooldown: 600,
+    lines: [
+      { speaker: "You", en: "Pigs love carrots. Here you go!", cn: "猪喜欢胡萝卜。给你！" },
+      { speaker: "Narrator", en: "Carrots help pigs grow.", cn: "胡萝卜能让猪长大。" },
+    ],
+  },
+  {
+    level: 1,
+    id: "ride_horse",
+    trigger: "interact",
+    target: "minecraft:horse",
+    item: "minecraft:saddle",
+    once: true,
+    lines: [
+      { speaker: "You", en: "Let's go for a ride!", cn: "我们去兜风吧！" },
+      { speaker: "Narrator", en: "Hold the saddle to ride a horse.", cn: "拿着鞍就可以骑马。" },
+    ],
+  },
+  {
+    level: 1,
+    id: "place_sapling",
+    trigger: "place",
+    target: "minecraft:oak_sapling",
+    cooldown: 600,
+    lines: [
+      { speaker: "You", en: "Plant the sapling. It will grow into a tree.", cn: "种下树苗。它会长成一棵树。" },
+    ],
+  },
+  {
+    level: 1,
+    id: "place_ladder",
+    trigger: "place",
+    target: "minecraft:ladder",
+    cooldown: 600,
+    lines: [
+      { speaker: "You", en: "A ladder helps me climb.", cn: "梯子能帮我往上爬。" },
+    ],
+  },
+  {
+    level: 1,
+    id: "ring_bell",
+    trigger: "interactBlock",
+    target: "minecraft:bell",
+    cooldown: 600,
+    lines: [
+      { speaker: "You", en: "Ring the bell! The villagers can hear it.", cn: "敲钟！村民能听见。" },
+    ],
+  },
+  {
+    level: 1,
+    id: "use_composter",
+    trigger: "interactBlock",
+    target: "minecraft:composter",
+    once: true,
+    lines: [
+      { speaker: "You", en: "Put plants in the composter to make bone meal.", cn: "把植物放进堆肥桶可以做骨粉。" },
+    ],
+  },
+  {
+    level: 1,
+    id: "place_campfire",
+    trigger: "place",
+    target: "minecraft:campfire",
+    cooldown: 600,
+    lines: [
+      { speaker: "You", en: "A campfire keeps us warm.", cn: "营火能让我们暖和。" },
+    ],
+  },
+  {
+    level: 1,
+    id: "place_lantern",
+    trigger: "place",
+    target: "minecraft:lantern",
+    cooldown: 600,
+    lines: [
+      { speaker: "You", en: "A lantern lights up the dark.", cn: "灯笼能照亮黑暗。" },
+    ],
+  },
+  {
+    level: 1,
+    id: "harvest_carrot",
+    trigger: "pickup",
+    target: "minecraft:carrot",
+    once: true,
+    lines: [
+      { speaker: "You", en: "A fresh carrot! Crunchy and sweet.", cn: "新鲜的胡萝卜！又脆又甜。" },
+    ],
+  },
+  {
+    level: 1,
+    id: "harvest_potato",
+    trigger: "pickup",
+    target: "minecraft:potato",
+    once: true,
+    lines: [
+      { speaker: "You", en: "Potatoes! We can bake them later.", cn: "土豆！我们待会儿可以烤着吃。" },
+    ],
+  },
+  {
+    level: 2,
+    id: "meet_wandering_trader",
+    trigger: "interact",
+    target: "minecraft:wandering_trader",
+    once: true,
+    lines: [
+      { speaker: "You", en: "A wandering trader! What do you have today?", cn: "流浪商人！你今天卖什么？" },
+      { speaker: "Narrator", en: "Wandering traders bring rare items from far away.", cn: "流浪商人会带来远方的稀有物品。" },
+    ],
+  },
+  {
+    level: 2,
+    id: "tame_parrot",
+    trigger: "interact",
+    target: "minecraft:parrot",
+    item: "minecraft:wheat_seeds",
+    once: true,
+    lines: [
+      { speaker: "You", en: "The parrot likes the seeds. Come with me!", cn: "鹦鹉喜欢这些种子。跟我走吧！" },
+      { speaker: "Narrator", en: "Parrots can sit on your shoulder.", cn: "鹦鹉可以站在你的肩膀上。" },
+    ],
+  },
+  {
+    level: 2,
+    id: "feed_wolf",
+    trigger: "interact",
+    target: "minecraft:wolf",
+    item: "minecraft:cooked_beef",
+    cooldown: 600,
+    lines: [
+      { speaker: "You", en: "Good dog! Have some meat.", cn: "好狗狗！吃点肉吧。" },
+      { speaker: "Narrator", en: "A well-fed wolf is a strong friend.", cn: "吃得好的狼是强壮的朋友。" },
+    ],
+  },
+  {
+    level: 2,
+    id: "use_compass",
+    trigger: "pickup",
+    target: "minecraft:compass",
+    once: true,
+    lines: [
+      { speaker: "You", en: "The compass points to my spawn point.", cn: "指南针指向我的出生点。" },
+      { speaker: "Narrator", en: "Follow it to find your way home.", cn: "跟着它就能找到回家的路。" },
+    ],
+  },
+  {
+    level: 2,
+    id: "use_clock",
+    trigger: "pickup",
+    target: "minecraft:clock",
+    once: true,
+    lines: [
+      { speaker: "You", en: "The clock shows the time of day.", cn: "时钟显示现在的时间。" },
+    ],
+  },
+  {
+    level: 2,
+    id: "use_spyglass",
+    trigger: "pickup",
+    target: "minecraft:spyglass",
+    once: true,
+    lines: [
+      { speaker: "You", en: "I can see far away with this spyglass.", cn: "用这个望远镜我能看得很远。" },
+    ],
+  },
+  {
+    level: 3,
+    id: "place_redstone_torch",
+    trigger: "place",
+    target: "minecraft:redstone_torch",
+    cooldown: 600,
+    lines: [
+      { speaker: "You", en: "A redstone torch powers the circuit.", cn: "红石火把能给电路供能。" },
+    ],
+  },
+  {
+    level: 3,
+    id: "place_oak_stairs",
+    trigger: "place",
+    target: "minecraft:oak_stairs",
+    cooldown: 600,
+    lines: [
+      { speaker: "You", en: "Stairs help me climb up.", cn: "楼梯能帮我往上走。" },
+    ],
+  },
+  {
+    level: 3,
+    id: "place_stone_bricks",
+    trigger: "place",
+    target: "minecraft:stone_bricks",
+    cooldown: 600,
+    lines: [
+      { speaker: "You", en: "Stone bricks make a strong wall.", cn: "石砖能砌成坚固的墙。" },
+    ],
+  },
+  {
+    level: 3,
+    id: "use_honey",
+    trigger: "pickup",
+    target: "minecraft:honey_bottle",
+    once: true,
+    lines: [
+      { speaker: "You", en: "Sweet honey! It fills my hunger.", cn: "甜甜的蜂蜜！它能填饱肚子。" },
+      { speaker: "Narrator", en: "Honey also removes poison.", cn: "蜂蜜还能解除中毒。" },
+    ],
+  },
+];
+
+for (const situation of extraSituations) {
+  situationsByLevel["level" + situation.level].push(situation);
+}
 
 export const allSituations = [];
 for (let i = 0; i < 5; i++) {

@@ -81,6 +81,10 @@ export const level1 = {
     { id: "minecraft:poppy", en: "POPPY", cn: "虞美人", phonetic: "/ˈpɒpi/" },
     { id: "minecraft:oak_sapling", en: "OAK SAPLING", cn: "橡木树苗", phonetic: "/oʊk ˈsæplɪŋ/" },
     { id: "minecraft:birch_sapling", en: "BIRCH SAPLING", cn: "白桦树苗", phonetic: "/bɜːrtʃ ˈsæplɪŋ/" },
+    { id: "minecraft:andesite", en: "ANDESITE", cn: "安山岩", phonetic: "/ˈændəsaɪt/" },
+    { id: "minecraft:diorite", en: "DIORITE", cn: "闪长岩", phonetic: "/ˈdaɪəraɪt/" },
+    { id: "minecraft:granite", en: "GRANITE", cn: "花岗岩", phonetic: "/ˈɡrænɪt/" },
+    { id: "minecraft:calcite", en: "CALCITE", cn: "方解石", phonetic: "/ˈkælsaɪt/" },
   ],
   items: [
     { id: "minecraft:wooden_sword", en: "WOODEN SWORD", cn: "木剑", phonetic: "/ˈwʊdən sɔːrd/" },
@@ -120,5 +124,9 @@ export const level1 = {
     // v2.7 additions
     { id: "minecraft:cooked_cod", en: "COOKED COD", cn: "熟鳕鱼", phonetic: "/kʊkt kɒd/" },
     { id: "minecraft:painting", en: "PAINTING", cn: "画", phonetic: "/ˈpeɪntɪŋ/" },
+    { id: "minecraft:bone_meal", en: "BONE MEAL", cn: "骨粉", phonetic: "/boʊn miːl/" },
+    { id: "minecraft:pumpkin_seeds", en: "PUMPKIN SEEDS", cn: "南瓜种子", phonetic: "/ˈpʌmpkɪn siːdz/" },
+    { id: "minecraft:melon_seeds", en: "MELON SEEDS", cn: "西瓜种子", phonetic: "/ˈmelən siːdz/" },
+    { id: "minecraft:mutton", en: "MUTTON", cn: "生羊肉", phonetic: "/ˈmʌtən/" },
   ],
 };

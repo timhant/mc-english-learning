@@ -38,14 +38,14 @@ export const phrasesByLevel = {
     { trigger: "place", block: "minecraft:wooden_door", en: "Place a door", cn: "放置门", requires: "minecraft:wooden_door" },
     { trigger: "place", block: "minecraft:oak_fence", en: "Build a fence", cn: "建造栅栏", requires: "minecraft:oak_fence" },
     { trigger: "place", block: "minecraft:ladder", en: "Place a ladder", cn: "放置梯子", requires: "minecraft:ladder" },
-    { trigger: "place", block: "minecraft:cobblestone", en: "Build with cobblestone", cn: "用圆石建造", requires: "minecraft:cobblestone" },
+    { trigger: "place", block: "minecraft:cobblestone", en: "Build with cobblestone", cn: "用圆石建造", requires: "minecraft:cobblestone", keySuffix: "place" },
     { trigger: "place", block: "minecraft:oak_planks", en: "Build with oak planks", cn: "用橡木板建造", requires: "minecraft:oak_planks" },
 
     // Food phrases
     { trigger: "food", item: "minecraft:apple", en: "Eat an apple", cn: "吃苹果", requires: "minecraft:apple" },
     { trigger: "food", item: "minecraft:bread", en: "Eat some bread", cn: "吃面包", requires: "minecraft:bread" },
     { trigger: "food", item: "minecraft:beef", en: "Hold raw beef", cn: "拿着生牛肉", requires: "minecraft:beef" },
-    { trigger: "food", item: "minecraft:chicken", en: "Hold raw chicken", cn: "拿着生鸡肉", requires: "minecraft:chicken" },
+    { trigger: "food", item: "minecraft:chicken", en: "Hold raw chicken", cn: "拿着生鸡肉", requires: "minecraft:chicken", keySuffix: "food" },
 
     // Weather/Status phrases
     { trigger: "weather", event: "rain", en: "It's raining", cn: "下雨了", requires: null },
@@ -166,7 +166,6 @@ export const phrasesByLevel = {
     { trigger: "break", block: "minecraft:nether_gold_ore", en: "Mine nether gold ore", cn: "挖掘下界金矿", requires: "minecraft:nether_gold_ore" },
     { trigger: "break", block: "minecraft:basalt", en: "Mine the basalt", cn: "挖掘玄武岩", requires: "minecraft:basalt" },
     { trigger: "break", block: "minecraft:blackstone", en: "Mine the blackstone", cn: "挖掘黑石", requires: "minecraft:blackstone" },
-    { trigger: "break", block: "minecraft:glowstone", en: "Mine the glowstone", cn: "挖掘荧石", requires: "minecraft:glowstone" },
     { trigger: "break", block: "minecraft:sculk", en: "Mine the sculk", cn: "挖掘幽匿块", requires: "minecraft:sculk" },
     { trigger: "break", block: "minecraft:nether_wart", en: "Harvest nether wart", cn: "收获地狱疣", requires: "minecraft:nether_wart" },
 

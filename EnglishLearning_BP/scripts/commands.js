@@ -12,10 +12,10 @@ import {
   getProgressById,
   findPlayerRecord,
 } from "./progress.js";
+import { startQuiz, getReviewSummary, giveQuizBook, hasQuizBook } from "./quizCore.js";
 import { levels, getTotalWordCount, getWordCount } from "./vocab/index.js";
 import { getPhraseCount } from "./phraseData.js";
 import { getSituationCount, getLevelSituationCount } from "./sentenceData.js";
-import { getActiveQuest } from "./quest.js";
 
 function reply(player, text) {
   try {
@@ -36,6 +36,16 @@ function timeAgo(timestamp) {
   const hours = Math.floor(minutes / 60);
   if (hours < 24) return hours + " 小时前";
   return Math.floor(hours / 24) + " 天前";
+}
+
+function formatDue(timestamp) {
+  if (!timestamp) return "无";
+  const minutes = Math.ceil(Math.max(0, timestamp - Date.now()) / 60000);
+  if (minutes <= 1) return "即将到期";
+  if (minutes < 60) return minutes + " 分钟后";
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return hours + " 小时后";
+  return Math.floor(hours / 24) + " 天后";
 }
 
 /**
@@ -73,14 +83,31 @@ export function showPlayerProgress(viewer, target) {
 
   reply(viewer, "§a短语: §f" + progress.totalPhrases + " / " + maxPhrases + "§r");
   reply(viewer, "§a情景: §f" + progress.totalSentences + " / " + getSituationCount() + "§r");
-  reply(viewer, "§a任务: §f已完成 " + progress.questsCompleted + " 个§r");
 
-  const quest = target.online ? getActiveQuest(target.id) : null;
-  if (quest) {
-    const typeText = quest.questType === "block" ? "DIG" : "FIND";
-    reply(viewer, "§a当前任务: §f" + typeText + " " + quest.targetEn + " §7(" + quest.targetCn + ")§r");
-  } else {
-    reply(viewer, "§a当前任务: §7无§r");
+  const review = getReviewSummary(target.id, progress);
+  reply(viewer, "§a待复习: §f" + review.due + "§r");
+  reply(viewer, "§a连续复习: §f" + review.stats.streak + " 天（最佳 " + review.stats.best + " 天）§r");
+}
+
+export function showReviewSummary(viewer, target) {
+  const progress = target.progress;
+  const summary = getReviewSummary(target.id, progress);
+  const stats = summary.stats;
+
+  reply(viewer, "§e§l📚 Review for " + target.name + "§r");
+  reply(viewer, "§a───────────────────────§r");
+  reply(viewer, "§a已学: §f" + progress.totalWords + " 词 / " + progress.totalPhrases + " 短语§r");
+  reply(viewer, "§a待复习: §f" + summary.due + "§r");
+  reply(viewer, "§a连续: §f" + stats.streak + " 天 · 最佳 " + stats.best + " 天§r");
+  reply(viewer, "§a最近复习: §f" + (stats.lastDay || "无") + "§r");
+  reply(viewer, "§a最近到期: §f" + formatDue(summary.nextDueMs) + "§r");
+
+  if (summary.items.length > 0) {
+    reply(viewer, "§a───────────────────────§r");
+    for (let i = 0; i < summary.items.length; i++) {
+      const item = summary.items[i];
+      reply(viewer, "§7" + (i + 1) + ". §f" + item.en + " §7/ " + item.cn + "§r");
+    }
   }
 }
 
@@ -113,6 +140,9 @@ export function showHelp(player) {
   reply(player, "§a───────────────────────§r");
   reply(player, "§b/eng:words §7— 查看自己的单词图鉴§r");
   reply(player, "§b/eng:sentences §7— 查看情景对话收集§r");
+  reply(player, "§b/eng:quiz §7— 开始英语复习§r");
+  reply(player, "§b/eng:book §7— 领取英语复习书§r");
+  reply(player, "§b/eng:review [玩家] §7— 查看复习摘要，支持离线玩家（查看他人需管理员）§r");
   reply(player, "§b/eng:progress [玩家] §7— 查看学习进度与当前任务，支持离线玩家（需管理员）§r");
   reply(player, "§b/eng:commands §7— 显示本命令列表§r");
 }
@@ -184,6 +214,70 @@ export function registerCommands(registry) {
       cheatsRequired: false,
     },
     makeCallback((player) => showSentenceAlbum(player))
+  );
+
+  registry.registerCommand(
+    {
+      name: "eng:quiz",
+      description: "Start the review quiz / 开始英语复习",
+      permissionLevel: CommandPermissionLevel.Any,
+      cheatsRequired: false,
+    },
+    makeCallback((player) => startQuiz(player))
+  );
+
+  registry.registerCommand(
+    {
+      name: "eng:book",
+      description: "Get the quiz book / 领取英语复习书",
+      permissionLevel: CommandPermissionLevel.Any,
+      cheatsRequired: false,
+    },
+    makeCallback((player) => {
+      if (hasQuizBook(player)) {
+        reply(player, "§e你已经有复习书了。§r");
+        return;
+      }
+      if (!giveQuizBook(player)) {
+        reply(player, "§c无法发放复习书，请清理背包后再试。§r");
+      }
+    })
+  );
+
+  registry.registerCommand(
+    {
+      name: "eng:review",
+      description: "Show a review summary / 查看复习摘要",
+      permissionLevel: CommandPermissionLevel.Any,
+      cheatsRequired: false,
+      optionalParameters: [
+        { name: "player", type: CustomCommandParamType.String },
+      ],
+    },
+    makeCallback((sender, nameArg) => {
+      const query = nameArg == null ? "" : String(nameArg).trim();
+      if (!query) {
+        showReviewSummary(sender, {
+          id: sender.id,
+          name: sender.name,
+          online: true,
+          progress: getProgress(sender),
+        });
+        return;
+      }
+
+      if (sender.commandPermissionLevel < CommandPermissionLevel.GameDirectors) {
+        reply(sender, "§c只有管理员可以查看其他玩家。§r");
+        return;
+      }
+
+      const target = resolveTarget(query);
+      if (!target) {
+        reply(sender, "§c找不到玩家: " + query + "§r");
+        return;
+      }
+      showReviewSummary(sender, target);
+    })
   );
 
   registry.registerCommand(

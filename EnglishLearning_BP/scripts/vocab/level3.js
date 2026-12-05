@@ -89,6 +89,15 @@ export const level3 = {
     { id: "minecraft:cherry_sapling", en: "CHERRY SAPLING", cn: "樱花树苗", phonetic: "/ˈtʃeri ˈsæplɪŋ/" },
     { id: "minecraft:pitcher_plant", en: "PITCHER PLANT", cn: "瓶子草", phonetic: "/ˈpɪtʃər plænt/" },
     { id: "minecraft:torchflower", en: "TORCHFLOWER", cn: "火把花", phonetic: "/tɔːrtʃflaʊər/" },
+    { id: "minecraft:amethyst_cluster", en: "AMETHYST CLUSTER", cn: "紫水晶簇", phonetic: "/ˈæməθɪst ˈklʌstər/" },
+    { id: "minecraft:budding_amethyst", en: "BUDDING AMETHYST", cn: "紫水晶母岩", phonetic: "/ˈbʌdɪŋ ˈæməθɪst/" },
+    { id: "minecraft:cobbled_deepslate", en: "COBBLED DEEPSLATE", cn: "深板岩圆石", phonetic: "/ˈkɒbəld ˈdiːpsleɪt/" },
+    { id: "minecraft:deepslate_bricks", en: "DEEPSLATE BRICKS", cn: "深板岩砖", phonetic: "/ˈdiːpsleɪt brɪks/" },
+    { id: "minecraft:deepslate_tiles", en: "DEEPSLATE TILES", cn: "深板岩瓦", phonetic: "/ˈdiːpsleɪt taɪlz/" },
+    { id: "minecraft:mossy_stone_bricks", en: "MOSSY STONE BRICKS", cn: "苔石砖", phonetic: "/ˈmɒsi stoʊn brɪks/" },
+    { id: "minecraft:cracked_stone_bricks", en: "CRACKED STONE BRICKS", cn: "裂纹石砖", phonetic: "/krækt stoʊn brɪks/" },
+    { id: "minecraft:chiseled_stone_bricks", en: "CHISELED STONE BRICKS", cn: "雕纹石砖", phonetic: "/ˈtʃɪzəld stoʊn brɪks/" },
+    { id: "minecraft:polished_deepslate", en: "POLISHED DEEPSLATE", cn: "磨制深板岩", phonetic: "/ˈpɒlɪʃt ˈdiːpsleɪt/" },
   ],
   items: [
     { id: "minecraft:diamond_sword", en: "DIAMOND SWORD", cn: "钻石剑", phonetic: "/ˈdaɪmənd sɔːrd/" },
@@ -131,5 +140,6 @@ export const level3 = {
     { id: "minecraft:cocoa_beans", en: "COCOA BEANS", cn: "可可豆", phonetic: "/ˈkoʊkoʊ biːnz/" },
     { id: "minecraft:glow_berries", en: "GLOW BERRIES", cn: "荧光浆果", phonetic: "/ɡloʊ ˈberiz/" },
     { id: "minecraft:armor_stand", en: "ARMOR STAND", cn: "盔甲架", phonetic: "/ˈɑːrmər stænd/" },
+    { id: "minecraft:carrot_on_a_stick", en: "CARROT ON A STICK", cn: "胡萝卜钓竿", phonetic: "/ˈkærət ɒn ə stɪk/" },
   ],
 };

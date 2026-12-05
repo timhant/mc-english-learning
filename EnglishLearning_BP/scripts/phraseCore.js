@@ -3,6 +3,7 @@ import { system } from "@minecraft/server";
 import { getPlayerLevel, getProgress, unlockPhrase } from "./progress.js";
 import { isOnCooldown, setCooldown } from "./cooldown.js";
 import { CONFIG } from "./config.js";
+import { isQuizActive } from "./quizState.js";
 
 /**
  * Check if the prerequisite noun has been learned by this player.
@@ -20,24 +21,23 @@ export function hasLearnedNoun(player, requiresId) {
   return false;
 }
 
-/**
- * Get the phrase audio key from the English text.
- * e.g. "Kill a zombie" -> "phrase.kill_a_zombie"
- */
-export function getPhraseAudioKey(en) {
-  return "phrase." + en.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/_+$/, "");
-}
+import { getPhraseAudioKey } from "./phraseAudio.js";
+import { getPhraseProgressKey } from "./phraseKeys.js";
+
+export { getPhraseAudioKey };
 
 /**
  * Display phrase on ActionBar + play audio.
  * Returns true if displayed, false if blocked.
  */
 export function showPhrase(player, phrase, phraseLevel) {
+  if (isQuizActive(player.id)) return false;
+
   const playerLevel = getPlayerLevel(player);
   const inLevel = phraseLevel <= playerLevel;
 
-  // Phrase ID for cooldown: use the trigger target ID or event name
-  const cooldownId = "phrase:" + (phrase.entity || phrase.block || phrase.item || phrase.event);
+  // Phrase progress key: target plus an optional trigger suffix.
+  const cooldownId = getPhraseProgressKey(phrase);
 
   if (isOnCooldown(player.id, cooldownId, true)) return false;
   setCooldown(player.id, cooldownId);

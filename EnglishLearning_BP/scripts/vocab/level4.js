@@ -57,6 +57,15 @@ export const level4 = {
     { id: "minecraft:nether_wart_block", en: "NETHER WART BLOCK", cn: "下界疣块", phonetic: "/ˈneðər wɔːrt blɒk/" },
     // v2.7 additions
     { id: "minecraft:wither_rose", en: "WITHER ROSE", cn: "凋零玫瑰", phonetic: "/ˈwɪðər roʊz/" },
+    { id: "minecraft:crimson_hyphae", en: "CRIMSON HYPHAE", cn: "绯红菌柄", phonetic: "/ˈkrɪmzən ˈhaɪfiː/" },
+    { id: "minecraft:warped_hyphae", en: "WARPED HYPHAE", cn: "诡异菌柄", phonetic: "/wɔːrpt ˈhaɪfiː/" },
+    { id: "minecraft:stripped_crimson_stem", en: "STRIPPED CRIMSON STEM", cn: "去皮绯红菌柄", phonetic: "/strɪpt ˈkrɪmzən stem/" },
+    { id: "minecraft:stripped_warped_stem", en: "STRIPPED WARPED STEM", cn: "去皮诡异菌柄", phonetic: "/strɪpt wɔːrpt stem/" },
+    { id: "minecraft:red_nether_brick", en: "RED NETHER BRICK", cn: "红色下界砖", phonetic: "/red ˈneðər brɪk/" },
+    { id: "minecraft:chiseled_nether_bricks", en: "CHISELED NETHER BRICKS", cn: "雕纹下界砖", phonetic: "/ˈtʃɪzəld ˈneðər brɪks/" },
+    { id: "minecraft:cracked_nether_bricks", en: "CRACKED NETHER BRICKS", cn: "裂纹下界砖", phonetic: "/krækt ˈneðər brɪks/" },
+    { id: "minecraft:quartz_bricks", en: "QUARTZ BRICKS", cn: "石英砖", phonetic: "/kwɔːrts brɪks/" },
+    { id: "minecraft:smooth_quartz", en: "SMOOTH QUARTZ", cn: "平滑石英", phonetic: "/smuːð kwɔːrts/" },
   ],
   items: [
     { id: "minecraft:netherite_sword", en: "NETHERITE SWORD", cn: "下界合金剑", phonetic: "/ˈneðəraɪt sɔːrd/" },
@@ -84,5 +93,6 @@ export const level4 = {
     { id: "minecraft:lodestone_compass", en: "LODESTONE COMPASS", cn: "磁石指针", phonetic: "/ˈloʊdstoʊn ˈkʌmpəs/" },
     { id: "minecraft:soul_torch", en: "SOUL TORCH", cn: "灵魂火把", phonetic: "/soʊl tɔːrtʃ/" },
     { id: "minecraft:warped_door", en: "WARPED DOOR", cn: "诡异门", phonetic: "/wɔːrpt dɔːr/" },
+    { id: "minecraft:netherite_hoe", en: "NETHERITE HOE", cn: "下界合金锄", phonetic: "/ˈneðəraɪt hoʊ/" },
   ],
 };

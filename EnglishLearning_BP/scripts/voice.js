@@ -2,6 +2,7 @@
 import { system } from "@minecraft/server";
 import { CONFIG } from "./config.js";
 import { getAudioKey } from "./audioKeys.js";
+import { isQuizActive } from "./quizState.js";
 
 // --- Playback Lock ---
 // Prevents audio overlap when multiple words trigger simultaneously
@@ -25,6 +26,7 @@ function setLock(playerId) {
  */
 export function playWordAudio(player, minecraftId, category) {
   if (!CONFIG.voiceEnabled) return false;
+  if (isQuizActive(player.id)) return false;
   if (isLocked(player.id)) return false;
 
   const key = getAudioKey(minecraftId, category);

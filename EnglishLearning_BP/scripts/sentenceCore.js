@@ -5,6 +5,7 @@ import { setCooldown } from "./cooldown.js";
 import { getPlayerLevel, hasSituation, unlockSentence } from "./progress.js";
 import { getSentenceAudioKey } from "./sentenceAudio.js";
 import { sentenceDurations } from "./sentenceDurations.js";
+import { isQuizActive } from "./quizState.js";
 
 const SITUATION_COOLDOWN_TICKS = 200;
 const lastShown = new Map(); // "playerId:situationId" -> tick
@@ -66,6 +67,8 @@ function playLines(player, situation, index, inLevel) {
  * Returns true when the situation is shown.
  */
 export function showSituation(player, situation, matchedTarget) {
+  if (isQuizActive(player.id)) return false;
+
   const playerLevel = getPlayerLevel(player);
   const inLevel = situation.level <= playerLevel;
 

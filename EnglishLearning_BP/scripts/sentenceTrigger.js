@@ -2,6 +2,7 @@
 import { world, system } from "@minecraft/server";
 import { allSituations } from "./sentenceData.js";
 import { showSituation } from "./sentenceCore.js";
+import { normalizePickupItems } from "./pickupItems.js";
 
 const INVENTORY_SCAN_INTERVAL = 20;
 const HUNGER_SCAN_INTERVAL = 40;
@@ -174,7 +175,9 @@ export function startSentenceTriggers() {
     world.afterEvents.entityItemPickup.subscribe((event) => {
       const player = event.entity;
       if (!player || player.typeId !== "minecraft:player") return;
-      for (const item of event.items || []) {
+      const picked = normalizePickupItems(event.items);
+      for (let i = 0; i < picked.length; i++) {
+        const item = picked[i];
         noteItem(player, item.typeId);
         if (fire(player, "pickup", item.typeId)) return;
       }
@@ -224,6 +227,10 @@ export function startSentenceTriggers() {
       try {
         const before = event.itemStackBeforeBreak;
         const after = event.itemStackAfterBreak;
+        const brokenId = event.brokenBlockPermutation ? event.brokenBlockPermutation.type.id : undefined;
+
+        if (brokenId && fire(event.player, "break", brokenId, before ? before.typeId : undefined)) return;
+
         if (before && !after) {
           fire(event.player, "toolBreak", undefined, undefined, { itemId: before.typeId });
         }

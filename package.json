@@ -1,14 +1,17 @@
 {
   "name": "mc-english-learning",
-  "version": "4.1.0",
+  "version": "4.5.4",
   "private": true,
   "type": "module",
   "description": "Minecraft Bedrock addon for English learning | 我的世界英语启蒙",
   "scripts": {
-    "test": "node tests/validate.mjs"
+    "test": "node tests/validate.mjs && node --test tests/quiz.test.mjs tests/quiz-ux.test.mjs tests/sentence.test.mjs",
+    "test:quiz": "node --test tests/quiz.test.mjs",
+    "test:e2e": "node tests/e2e/run.mjs"
   },
   "devDependencies": {
     "@minecraft/server": "2.11.0",
+    "@minecraft/server-ui": "2.3.0",
     "@minecraft/vanilla-data": "1.26.60"
   }
 }

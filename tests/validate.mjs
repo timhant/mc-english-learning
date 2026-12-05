@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { MinecraftBlockTypes, MinecraftEntityTypes, MinecraftItemTypes } from "@minecraft/vanilla-data";
 import { levels, entityMap, blockMap, itemMap } from "../EnglishLearning_BP/scripts/vocab/index.js";
 import { phrasesByLevel } from "../EnglishLearning_BP/scripts/phraseData.js";
+import { getPhraseProgressKey } from "../EnglishLearning_BP/scripts/phraseKeys.js";
 import { allSituations, getSituationCount } from "../EnglishLearning_BP/scripts/sentenceData.js";
 import { getSentenceAudioKey } from "../EnglishLearning_BP/scripts/sentenceAudio.js";
 import { sentenceDurations } from "../EnglishLearning_BP/scripts/sentenceDurations.js";
@@ -54,6 +55,11 @@ if (bpManifest) {
   if (!dep) fail("manifest", "BP is missing the @minecraft/server dependency");
   else if (dep.version !== PKG.devDependencies["@minecraft/server"]) {
     fail("manifest", `BP @minecraft/server ${dep.version} != package.json ${PKG.devDependencies["@minecraft/server"]}`);
+  }
+  const uiDep = bpManifest.dependencies.find((d) => d.module_name === "@minecraft/server-ui");
+  if (!uiDep) fail("manifest", "BP is missing the @minecraft/server-ui dependency");
+  else if (uiDep.version !== PKG.devDependencies["@minecraft/server-ui"]) {
+    fail("manifest", `BP @minecraft/server-ui ${uiDep.version} != package.json ${PKG.devDependencies["@minecraft/server-ui"]}`);
   }
 }
 
@@ -153,9 +159,14 @@ for (const key of Object.keys(phrasesByLevel)) {
   for (const phrase of phrasesByLevel[key]) phraseEntries.push(phrase);
 }
 const seenPhraseText = new Set();
+const seenPhraseKey = new Set();
 for (const phrase of phraseEntries) {
   if (seenPhraseText.has(phrase.en)) fail("phrases", `duplicate phrase "${phrase.en}"`);
   seenPhraseText.add(phrase.en);
+
+  const progressKey = getPhraseProgressKey(phrase);
+  if (seenPhraseKey.has(progressKey)) fail("phrases", `duplicate phrase progress key ${progressKey}`);
+  seenPhraseKey.add(progressKey);
 
   if (phrase.requires && !allIds.has(phrase.requires)) {
     fail("phrases", `"${phrase.en}" requires unknown word ${phrase.requires}`);
@@ -173,7 +184,7 @@ for (const phrase of phraseEntries) {
 
 // ---------------------------------------------------------------- sentences
 const validTriggers = new Set([
-  "join", "interact", "interactBlock", "pickup", "kill", "place",
+  "join", "interact", "interactBlock", "pickup", "kill", "place", "break",
   "death", "respawn", "lowHealth", "hunger", "toolBreak", "time", "weather", "onFire",
 ]);
 const validCauses = new Set([
@@ -202,7 +213,7 @@ for (const situation of allSituations) {
   const targets = situation.target === undefined ? [] : (Array.isArray(situation.target) ? situation.target : [situation.target]);
   let targetPool = null;
   if (situation.trigger === "interact" || situation.trigger === "kill") targetPool = entities;
-  else if (situation.trigger === "interactBlock" || situation.trigger === "place") targetPool = blocks;
+  else if (situation.trigger === "interactBlock" || situation.trigger === "place" || situation.trigger === "break") targetPool = blocks;
   else if (situation.trigger === "pickup") targetPool = items;
   for (const target of targets) {
     if (!targetPool) fail("sentences", `${situation.id} has a target but trigger ${situation.trigger} takes none`);
@@ -263,6 +274,9 @@ for (const situation of allSituations) {
       fail("sentences", `${situation.id} has invalid speaker ${line.speaker}`);
     }
     if (!line.en || !line.cn) fail("sentences", `${situation.id} has a line without en/cn`);
+    if (line.cnTts !== undefined && typeof line.cnTts !== "string") {
+      fail("sentences", `${situation.id} has a non-string cnTts`);
+    }
     const key = `${line.speaker}|${line.en}`;
     if (situationLines.has(key)) fail("sentences", `duplicate line "${line.en}"`);
     situationLines.add(key);
@@ -360,10 +374,16 @@ for (const file of walk(path.join(BP, "scripts")).filter((f) => f.endsWith(".js"
 // ---------------------------------------------------------------- commands
 const commandSource = fs.readFileSync(path.join(BP, "scripts/commands.js"), "utf8");
 const mainSource = fs.readFileSync(path.join(BP, "scripts/main.js"), "utf8");
+if (fs.existsSync(path.join(BP, "scripts", "quest.js"))) {
+  fail("quest", "quest.js still exists");
+}
+if (mainSource.includes("startQuestSystem")) {
+  fail("quest", "main.js still starts the quest system");
+}
 const registeredCommands = new Set(
   [...commandSource.matchAll(/name:\s*"(eng:[a-z_]+)"/g)].map((m) => m[1])
 );
-const expectedCommands = ["eng:words", "eng:sentences", "eng:progress", "eng:commands"];
+const expectedCommands = ["eng:words", "eng:sentences", "eng:quiz", "eng:book", "eng:review", "eng:progress", "eng:commands"];
 for (const name of expectedCommands) {
   if (!registeredCommands.has(name)) fail("commands", `custom command ${name} is not registered`);
 }

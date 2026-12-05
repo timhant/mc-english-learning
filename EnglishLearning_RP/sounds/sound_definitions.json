@@ -11215,26 +11215,6 @@
         }
       ]
     },
-    "eng.phrase.mine_the_glowstone_en": {
-      "category": "ui",
-      "sounds": [
-        {
-          "name": "sounds/eng/eng.phrase.mine_the_glowstone_en",
-          "stream": true,
-          "volume": 1.0
-        }
-      ]
-    },
-    "eng.phrase.mine_the_glowstone_cn": {
-      "category": "ui",
-      "sounds": [
-        {
-          "name": "sounds/eng/eng.phrase.mine_the_glowstone_cn",
-          "stream": true,
-          "volume": 1.0
-        }
-      ]
-    },
     "eng.phrase.mine_the_sculk_en": {
       "category": "ui",
       "sounds": [
@@ -13831,6 +13811,1846 @@
         {
           "name": "sounds/eng/eng.sentence.on_fire.0_cn",
           "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.first_crafting_table.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.first_crafting_table.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.first_crafting_table.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.first_crafting_table.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.first_furnace.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.first_furnace.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.first_furnace.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.first_furnace.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.first_chest.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.first_chest.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.first_chest.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.first_chest.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.place_torch.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.place_torch.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.place_torch.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.place_torch.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.first_iron_pickaxe.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.first_iron_pickaxe.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.first_iron_pickaxe.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.first_iron_pickaxe.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.first_shield.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.first_shield.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.first_shield.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.first_shield.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.first_bow.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.first_bow.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.first_bow.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.first_bow.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.first_fishing_rod.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.first_fishing_rod.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.first_fishing_rod.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.first_fishing_rod.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.first_diamond_sword.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.first_diamond_sword.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.first_diamond_sword.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.first_diamond_sword.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_enchanting_table.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_enchanting_table.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_enchanting_table.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_enchanting_table.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_anvil.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_anvil.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_anvil.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_anvil.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_grindstone.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_grindstone.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_grindstone.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_grindstone.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_brewing_stand.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_brewing_stand.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_brewing_stand.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_brewing_stand.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_smithing_table.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_smithing_table.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_smithing_table.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_smithing_table.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.harvest_wheat.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.harvest_wheat.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.harvest_wheat.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.harvest_wheat.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.plant_seeds.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.plant_seeds.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.plant_seeds.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.plant_seeds.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_loom.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_loom.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_loom.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_loom.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_cartography_table.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_cartography_table.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_cartography_table.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_cartography_table.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.shear_sheep.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.shear_sheep.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.shear_sheep.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.shear_sheep.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.place_bed.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.place_bed.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.place_bed.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.place_bed.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.feed_pig.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.feed_pig.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.feed_pig.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.feed_pig.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.feed_pig.1_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.feed_pig.1_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.feed_pig.1_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.feed_pig.1_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.ride_horse.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.ride_horse.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.ride_horse.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.ride_horse.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.ride_horse.1_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.ride_horse.1_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.ride_horse.1_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.ride_horse.1_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.place_sapling.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.place_sapling.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.place_sapling.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.place_sapling.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.place_ladder.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.place_ladder.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.place_ladder.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.place_ladder.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.ring_bell.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.ring_bell.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.ring_bell.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.ring_bell.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_composter.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_composter.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_composter.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_composter.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.place_campfire.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.place_campfire.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.place_campfire.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.place_campfire.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.place_lantern.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.place_lantern.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.place_lantern.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.place_lantern.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.harvest_carrot.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.harvest_carrot.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.harvest_carrot.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.harvest_carrot.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.harvest_potato.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.harvest_potato.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.harvest_potato.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.harvest_potato.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.meet_wandering_trader.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.meet_wandering_trader.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.meet_wandering_trader.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.meet_wandering_trader.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.meet_wandering_trader.1_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.meet_wandering_trader.1_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.meet_wandering_trader.1_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.meet_wandering_trader.1_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.tame_parrot.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.tame_parrot.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.tame_parrot.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.tame_parrot.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.tame_parrot.1_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.tame_parrot.1_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.tame_parrot.1_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.tame_parrot.1_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.feed_wolf.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.feed_wolf.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.feed_wolf.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.feed_wolf.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.feed_wolf.1_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.feed_wolf.1_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.feed_wolf.1_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.feed_wolf.1_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_compass.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_compass.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_compass.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_compass.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_compass.1_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_compass.1_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_compass.1_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_compass.1_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_clock.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_clock.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_clock.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_clock.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_spyglass.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_spyglass.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_spyglass.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_spyglass.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.place_redstone_torch.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.place_redstone_torch.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.place_redstone_torch.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.place_redstone_torch.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.place_oak_stairs.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.place_oak_stairs.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.place_oak_stairs.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.place_oak_stairs.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.place_stone_bricks.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.place_stone_bricks.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.place_stone_bricks.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.place_stone_bricks.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_honey.0_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_honey.0_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_honey.0_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_honey.0_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_honey.1_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_honey.1_en",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.sentence.use_honey.1_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.sentence.use_honey.1_cn",
+          "stream": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.andesite_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.andesite_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.andesite_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.andesite_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.diorite_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.diorite_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.diorite_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.diorite_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.granite_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.granite_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.granite_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.granite_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.calcite_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.calcite_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.calcite_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.calcite_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.bone_meal_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.bone_meal_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.bone_meal_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.bone_meal_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.pumpkin_seeds_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.pumpkin_seeds_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.pumpkin_seeds_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.pumpkin_seeds_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.melon_seeds_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.melon_seeds_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.melon_seeds_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.melon_seeds_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.mutton_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.mutton_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.mutton_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.mutton_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.stripped_oak_log_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.stripped_oak_log_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.stripped_oak_log_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.stripped_oak_log_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.cherry_planks_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.cherry_planks_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.cherry_planks_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.cherry_planks_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.bamboo_planks_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.bamboo_planks_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.bamboo_planks_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.bamboo_planks_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.mud_bricks_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.mud_bricks_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.mud_bricks_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.mud_bricks_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.packed_mud_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.packed_mud_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.packed_mud_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.packed_mud_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.mangrove_roots_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.mangrove_roots_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.mangrove_roots_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.mangrove_roots_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.big_dripleaf_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.big_dripleaf_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.big_dripleaf_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.big_dripleaf_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.small_dripleaf_block_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.small_dripleaf_block_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.small_dripleaf_block_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.small_dripleaf_block_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.polished_andesite_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.polished_andesite_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.polished_andesite_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.polished_andesite_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.polished_diorite_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.polished_diorite_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.polished_diorite_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.polished_diorite_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.beetroot_soup_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.beetroot_soup_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.beetroot_soup_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.beetroot_soup_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.poisonous_potato_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.poisonous_potato_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.poisonous_potato_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.poisonous_potato_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.amethyst_cluster_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.amethyst_cluster_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.amethyst_cluster_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.amethyst_cluster_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.budding_amethyst_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.budding_amethyst_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.budding_amethyst_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.budding_amethyst_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.cobbled_deepslate_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.cobbled_deepslate_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.cobbled_deepslate_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.cobbled_deepslate_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.deepslate_bricks_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.deepslate_bricks_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.deepslate_bricks_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.deepslate_bricks_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.deepslate_tiles_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.deepslate_tiles_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.deepslate_tiles_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.deepslate_tiles_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.mossy_stone_bricks_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.mossy_stone_bricks_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.mossy_stone_bricks_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.mossy_stone_bricks_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.cracked_stone_bricks_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.cracked_stone_bricks_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.cracked_stone_bricks_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.cracked_stone_bricks_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.chiseled_stone_bricks_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.chiseled_stone_bricks_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.chiseled_stone_bricks_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.chiseled_stone_bricks_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.polished_deepslate_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.polished_deepslate_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.polished_deepslate_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.polished_deepslate_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.carrot_on_a_stick_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.carrot_on_a_stick_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.carrot_on_a_stick_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.carrot_on_a_stick_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.crimson_hyphae_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.crimson_hyphae_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.crimson_hyphae_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.crimson_hyphae_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.warped_hyphae_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.warped_hyphae_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.warped_hyphae_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.warped_hyphae_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.stripped_crimson_stem_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.stripped_crimson_stem_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.stripped_crimson_stem_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.stripped_crimson_stem_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.stripped_warped_stem_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.stripped_warped_stem_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.stripped_warped_stem_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.stripped_warped_stem_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.red_nether_brick_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.red_nether_brick_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.red_nether_brick_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.red_nether_brick_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.chiseled_nether_bricks_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.chiseled_nether_bricks_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.chiseled_nether_bricks_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.chiseled_nether_bricks_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.cracked_nether_bricks_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.cracked_nether_bricks_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.cracked_nether_bricks_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.cracked_nether_bricks_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.quartz_bricks_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.quartz_bricks_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.quartz_bricks_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.quartz_bricks_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.smooth_quartz_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.smooth_quartz_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.smooth_quartz_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.smooth_quartz_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.netherite_hoe_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.netherite_hoe_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.netherite_hoe_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.netherite_hoe_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.dragon_head_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.dragon_head_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.dragon_head_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.dragon_head_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.end_portal_frame_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.end_portal_frame_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.end_portal_frame_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.end_portal_frame_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.prismarine_bricks_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.prismarine_bricks_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.prismarine_bricks_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.prismarine_bricks_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.dark_prismarine_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.dark_prismarine_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.dark_prismarine_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.dark_prismarine_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.magenta_stained_glass_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.magenta_stained_glass_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.magenta_stained_glass_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.magenta_stained_glass_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.bedrock_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.bedrock_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.bedrock_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.bedrock_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.end_stone_brick_wall_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.end_stone_brick_wall_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.end_stone_brick_wall_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.end_stone_brick_wall_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.smooth_basalt_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.smooth_basalt_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.smooth_basalt_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.smooth_basalt_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.popped_chorus_fruit_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.popped_chorus_fruit_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.popped_chorus_fruit_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.popped_chorus_fruit_cn",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.enchanted_golden_apple_en": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.enchanted_golden_apple_en",
+          "volume": 1.0
+        }
+      ]
+    },
+    "eng.enchanted_golden_apple_cn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/eng/eng.enchanted_golden_apple_cn",
           "volume": 1.0
         }
       ]

@@ -49,25 +49,3 @@ export function getTotalWordCount() {
   return total;
 }
 
-// Get only entity IDs for a specific level (for quest system)
-export function getLevelEntities(levelNum) {
-  const lvl = levels[levelNum - 1];
-  if (!lvl) return [];
-  return lvl.entities;
-}
-
-// Get only block entries for a specific level (for quest system)
-export function getLevelBlocks(levelNum) {
-  const lvl = levels[levelNum - 1];
-  if (!lvl) return [];
-  return lvl.blocks;
-}
-
-// Reward items for quests
-export const rewardItems = [
-  "minecraft:apple",
-  "minecraft:bread",
-  "minecraft:cookie",
-  "minecraft:cooked_beef",
-  "minecraft:golden_apple",
-];

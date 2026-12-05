@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "English Learning RP",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "quiz_book": {
+      "textures": "textures/items/quiz_book"
+    }
+  }
+}

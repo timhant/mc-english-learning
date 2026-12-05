@@ -5,15 +5,29 @@ export const CONFIG = {
   outOfLevelCooldown: 120,    // cooldown for out-of-level words (seconds)
   outOfLevelEnabled: true,    // enable lightweight trigger for out-of-level words
   detectRange: 2,             // entity proximity range (blocks)
-  questIntervalSeconds: 300,  // new quest every N seconds
-  questTimeoutSeconds: 300,   // quest expires after N seconds
   voiceEnabled: true,         // TTS audio
   maxLevel: 5,
   playLockTicks: 40,          // 2 seconds playback lock (prevent audio overlap)
+
+  // v4.3 interactive review quiz
+  quizEnabled: true,
+  quizSessionSize: 5,
+  quizMinSessionSize: 3,
+  quizOptionCountLow: 3,
+  quizOptionCountHigh: 4,
+  quizFirstDelayMinutes: 10,
+  quizSyncIntervalSeconds: 300,
+  quizReminderDelaySeconds: 30,
+  quizSessionIdleSeconds: 600,
+  quizBedGraceSeconds: 300,
+  quizBookEnabled: true,
+  quizBookCooldownSeconds: 2,
+  quizXpPerSession: 5,
+  quizXpPerfectBonus: 5,
+  quizStreakBonusDays: 7,
+  quizStreakBonusXp: 20,
 };
 
 export const COOLDOWN_TICKS = CONFIG.cooldownSeconds * 20;
 export const OUT_OF_LEVEL_COOLDOWN_TICKS = CONFIG.outOfLevelCooldown * 20;
 export const DETECT_RANGE = CONFIG.detectRange;
-export const QUEST_INTERVAL = CONFIG.questIntervalSeconds * 20;
-export const QUEST_TIMEOUT = CONFIG.questTimeoutSeconds * 20;

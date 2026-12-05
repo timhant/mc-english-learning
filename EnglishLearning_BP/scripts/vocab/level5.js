@@ -38,6 +38,14 @@ export const level5 = {
     { id: "minecraft:purpur_pillar", en: "PURPUR PILLAR", cn: "竖纹紫珀块", phonetic: "/ˈpɜːrpər ˈpɪlər/" },
     { id: "minecraft:copper_door", en: "COPPER DOOR", cn: "铜门", phonetic: "/ˈkɒpər dɔːr/" },
     { id: "minecraft:copper_trapdoor", en: "COPPER TRAPDOOR", cn: "铜活板门", phonetic: "/ˈkɒpər ˈtræpdɔːr/" },
+    { id: "minecraft:dragon_head", en: "DRAGON HEAD", cn: "龙首", phonetic: "/ˈdræɡən hed/" },
+    { id: "minecraft:end_portal_frame", en: "END PORTAL FRAME", cn: "末地传送门框架", phonetic: "/end ˈpɔːrtəl freɪm/" },
+    { id: "minecraft:prismarine_bricks", en: "PRISMARINE BRICKS", cn: "海晶石砖", phonetic: "/ˈprɪzməriːn brɪks/" },
+    { id: "minecraft:dark_prismarine", en: "DARK PRISMARINE", cn: "暗海晶石", phonetic: "/dɑːrk ˈprɪzməriːn/" },
+    { id: "minecraft:magenta_stained_glass", en: "MAGENTA STAINED GLASS", cn: "品红色染色玻璃", phonetic: "/məˈdʒentə steɪnd ɡlæs/" },
+    { id: "minecraft:bedrock", en: "BEDROCK", cn: "基岩", phonetic: "/ˈbedrɒk/" },
+    { id: "minecraft:end_stone_brick_wall", en: "END STONE BRICK WALL", cn: "末地石砖墙", phonetic: "/end stoʊn brɪk wɔːl/" },
+    { id: "minecraft:smooth_basalt", en: "SMOOTH BASALT", cn: "平滑玄武岩", phonetic: "/smuːð bəˈsɔːlt/" },
   ],
   items: [
     { id: "minecraft:elytra", en: "ELYTRA", cn: "鞘翅", phonetic: "/ˈelɪtrə/" },
@@ -64,5 +72,7 @@ export const level5 = {
     { id: "minecraft:creeper_banner_pattern", en: "CREEPER BANNER PATTERN", cn: "苦力怕旗帜图案", phonetic: "/ˈkriːpər ˈbænər ˈpætərn/" },
     { id: "minecraft:spire_armor_trim_smithing_template", en: "SPIRE ARMOR TRIM", cn: "尖塔纹饰", phonetic: "/spaɪər ˈɑːrmər trɪm/" },
     { id: "minecraft:eye_armor_trim_smithing_template", en: "EYE ARMOR TRIM", cn: "眼之纹饰", phonetic: "/aɪ ˈɑːrmər trɪm/" },
+    { id: "minecraft:popped_chorus_fruit", en: "POPPED CHORUS FRUIT", cn: "爆裂紫颂果", phonetic: "/pɒpt ˈkɔːrəs fruːt/" },
+    { id: "minecraft:enchanted_golden_apple", en: "ENCHANTED GOLDEN APPLE", cn: "附魔金苹果", phonetic: "/ɪnˈtʃæntɪd ˈɡoʊldən ˈæpəl/" },
   ],
 };

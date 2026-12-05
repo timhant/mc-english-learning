@@ -2,6 +2,7 @@
 import { world } from "@minecraft/server";
 import { levels, getWordCount, getTotalWordCount } from "./vocab/index.js";
 import { CONFIG } from "./config.js";
+import { applyStreak } from "./reviewLogic.js";
 
 const PROP_PREFIX = "eng_v2_";
 const NAME_INDEX_PROP = "eng_player_index";
@@ -15,8 +16,12 @@ function defaultProgress() {
     totalWords: 0,
     totalPhrases: 0,
     totalSentences: 0,
-    questsCompleted: 0,
+    quiz: { streak: 0, best: 0, lastDay: "", total: 0, lastCompletedAt: 0 },
   };
+}
+
+function defaultQuiz() {
+  return { streak: 0, best: 0, lastDay: "", total: 0, lastCompletedAt: 0 };
 }
 
 function normalizeName(name) {
@@ -120,7 +125,14 @@ export function getProgressById(playerId) {
         let sentenceSum = 0;
         for (let i = 1; i <= 5; i++) sentenceSum += (p.sentences["level" + i] || []).length;
         if (!p.totalSentences) p.totalSentences = sentenceSum;
-        if (!p.questsCompleted) p.questsCompleted = 0;
+        if (!p.quiz || typeof p.quiz !== "object") {
+          p.quiz = defaultQuiz();
+        } else {
+          const defaults = defaultQuiz();
+          for (const key of Object.keys(defaults)) {
+            if (p.quiz[key] === undefined) p.quiz[key] = defaults[key];
+          }
+        }
         return p;
       } catch {}
     }
@@ -199,10 +211,44 @@ export function unlockPhrase(player, phraseId, phraseLevel) {
   return true;
 }
 
-export function incrementQuests(player) {
+export function getQuizStats(progress) {
+  const quiz = progress && progress.quiz ? progress.quiz : {};
+  return {
+    streak: Math.max(0, Math.floor(quiz.streak || 0)),
+    best: Math.max(0, Math.floor(quiz.best || 0)),
+    lastDay: typeof quiz.lastDay === "string" ? quiz.lastDay : "",
+    total: Math.max(0, Math.floor(quiz.total || 0)),
+    lastCompletedAt: Number(quiz.lastCompletedAt) || 0,
+  };
+}
+
+/**
+ * Record a completed quiz. Streak changes only for review sessions.
+ */
+export function recordQuizCompletion(player, options) {
   const progress = getProgress(player);
-  progress.questsCompleted++;
+  if (!progress.quiz || typeof progress.quiz !== "object") progress.quiz = defaultQuiz();
+
+  const opts = options || {};
+  let streakResult = null;
+
+  if (opts.isReview) {
+    streakResult = applyStreak(progress.quiz, Date.now());
+    progress.quiz.streak = streakResult.streak;
+    progress.quiz.best = streakResult.best;
+    progress.quiz.lastDay = streakResult.lastDay;
+  }
+
+  progress.quiz.total = Math.max(0, Math.floor(progress.quiz.total || 0)) + 1;
+  progress.quiz.lastCompletedAt = Date.now();
   saveProgress(player, progress);
+
+  return {
+    streak: progress.quiz.streak,
+    best: progress.quiz.best,
+    isNewDay: streakResult ? streakResult.isNewDay : false,
+    total: progress.quiz.total,
+  };
 }
 
 export function hasSituation(player, situationId) {
@@ -263,6 +309,6 @@ export function showAlbum(player) {
     }
 
     tell("§a───────────────────────§r");
-    tell("§e🏆 Total: " + total + " / " + max + " | Quests: " + progress.questsCompleted + "§r");
+    tell("§e🏆 Total: " + total + " / " + max + "§r");
   } catch (e) {}
 }
