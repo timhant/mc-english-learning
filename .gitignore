@@ -30,3 +30,7 @@ GEMINI.md
 .opencode/
 .aider*
 .github/copilot-instructions.md
+
+# HyperFrames intro-video project (local only).
+# The published MP4 and GIF live in docs/media/ and stay tracked.
+video/
