@@ -11,6 +11,10 @@ A Minecraft Bedrock Edition addon that helps **preschool and early-school childr
 
 专为 **5-8 岁学龄前及低龄儿童** 设计的我的世界基岩版英语启蒙模组。不用课本、不用死记，在探索世界的过程中自然地学会英语单词和短语，每个单词都有**真人语音朗读**。
 
+[![MC English Learning 介绍片](docs/media/intro-preview.gif)](docs/media/mc-english-learning-intro.mp4)
+
+**▶ [观看 72 秒介绍片](docs/media/mc-english-learning-intro.mp4)**（MP4，7.2MB）· **[Watch the 72-second intro](docs/media/mc-english-learning-intro.mp4)**
+
 ---
 
 [English](#features) | [中文说明](#功能介绍)
