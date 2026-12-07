@@ -8,11 +8,14 @@ import {
   REVIEW_ITEMS,
   WORD_ITEMS,
   PHRASE_ITEMS,
+  SENTENCE_ITEMS,
+  SENTENCE_BY_SITUATION,
   REVIEW_BY_KEY,
 } from "../EnglishLearning_BP/scripts/reviewData.js";
 import {
   BOX_INTERVALS_MS,
   hashKey,
+  stateHash,
   createState,
   decodeState,
   encodeState,
@@ -39,7 +42,7 @@ import { displayWord } from "../EnglishLearning_BP/scripts/quizText.js";
 const ALL_KEYS = new Set(REVIEW_ITEMS.map((item) => item.key));
 
 function optionCount(item) {
-  if (item.type === "phrase") return 3;
+  if (item.type === "phrase" || item.type === "sentence") return 3;
   return item.level <= 2 ? 3 : 4;
 }
 
@@ -72,8 +75,17 @@ function assertQuestionShape(question, item, type) {
   if (type === Q.MEANING_WORD || type === Q.LISTEN_WORD) {
     assert.equal(question.options[question.correctIndex], displayWord(item.en));
   }
-  if (type === Q.LISTEN_MEANING || type === Q.PHRASE_MEANING || type === Q.LISTEN_PHRASE) {
+  if (
+    type === Q.LISTEN_MEANING ||
+    type === Q.PHRASE_MEANING ||
+    type === Q.LISTEN_PHRASE ||
+    type === Q.SENTENCE_MEANING
+  ) {
     assert.equal(question.options[question.correctIndex], item.cn);
+  }
+  if (type === Q.SENTENCE_WORD) {
+    assert.ok(question.prompt.includes("____"), `${item.key}: blank is missing`);
+    assert.match(question.options[question.correctIndex], /^[a-z']{3,}$/);
   }
   if (type === Q.FIRST_LETTER) {
     assert.equal(question.options[question.correctIndex], item.tokens[0][0].toLowerCase());
@@ -83,9 +95,10 @@ function assertQuestionShape(question, item, type) {
 // ---------------------------------------------------------------- catalog
 
 test("catalog has the expected size and types", () => {
-  assert.equal(REVIEW_ITEMS.length, 684);
-  assert.equal(WORD_ITEMS.length, 529);
+  assert.equal(REVIEW_ITEMS.length, 1060);
+  assert.equal(WORD_ITEMS.length, 733);
   assert.equal(PHRASE_ITEMS.length, 155);
+  assert.equal(SENTENCE_ITEMS.length, 172);
 });
 
 test("catalog keys and hashes are unique", () => {
@@ -110,7 +123,7 @@ test("every catalog item has the required fields", () => {
       assert.ok(item.phonetic, `${item.key}: missing phonetic`);
       assert.ok(item.category, `${item.key}: missing category`);
     }
-    if (item.type === "phrase") {
+    if (item.type === "phrase" || item.type === "sentence") {
       assert.equal(item.phonetic, "");
     }
   }
@@ -134,14 +147,34 @@ test("hash function is frozen", () => {
 test("state encode and decode round trip", () => {
   const state = createState();
   const now = Date.UTC(2026, 11, 5, 0, 0, 0);
-  state.s.set("abc", { box: 2, dueMs: now + 123 * 60000 });
-  state.s.set("def", { box: 5, dueMs: now + 456 * 60000 });
+  state.s.set(stateHash("abc"), { box: 2, dueMs: now + 123 * 60000 });
+  state.s.set(stateHash("def"), { box: 5, dueMs: now + 456 * 60000 });
 
-  const decoded = decodeState(encodeState(state));
-  assert.equal(decoded.v, 1);
+  const encoded = encodeState(state);
+  assert.ok(encoded.startsWith("3:"));
+  const decoded = decodeState(encoded);
+  assert.equal(decoded.v, 3);
   assert.equal(decoded.s.size, 2);
-  assert.equal(decoded.s.get("abc").box, 2);
-  assert.equal(decoded.s.get("abc").dueMs, now + 123 * 60000);
+  assert.equal(decoded.s.get(stateHash("abc")).box, 2);
+  assert.equal(decoded.s.get(stateHash("abc")).dueMs, now + 123 * 60000);
+});
+
+test("packed state is smaller than the old JSON format", () => {
+  const state = createState();
+  const now = Date.UTC(2026, 11, 5, 0, 0, 0);
+  for (const item of REVIEW_ITEMS) {
+    state.s.set(item.hash, { box: 5, dueMs: now + 30 * 24 * 60 * 60000 });
+  }
+  const packed = encodeState(state);
+  const json = JSON.stringify({
+    v: 1,
+    s: Object.fromEntries(
+      REVIEW_ITEMS.map((item) => [item.hash, "5:" + Math.floor((now + 30 * 24 * 60 * 60000) / 60000)])
+    ),
+  });
+  assert.ok(Buffer.byteLength(packed, "utf8") < 16000, `packed size ${Buffer.byteLength(packed, "utf8")}`);
+  assert.ok(Buffer.byteLength(packed, "utf8") < Buffer.byteLength(json, "utf8"));
+  assert.equal(decodeState(packed).s.size, REVIEW_ITEMS.length);
 });
 
 test("decode tolerates bad input", () => {
@@ -157,11 +190,30 @@ test("decode tolerates bad input", () => {
 
 test("decode clamps box and accepts the legacy array shape", () => {
   const clamped = decodeState(JSON.stringify({ v: 1, s: { a: "9:100" } }));
-  assert.equal(clamped.s.get("a").box, 5);
+  assert.equal(clamped.s.get(stateHash("a")).box, 5);
 
   const legacy = decodeState(JSON.stringify({ v: 1, s: { a: [2, 120000] } }));
-  assert.equal(legacy.s.get("a").box, 2);
-  assert.equal(legacy.s.get("a").dueMs, 120000);
+  assert.equal(legacy.s.get(stateHash("a")).box, 2);
+  assert.equal(legacy.s.get(stateHash("a")).dueMs, 120000);
+});
+
+test("legacy JSON state migrates every catalog item", () => {
+  const now = Date.UTC(2026, 11, 5);
+  const legacy = { v: 1, s: {} };
+  for (const item of REVIEW_ITEMS) {
+    legacy.s[hashKey(item.key)] = "5:" + Math.floor((now + 30 * 86400000) / 60000);
+  }
+  const decoded = decodeState(JSON.stringify(legacy));
+  assert.equal(decoded.s.size, REVIEW_ITEMS.length);
+  for (const item of REVIEW_ITEMS) {
+    assert.ok(decoded.s.has(item.hash), `${item.key}: migration lost the entry`);
+  }
+});
+
+test("state hash is deterministic and 40-bit", () => {
+  assert.match(stateHash("1bhwj0rn0jd"), /^[0-9a-f]{10}$/);
+  assert.equal(stateHash("1bhwj0rn0jd"), stateHash("1bhwj0rn0jd"));
+  assert.notEqual(stateHash("1bhwj0rn0jd"), stateHash("1bhwj0rn0je"));
 });
 
 test("syncLearned adds learned keys and removes stale hashes", () => {
@@ -346,6 +398,46 @@ test("letter questions use only single letters", () => {
   }
 });
 
+test("every situation line supports both sentence question types", () => {
+  for (const item of SENTENCE_ITEMS) {
+    assert.equal(item.situationId !== undefined, true, `${item.key}: missing situation id`);
+    for (const type of [Q.SENTENCE_MEANING, Q.SENTENCE_WORD]) {
+      assertQuestionShape(buildQuestion(item, type, ctxFor(item, 31)), item, type);
+    }
+  }
+});
+
+test("sentence items map back to their situation", () => {
+  for (const item of SENTENCE_ITEMS) {
+    const list = SENTENCE_BY_SITUATION.get(item.situationId);
+    assert.ok(list && list.some((entry) => entry.key === item.key), `${item.key}: missing map entry`);
+  }
+  assert.equal(
+    [...SENTENCE_BY_SITUATION.values()].reduce((sum, list) => sum + list.length, 0),
+    SENTENCE_ITEMS.length
+  );
+});
+
+test("five-question sessions include one sentence when sentences are learned", () => {
+  const learned = learnedForLevel(1);
+  const learnedSet = new Set(learned.map((item) => item.key));
+  for (let seed = 0; seed < 50; seed++) {
+    const questions = planSession({
+      catalog: REVIEW_ITEMS,
+      learnedItems: learned,
+      dueItems: [],
+      level: 1,
+      size: 5,
+      optionCount: 3,
+      learnedSet,
+      rng: mulberry32(seed),
+    });
+    assert.ok(questions);
+    assert.equal(questions.length, 5);
+    assert.equal(questions.filter((question) => question.item.type === "sentence").length, 1);
+  }
+});
+
 test("question builders do not mutate the catalog", () => {
   const before = REVIEW_ITEMS.map((item) => item.key).join(",");
   const item = REVIEW_BY_KEY.get("word:minecraft:cow");
@@ -391,7 +483,13 @@ test("planSession builds five questions with the required mix for every level", 
       assert.ok(countType(questions, CHINESE_OPTION_TYPES) >= 1, `level ${level} seed ${seed}: Chinese options`);
 
       for (const question of questions) {
-        assert.ok(question.options.length === (question.item.type === "phrase" ? 3 : level <= 2 ? 3 : 4));
+        const size =
+          question.item.type === "phrase" || question.item.type === "sentence"
+            ? 3
+            : level <= 2
+              ? 3
+              : 4;
+        assert.ok(question.options.length === size);
         assert.ok(question.correctIndex >= 0 && question.correctIndex < question.options.length);
       }
     }

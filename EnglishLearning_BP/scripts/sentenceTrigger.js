@@ -1,10 +1,10 @@
 // sentenceTrigger.js - Event triggers for situational sentences
 import { world, system } from "@minecraft/server";
-import { allSituations } from "./sentenceData.js";
+import { SITUATIONS_BY_TRIGGER } from "./sentenceData.js";
 import { showSituation } from "./sentenceCore.js";
 import { normalizePickupItems } from "./pickupItems.js";
 
-const INVENTORY_SCAN_INTERVAL = 20;
+const INVENTORY_SCAN_INTERVAL = 100;
 const HUNGER_SCAN_INTERVAL = 40;
 const ENVIRONMENT_SCAN_INTERVAL = 20;
 const HUNGER_ALERT_LEVEL = 6;
@@ -30,8 +30,7 @@ function matchesCause(cause, actual) {
 function fire(player, trigger, targetId, itemId, context = {}) {
   if (!player || player.typeId !== "minecraft:player") return false;
 
-  for (const situation of allSituations) {
-    if (situation.trigger !== trigger) continue;
+  for (const situation of SITUATIONS_BY_TRIGGER.get(trigger) || []) {
     if (!matchesTarget(situation.target, targetId)) continue;
     if (situation.item && situation.item !== itemId) continue;
     if (situation.cause !== undefined && !matchesCause(situation.cause, context.cause)) continue;
@@ -258,6 +257,23 @@ export function startSentenceTriggers() {
       } catch (e) {}
     });
   } catch (e) { console.warn("[Sentences] weatherChange unavailable: " + e); }
+
+  // Inventory changes fire immediately. The interval below is a slow fallback.
+  try {
+    world.afterEvents.playerInventoryItemChange.subscribe((event) => {
+      try {
+        const player = event.player;
+        const item = event.itemStack;
+        if (!player || !item) return;
+        const known = knownItems.get(player.id);
+        if (!known) return;
+        const id = item.typeId;
+        if (known.has(id)) return;
+        known.add(id);
+        fire(player, "pickup", id);
+      } catch (e) {}
+    });
+  } catch (e) { console.warn("[Sentences] playerInventoryItemChange unavailable: " + e); }
 
   // Crafting, trading, and container transfers do not emit entityItemPickup.
   system.runInterval(() => {

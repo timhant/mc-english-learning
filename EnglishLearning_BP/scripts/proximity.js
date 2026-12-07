@@ -7,8 +7,10 @@ import { playWordAudio } from "./voice.js";
 import { DETECT_RANGE } from "./config.js";
 import { CONFIG } from "./config.js";
 import { isOnCooldown, setCooldown } from "./cooldown.js";
+import { isQuizActive } from "./quizState.js";
 
 const CHECK_INTERVAL = 20; // every 1 second
+const EXCLUDE_TYPES = ["minecraft:player", "minecraft:item"];
 
 function showFullExperience(player, word, isNew) {
   try {
@@ -45,11 +47,12 @@ export function startProximityDetection() {
 
     for (const player of players) {
       try {
+        if (isQuizActive(player.id)) continue;
         const playerLevel = getPlayerLevel(player);
         const nearby = player.dimension.getEntities({
           location: player.location,
           maxDistance: DETECT_RANGE,
-          excludeTypes: ["minecraft:player", "minecraft:item"],
+          excludeTypes: EXCLUDE_TYPES,
         });
 
         for (const entity of nearby) {

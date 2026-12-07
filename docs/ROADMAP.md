@@ -1,6 +1,6 @@
 # MC English Learning — Product Roadmap
 *Created: 2026-02-23*
-*Updated: 2026-12-05 — current release v4.5.4*
+*Updated: 2026-12-06 — current release v4.10.0*
 
 ## Vision | 愿景
 让我的世界成为孩子从 5 岁到 12 岁持续学习英语的伙伴。不是教育软件，是让游戏本身变成学习工具。
@@ -38,19 +38,50 @@
   - Death → "Never give up. Try again!"
 - **Target**: +200-300 sentences
 - **Learning**: Game situation → Hear practical sentence → Internalize
-- **Status**: v4.4 (done) — 120 situations, 146 spoken lines, trading, discovery, survival feedback, crafting milestones, farming, pets, and village tips
+- **Status**: v4.6 (done) — 140 situations, 172 spoken lines, trading, discovery, survival feedback, crafting milestones, farming, pets, and village tips
+- **v4.7**: situation lines now enter spaced review
 - **Next**: continue expanding the situation library with new gameplay contexts
 
 ## Age-Based Difficulty | 年龄匹配
 
-Future implementation via config or command:
-```json
-{ "childAge": 6 }   // → Phase 1 only
-{ "childAge": 9 }   // → Phase 1 + 2
-{ "childAge": 11 }  // → All phases
+**Status**: v4.8.0 (done)
+
+`childAge` in `config.js` sets the default stage for players without a personal stage:
+
+```js
+{ childAge: 6 }   // 5-7  → 名词
+{ childAge: 9 }   // 8-10 → 名词 + 短语
+{ childAge: 11 }  // 11+  → 全部内容
+{ childAge: 0 }   // 关闭，默认全部内容
 ```
 
-Or command: `/english-level beginner|intermediate|advanced`
+Stage 1 triggers nouns only. Stage 2 adds phrases. Stage 3 adds situational dialogue.
+
+Each player can override the default with a command:
+
+```text
+/eng:level auto|nouns|phrases|all
+/eng:level all <player>          (admin only)
+```
+
+`auto` follows `childAge`. The stage is stored in the packed progress property and migrates from older data automatically. Review questions are filtered to the current stage.
+
+## Phonics | 自然拼读
+
+**Status**: v4.10.0 (L1-L2 done, intro guide and audio v2 done), L3-L4 planned
+
+A 42-sound synthetic phonics course for children and adults. Entry points are the `eng:phonics_card` item and `/eng:phonics`.
+
+| Level | Content | Status |
+|:--:|:--|:--:|
+| L1 | 42 letter sounds in 7 Jolly Phonics groups | v4.9.0 |
+| L2 | 5 short vowels, 20 CVC word families | v4.9.0 |
+| L3 | consonant digraphs, blends, endings | v4.11.0 |
+| L4 | long vowels, magic e, vowel teams | v4.12.0 |
+
+Practice types: sound to grapheme, first sound, blend, missing letter. Adult mode adds dictation, IPA, and spelling notes. A wrong answer puts the word into the normal spaced review.
+
+Audio: eSpeak NG for the 42 sounds, Edge TTS for example words. The first five requests for b, d, g, r, and j use a carrier vowel because eSpeak outputs silence for isolated voiced stops.
 
 ## Architecture Principles | 架构原则
 

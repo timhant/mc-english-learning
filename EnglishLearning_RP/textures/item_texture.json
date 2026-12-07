@@ -4,6 +4,9 @@
   "texture_data": {
     "quiz_book": {
       "textures": "textures/items/quiz_book"
+    },
+    "phonics_card": {
+      "textures": "textures/items/phonics_card"
     }
   }
 }

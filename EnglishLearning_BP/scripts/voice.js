@@ -3,6 +3,8 @@ import { system } from "@minecraft/server";
 import { CONFIG } from "./config.js";
 import { getAudioKey } from "./audioKeys.js";
 import { isQuizActive } from "./quizState.js";
+import { audioMs } from "./audioDurations.js";
+import { GAP_EN_CN_MS, msToTicks } from "./audioTiming.js";
 
 // --- Playback Lock ---
 // Prevents audio overlap when multiple words trigger simultaneously
@@ -47,7 +49,7 @@ export function playWordAudio(player, minecraftId, category) {
         const p = player.location;
         dim.runCommand("playsound eng." + key + "_cn " + sel + " " + p.x.toFixed(1) + " " + p.y.toFixed(1) + " " + p.z.toFixed(1) + " 1 1");
       } catch (e) {}
-    }, 30);
+    }, msToTicks(audioMs(key + "_en", 800) + GAP_EN_CN_MS));
   } catch (e) {}
 
   return true;

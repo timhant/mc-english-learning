@@ -1,9 +1,12 @@
 // phraseCore.js - Shared phrase display and audio logic
 import { system } from "@minecraft/server";
-import { getPlayerLevel, getProgress, unlockPhrase } from "./progress.js";
+import { getEffectiveStage, getProgress, unlockPhrase } from "./progress.js";
+import { STAGE_PHRASES } from "./stage.js";
 import { isOnCooldown, setCooldown } from "./cooldown.js";
 import { CONFIG } from "./config.js";
 import { isQuizActive } from "./quizState.js";
+import { audioMs } from "./audioDurations.js";
+import { GAP_EN_CN_MS, msToTicks } from "./audioTiming.js";
 
 /**
  * Check if the prerequisite noun has been learned by this player.
@@ -33,7 +36,9 @@ export { getPhraseAudioKey };
 export function showPhrase(player, phrase, phraseLevel) {
   if (isQuizActive(player.id)) return false;
 
-  const playerLevel = getPlayerLevel(player);
+  const progress = getProgress(player);
+  if (getEffectiveStage(progress) < STAGE_PHRASES) return false;
+  const playerLevel = progress.level;
   const inLevel = phraseLevel <= playerLevel;
 
   // Phrase progress key: target plus an optional trigger suffix.
@@ -87,7 +92,7 @@ export function showPhrase(player, phrase, phraseLevel) {
           const p = player.location;
           dim.runCommand("playsound eng." + audioKey + "_cn " + sel + " " + p.x.toFixed(1) + " " + p.y.toFixed(1) + " " + p.z.toFixed(1) + " 1 1");
         } catch (e) {}
-      }, 40);
+      }, msToTicks(audioMs(audioKey + "_en", 1200) + GAP_EN_CN_MS));
     }
   } catch (e) {}
 

@@ -9,7 +9,8 @@ import {
   getSituationCount,
   getSentenceLineCount,
 } from "../EnglishLearning_BP/scripts/sentenceData.js";
-import { sentenceDurations } from "../EnglishLearning_BP/scripts/sentenceDurations.js";
+import { AUDIO_MS } from "../EnglishLearning_BP/scripts/audioDurations.js";
+import { getSentenceAudioKey } from "../EnglishLearning_BP/scripts/sentenceAudio.js";
 
 const V44_IDS = [
   "feed_pig", "ride_horse", "place_sapling", "place_ladder", "ring_bell",
@@ -20,8 +21,8 @@ const V44_IDS = [
 ];
 
 test("situation catalog includes the v4.4 batch", () => {
-  assert.equal(getSituationCount(), 120);
-  assert.equal(getSentenceLineCount(), 146);
+  assert.equal(getSituationCount(), 140);
+  assert.equal(getSentenceLineCount(), 172);
 
   const ids = new Set(allSituations.map((situation) => situation.id));
   for (const id of V44_IDS) {
@@ -29,13 +30,31 @@ test("situation catalog includes the v4.4 batch", () => {
   }
 });
 
-test("every situation line has audio durations", () => {
+const V46_IDS = [
+  "place_birch_planks", "place_spruce_planks", "use_bee_nest",
+  "harvest_beetroot_seeds", "use_sugar", "wear_leather_boots",
+  "write_a_book", "mine_deepslate_diamond", "mine_deepslate_gold",
+  "mine_raw_iron_block", "pickup_glow_frame", "place_nether_brick_fence",
+  "place_ochre_froglight", "place_verdant_froglight",
+  "place_pearlescent_froglight", "place_purpur_stairs",
+  "pickup_firework_star", "pickup_turtle_scute", "pickup_breeze_rod",
+  "pickup_armadillo_scute",
+];
+
+test("situation catalog includes the v4.6 batch", () => {
+  const ids = new Set(allSituations.map((situation) => situation.id));
+  for (const id of V46_IDS) {
+    assert.ok(ids.has(id), `missing situation ${id}`);
+  }
+});
+
+test("every situation line has a clip length for both languages", () => {
   for (const situation of allSituations) {
     situation.lines.forEach((line, index) => {
-      const duration = sentenceDurations[situation.id + "." + index];
-      assert.ok(duration, `${situation.id}.${index}: missing duration`);
-      assert.equal(typeof duration.en, "number");
-      assert.equal(typeof duration.cn, "number");
+      for (const lang of ["en", "cn"]) {
+        const key = getSentenceAudioKey(situation.id, index, lang);
+        assert.equal(typeof AUDIO_MS[key], "number", `${situation.id}.${index} ${lang}: missing clip length`);
+      }
     });
   }
 });

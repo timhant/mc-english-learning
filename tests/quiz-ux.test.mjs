@@ -32,10 +32,12 @@ import {
   shouldStartBedReview,
 } from "../EnglishLearning_BP/scripts/bedTrigger.js";
 import {
-  QUIZ_BOOK_TYPE,
-  QUIZ_BOOK_NAME,
-  isQuizBookItem,
-} from "../EnglishLearning_BP/scripts/quizBook.js";
+  LEARN_CARD_TYPE,
+  LEARN_CARD_NAME,
+  LEGACY_BOOK_TYPE,
+  isLearnCardItem,
+  isLegacyLearningItem,
+} from "../EnglishLearning_BP/scripts/learnCard.js";
 import { phrasesByLevel } from "../EnglishLearning_BP/scripts/phraseData.js";
 import { getPhraseProgressKey } from "../EnglishLearning_BP/scripts/phraseKeys.js";
 
@@ -199,13 +201,22 @@ test("bed review only starts at night in the overworld with due items", () => {
 
 // ---------------------------------------------------------------- quiz book
 
-test("quiz book identity uses the custom item type", () => {
-  assert.equal(QUIZ_BOOK_TYPE, "eng:quiz_book");
-  assert.equal(isQuizBookItem({ typeId: QUIZ_BOOK_TYPE }), true);
-  assert.equal(isQuizBookItem({ typeId: "minecraft:written_book", nameTag: QUIZ_BOOK_NAME }), false);
-  assert.equal(isQuizBookItem({ typeId: "minecraft:book", nameTag: QUIZ_BOOK_NAME }), false);
-  assert.equal(isQuizBookItem(null), false);
-  assert.equal(isQuizBookItem(undefined), false);
+test("learning card identity uses the custom item type", () => {
+  assert.equal(LEARN_CARD_TYPE, "eng:phonics_card");
+  assert.equal(isLearnCardItem({ typeId: LEARN_CARD_TYPE }), true);
+  assert.equal(isLearnCardItem({ typeId: LEGACY_BOOK_TYPE }), false);
+  assert.equal(isLearnCardItem({ typeId: "minecraft:written_book", nameTag: LEARN_CARD_NAME }), false);
+  assert.equal(isLearnCardItem(null), false);
+  assert.equal(isLearnCardItem(undefined), false);
+});
+
+test("legacy learning items are detected for replacement", () => {
+  assert.equal(isLegacyLearningItem({ typeId: LEGACY_BOOK_TYPE }), true);
+  assert.equal(isLegacyLearningItem({ typeId: "minecraft:written_book", nameTag: "§a英语复习书" }), true);
+  assert.equal(isLegacyLearningItem({ typeId: "minecraft:written_book", nameTag: "§b自然拼读卡" }), true);
+  assert.equal(isLegacyLearningItem({ typeId: "minecraft:written_book", nameTag: "日记" }), false);
+  assert.equal(isLegacyLearningItem({ typeId: LEARN_CARD_TYPE }), false);
+  assert.equal(isLegacyLearningItem(null), false);
 });
 
 

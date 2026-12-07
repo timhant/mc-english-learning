@@ -1144,6 +1144,213 @@ const extraSituations = [
       { speaker: "Narrator", en: "Honey also removes poison.", cn: "蜂蜜还能解除中毒。" },
     ],
   },
+
+  {
+    level: 2,
+    id: "place_birch_planks",
+    trigger: "place",
+    target: "minecraft:birch_planks",
+    cooldown: 600,
+    lines: [
+      { speaker: "You", en: "Birch planks are light and bright.", cn: "白桦木板颜色浅，又明亮。" },
+    ],
+  },
+  {
+    level: 2,
+    id: "place_spruce_planks",
+    trigger: "place",
+    target: "minecraft:spruce_planks",
+    cooldown: 600,
+    lines: [
+      { speaker: "You", en: "Spruce wood is dark and strong.", cn: "云杉木颜色深，又结实。" },
+    ],
+  },
+  {
+    level: 2,
+    id: "use_bee_nest",
+    trigger: "interactBlock",
+    target: "minecraft:bee_nest",
+    once: true,
+    lines: [
+      { speaker: "You", en: "Bees store honey in this nest.", cn: "蜜蜂把蜂蜜存在这个蜂巢里。" },
+      { speaker: "Narrator", en: "Be careful, angry bees can sting.", cn: "小心，生气的蜜蜂会蜇人。" },
+    ],
+  },
+  {
+    level: 2,
+    id: "harvest_beetroot_seeds",
+    trigger: "pickup",
+    target: "minecraft:beetroot_seeds",
+    once: true,
+    lines: [
+      { speaker: "You", en: "Beetroot seeds! Let's plant them.", cn: "甜菜种子！我们把它种下去吧。" },
+    ],
+  },
+  {
+    level: 2,
+    id: "use_sugar",
+    trigger: "pickup",
+    target: "minecraft:sugar",
+    once: true,
+    lines: [
+      { speaker: "You", en: "Sugar makes a cake sweet.", cn: "糖能让蛋糕变甜。" },
+      { speaker: "Narrator", en: "A cake needs sugar, eggs, and milk.", cn: "做蛋糕需要糖、鸡蛋和牛奶。" },
+    ],
+  },
+  {
+    level: 2,
+    id: "wear_leather_boots",
+    trigger: "pickup",
+    target: "minecraft:leather_boots",
+    once: true,
+    lines: [
+      { speaker: "You", en: "Leather boots keep my feet warm.", cn: "皮革靴子能让我的脚保持温暖。" },
+    ],
+  },
+  {
+    level: 2,
+    id: "write_a_book",
+    trigger: "pickup",
+    target: "minecraft:writable_book",
+    once: true,
+    lines: [
+      { speaker: "You", en: "I can write my own story.", cn: "我可以写自己的故事。" },
+      { speaker: "Narrator", en: "A book and quill help you write.", cn: "书与笔可以帮你写作。" },
+    ],
+  },
+  {
+    level: 3,
+    id: "mine_deepslate_diamond",
+    trigger: "break",
+    target: "minecraft:deepslate_diamond_ore",
+    cooldown: 300,
+    lines: [
+      { speaker: "You", en: "A diamond deep in the deepslate!", cn: "深板岩里有一颗钻石！" },
+      { speaker: "Narrator", en: "Diamonds are very hard and very rare.", cn: "钻石非常坚硬，也非常稀有。" },
+    ],
+  },
+  {
+    level: 3,
+    id: "mine_deepslate_gold",
+    trigger: "break",
+    target: "minecraft:deepslate_gold_ore",
+    cooldown: 300,
+    lines: [
+      { speaker: "You", en: "Gold ore in the deepslate.", cn: "深板岩里有金矿石。" },
+    ],
+  },
+  {
+    level: 3,
+    id: "mine_raw_iron_block",
+    trigger: "break",
+    target: "minecraft:raw_iron_block",
+    cooldown: 300,
+    lines: [
+      { speaker: "You", en: "A block of raw iron!", cn: "一块粗铁块！" },
+      { speaker: "Narrator", en: "Smelt it to get iron ingots.", cn: "把它烧炼就能得到铁锭。" },
+    ],
+  },
+  {
+    level: 3,
+    id: "pickup_glow_frame",
+    trigger: "pickup",
+    target: "minecraft:glow_frame",
+    once: true,
+    lines: [
+      { speaker: "You", en: "This frame glows in the dark.", cn: "这个展示框在黑暗里会发光。" },
+    ],
+  },
+  {
+    level: 4,
+    id: "place_nether_brick_fence",
+    trigger: "place",
+    target: "minecraft:nether_brick_fence",
+    cooldown: 600,
+    lines: [
+      { speaker: "You", en: "A fence made of nether brick.", cn: "这是用下界砖做的栅栏。" },
+    ],
+  },
+  {
+    level: 4,
+    id: "place_ochre_froglight",
+    trigger: "place",
+    target: "minecraft:ochre_froglight",
+    cooldown: 600,
+    lines: [
+      { speaker: "You", en: "A froglight! It glows warm and yellow.", cn: "蛙明灯！它发出温暖的黄光。" },
+    ],
+  },
+  {
+    level: 4,
+    id: "place_verdant_froglight",
+    trigger: "place",
+    target: "minecraft:verdant_froglight",
+    cooldown: 600,
+    lines: [
+      { speaker: "You", en: "Green froglight glows like a forest.", cn: "青翠蛙明灯像森林一样发绿光。" },
+    ],
+  },
+  {
+    level: 5,
+    id: "place_pearlescent_froglight",
+    trigger: "place",
+    target: "minecraft:pearlescent_froglight",
+    cooldown: 600,
+    lines: [
+      { speaker: "You", en: "Pearlescent froglight shines soft and pink.", cn: "珠光蛙明灯发出柔和的粉色光。" },
+    ],
+  },
+  {
+    level: 5,
+    id: "place_purpur_stairs",
+    trigger: "place",
+    target: "minecraft:purpur_stairs",
+    cooldown: 600,
+    lines: [
+      { speaker: "You", en: "Purpur stairs lead up to the end.", cn: "紫珀楼梯通向东方的尽头。" },
+    ],
+  },
+  {
+    level: 5,
+    id: "pickup_firework_star",
+    trigger: "pickup",
+    target: "minecraft:firework_star",
+    once: true,
+    lines: [
+      { speaker: "You", en: "A firework star!", cn: "一颗烟花之星！" },
+      { speaker: "Narrator", en: "Add it to a rocket to make colors.", cn: "把它加进火箭就能放出彩色烟花。" },
+    ],
+  },
+  {
+    level: 5,
+    id: "pickup_turtle_scute",
+    trigger: "pickup",
+    target: "minecraft:turtle_scute",
+    once: true,
+    lines: [
+      { speaker: "You", en: "A turtle scute! I can make a helmet.", cn: "一块海龟鳞甲！我可以做头盔。" },
+    ],
+  },
+  {
+    level: 5,
+    id: "pickup_breeze_rod",
+    trigger: "pickup",
+    target: "minecraft:breeze_rod",
+    once: true,
+    lines: [
+      { speaker: "You", en: "A breeze rod hums with wind.", cn: "旋风棒带着风的嗡鸣声。" },
+    ],
+  },
+  {
+    level: 5,
+    id: "pickup_armadillo_scute",
+    trigger: "pickup",
+    target: "minecraft:armadillo_scute",
+    once: true,
+    lines: [
+      { speaker: "You", en: "Armadillo scute is tough and light.", cn: "犰狳鳞甲又硬又轻。" },
+    ],
+  },
 ];
 
 for (const situation of extraSituations) {
@@ -1155,6 +1362,17 @@ for (let i = 0; i < 5; i++) {
   for (const situation of situationsByLevel["level" + (i + 1)]) {
     allSituations.push({ ...situation, level: i + 1 });
   }
+}
+
+// Trigger index preserves the original order inside each trigger.
+export const SITUATIONS_BY_TRIGGER = new Map();
+for (const situation of allSituations) {
+  let list = SITUATIONS_BY_TRIGGER.get(situation.trigger);
+  if (!list) {
+    list = [];
+    SITUATIONS_BY_TRIGGER.set(situation.trigger, list);
+  }
+  list.push(situation);
 }
 
 export function getSituationCount() {

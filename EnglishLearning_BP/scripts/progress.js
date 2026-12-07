@@ -3,13 +3,17 @@ import { world } from "@minecraft/server";
 import { levels, getWordCount, getTotalWordCount } from "./vocab/index.js";
 import { CONFIG } from "./config.js";
 import { applyStreak } from "./reviewLogic.js";
+import { encodeProgress, decodeProgress } from "./progressCodec.js";
+import { effectiveStage } from "./stage.js";
 
 const PROP_PREFIX = "eng_v2_";
 const NAME_INDEX_PROP = "eng_player_index";
+const progressCache = new Map();
 
 function defaultProgress() {
   return {
     level: 1,
+    stage: 0,
     unlocked: { level1: [], level2: [], level3: [], level4: [], level5: [] },
     phrases: { level1: [], level2: [], level3: [], level4: [], level5: [] },
     sentences: { level1: [], level2: [], level3: [], level4: [], level5: [] },
@@ -89,16 +93,14 @@ export function findPlayerRecord(query) {
       if (!prop.startsWith(PROP_PREFIX)) continue;
       const stored = world.getDynamicProperty(prop);
       if (typeof stored !== "string") continue;
-      try {
-        const parsed = JSON.parse(stored);
-        if (parsed && parsed.name && normalizeName(parsed.name) === key) {
-          return {
-            id: prop.slice(PROP_PREFIX.length),
-            name: parsed.name,
-            lastSeen: parsed.lastSeen || 0,
-          };
-        }
-      } catch (e) {}
+      const parsed = decodeProgress(stored);
+      if (parsed && parsed.name && normalizeName(parsed.name) === key) {
+        return {
+          id: prop.slice(PROP_PREFIX.length),
+          name: parsed.name,
+          lastSeen: parsed.lastSeen || 0,
+        };
+      }
     }
   } catch (e) {}
 
@@ -106,38 +108,26 @@ export function findPlayerRecord(query) {
 }
 
 export function getProgressById(playerId) {
+  const cached = progressCache.get(playerId);
+  if (cached) return cached;
+
   try {
     const raw = world.getDynamicProperty(PROP_PREFIX + playerId);
-    if (raw) {
-      try {
-        const p = JSON.parse(raw);
-        if (!p.level) p.level = 1;
-        if (!p.unlocked) p.unlocked = {};
-        if (!p.phrases) p.phrases = {};
-        if (!p.sentences) p.sentences = {};
-        for (let i = 1; i <= 5; i++) {
-          if (!p.unlocked["level" + i]) p.unlocked["level" + i] = [];
-          if (!p.phrases["level" + i]) p.phrases["level" + i] = [];
-          if (!p.sentences["level" + i]) p.sentences["level" + i] = [];
-        }
-        if (!p.totalWords) p.totalWords = 0;
-        if (!p.totalPhrases) p.totalPhrases = 0;
-        let sentenceSum = 0;
-        for (let i = 1; i <= 5; i++) sentenceSum += (p.sentences["level" + i] || []).length;
-        if (!p.totalSentences) p.totalSentences = sentenceSum;
-        if (!p.quiz || typeof p.quiz !== "object") {
-          p.quiz = defaultQuiz();
-        } else {
-          const defaults = defaultQuiz();
-          for (const key of Object.keys(defaults)) {
-            if (p.quiz[key] === undefined) p.quiz[key] = defaults[key];
-          }
-        }
-        return p;
-      } catch {}
+    const decoded = decodeProgress(raw);
+    if (decoded) {
+      progressCache.set(playerId, decoded);
+      return decoded;
     }
   } catch (e) {}
-  return defaultProgress();
+  const fallback = defaultProgress();
+  progressCache.set(playerId, fallback);
+  return fallback;
+}
+
+/** Drop one cached player, or all players when no id is given. */
+export function clearProgressCache(playerId) {
+  if (playerId) progressCache.delete(playerId);
+  else progressCache.clear();
 }
 
 export function getProgress(player) {
@@ -148,7 +138,8 @@ function saveProgress(player, progress) {
   try {
     progress.name = player.name;
     progress.lastSeen = Date.now();
-    world.setDynamicProperty(PROP_PREFIX + player.id, JSON.stringify(progress));
+    world.setDynamicProperty(PROP_PREFIX + player.id, encodeProgress(progress));
+    progressCache.set(player.id, progress);
   } catch (e) {}
 }
 
@@ -190,6 +181,32 @@ export function unlockWord(player, category, wordId, wordLevel) {
 
 export function getPlayerLevel(player) {
   return getProgress(player).level;
+}
+
+/** Resolve the stage for a progress object. 0 follows CONFIG.childAge. */
+export function getEffectiveStage(progress) {
+  return effectiveStage(progress && progress.stage, CONFIG.childAge);
+}
+
+export function getPlayerStage(player) {
+  return getEffectiveStage(getProgress(player));
+}
+
+/** Set a player's stage. 0 follows the world config. */
+export function setPlayerStage(player, stage) {
+  const progress = getProgress(player);
+  progress.stage = Math.max(0, Math.min(3, Math.floor(Number(stage) || 0)));
+  saveProgress(player, progress);
+}
+
+/** Set a stage by player id, so offline players can be changed too. */
+export function setStageById(playerId, stage) {
+  const progress = getProgressById(playerId);
+  progress.stage = Math.max(0, Math.min(3, Math.floor(Number(stage) || 0)));
+  try {
+    world.setDynamicProperty(PROP_PREFIX + playerId, encodeProgress(progress));
+    progressCache.set(playerId, progress);
+  } catch (e) {}
 }
 
 /**

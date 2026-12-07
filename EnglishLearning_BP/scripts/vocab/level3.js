@@ -98,6 +98,15 @@ export const level3 = {
     { id: "minecraft:cracked_stone_bricks", en: "CRACKED STONE BRICKS", cn: "裂纹石砖", phonetic: "/krækt stoʊn brɪks/" },
     { id: "minecraft:chiseled_stone_bricks", en: "CHISELED STONE BRICKS", cn: "雕纹石砖", phonetic: "/ˈtʃɪzəld stoʊn brɪks/" },
     { id: "minecraft:polished_deepslate", en: "POLISHED DEEPSLATE", cn: "磨制深板岩", phonetic: "/ˈpɒlɪʃt ˈdiːpsleɪt/" },
+    { id: "minecraft:raw_iron_block", en: "RAW IRON BLOCK", cn: "粗铁块", phonetic: "/rɔː ˈaɪərn blɒk/" },
+    { id: "minecraft:raw_copper_block", en: "RAW COPPER BLOCK", cn: "粗铜块", phonetic: "/rɔː ˈkɒpər blɒk/" },
+    { id: "minecraft:deepslate_diamond_ore", en: "DEEPSLATE DIAMOND ORE", cn: "深层钻石矿", phonetic: "/ˈdiːpsleɪt ˈdaɪəmənd ɔːr/" },
+    { id: "minecraft:deepslate_gold_ore", en: "DEEPSLATE GOLD ORE", cn: "深层金矿", phonetic: "/ˈdiːpsleɪt ɡoʊld ɔːr/" },
+    { id: "minecraft:deepslate_brick_wall", en: "DEEPSLATE BRICK WALL", cn: "深板岩砖墙", phonetic: "/ˈdiːpsleɪt brɪk wɔːl/" },
+    { id: "minecraft:polished_deepslate_wall", en: "POLISHED DEEPSLATE WALL", cn: "磨制深板岩墙", phonetic: "/ˈpɒlɪʃt ˈdiːpsleɪt wɔːl/" },
+    { id: "minecraft:chiseled_deepslate", en: "CHISELED DEEPSLATE", cn: "雕纹深板岩", phonetic: "/ˈtʃɪzəld ˈdiːpsleɪt/" },
+    { id: "minecraft:cracked_deepslate_bricks", en: "CRACKED DEEPSLATE BRICKS", cn: "裂纹深板岩砖", phonetic: "/krækt ˈdiːpsleɪt brɪks/" },
+    { id: "minecraft:cracked_deepslate_tiles", en: "CRACKED DEEPSLATE TILES", cn: "裂纹深板岩瓦", phonetic: "/krækt ˈdiːpsleɪt taɪlz/" },
   ],
   items: [
     { id: "minecraft:diamond_sword", en: "DIAMOND SWORD", cn: "钻石剑", phonetic: "/ˈdaɪmənd sɔːrd/" },
@@ -141,5 +150,6 @@ export const level3 = {
     { id: "minecraft:glow_berries", en: "GLOW BERRIES", cn: "荧光浆果", phonetic: "/ɡloʊ ˈberiz/" },
     { id: "minecraft:armor_stand", en: "ARMOR STAND", cn: "盔甲架", phonetic: "/ˈɑːrmər stænd/" },
     { id: "minecraft:carrot_on_a_stick", en: "CARROT ON A STICK", cn: "胡萝卜钓竿", phonetic: "/ˈkærət ɒn ə stɪk/" },
+    { id: "minecraft:torchflower_seeds", en: "TORCHFLOWER SEEDS", cn: "火把花种子", phonetic: "/ˈtɔːrtʃflaʊər siːdz/" },
   ],
 };

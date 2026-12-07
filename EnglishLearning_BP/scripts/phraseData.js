@@ -253,6 +253,16 @@ for (let i = 0; i < levelKeys.length; i++) {
   }
 }
 
+// First entry per event, matching the old Array.find behavior.
+export const weatherPhraseByEvent = new Map();
+for (const phrase of weatherPhrases) {
+  if (!weatherPhraseByEvent.has(phrase.event)) weatherPhraseByEvent.set(phrase.event, phrase);
+}
+export const statusPhraseByEvent = new Map();
+for (const phrase of statusPhrases) {
+  if (!statusPhraseByEvent.has(phrase.event)) statusPhraseByEvent.set(phrase.event, phrase);
+}
+
 export function getPhraseCount() {
   let total = 0;
   for (const key of levelKeys) {

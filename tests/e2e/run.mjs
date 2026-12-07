@@ -28,22 +28,44 @@ const KEEP = process.env.E2E_KEEP === "1";
 const BP_UUID = "a3f1d7e2-8c4b-4f6a-9d2e-1b5c8a3f7e90";
 const RP_UUID = "d4e5f6a7-1b2c-3d4e-5f6a-7b8c9d0e1f2a";
 
-const TESTS = [
+const FILTER = process.env.E2E_FILTER || "";
+
+const ALL_TESTS = [
   "E2E:coal_ore_has_no_letter_question",
   "E2E:bed_at_night_starts_review_and_rewards",
   "E2E:bed_at_day_does_not_start",
   "E2E:bed_while_sneaking_does_not_start",
   "E2E:wrong_answer_resets_box_and_retries",
-  "E2E:quiz_book_starts_review",
-  "E2E:plain_written_book_does_not_start",
-  "E2E:book_survives_item_pickup",
-  "E2E:legacy_book_cleanup_keeps_custom_book",
-  "E2E:quiz_book_goes_to_inventory",
-  "E2E:quiz_book_drops_when_full_then_picked_up",
+  "E2E:card_starts_review",
+  "E2E:card_menu_opens_without_review",
+  "E2E:card_menu_navigation",
+  "E2E:plain_written_book_does_nothing",
+  "E2E:card_survives_item_pickup",
+  "E2E:legacy_items_are_replaced",
+  "E2E:card_goes_to_inventory",
+  "E2E:card_drops_when_full_then_picked_up",
+  "E2E:card_name_and_lore",
   "E2E:monster_within_8_blocks_blocks_review",
   "E2E:monster_outside_8_blocks_allows_review",
   "E2E:monster_behind_wall_allows_review",
+  "E2E:sentence_question_in_review",
+  "E2E:stage_gates_phrases_and_sentences",
+  "E2E:stage_noun_review_skips_hidden_content",
+  "E2E:stage_command_sets_and_resets",
+  "E2E:phonics_intro_first_run",
+  "E2E:phonics_intro_skip",
+  "E2E:phonics_sound_table",
+  "E2E:phonics_parent_guide",
+  "E2E:phonics_menu_opens",
+  "E2E:phonics_lesson_completes",
+  "E2E:phonics_wrong_enters_review",
+  "E2E:phonics_adult_dictation",
+  "E2E:phonics_dictation_replay",
+  "E2E:phonics_stage_one_visible",
+  "E2E:pickup_situation_fires_on_inventory_change",
 ];
+
+const TESTS = FILTER ? ALL_TESTS.filter((name) => name.includes(FILTER)) : ALL_TESTS;
 
 function log(message) {
   process.stdout.write(message + "\n");

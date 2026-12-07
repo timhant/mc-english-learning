@@ -10,12 +10,25 @@ import {
   showAlbum,
   getProgress,
   getProgressById,
+  getEffectiveStage,
+  setPlayerStage,
+  setStageById,
   findPlayerRecord,
 } from "./progress.js";
-import { startQuiz, getReviewSummary, giveQuizBook, hasQuizBook } from "./quizCore.js";
+import { startQuiz, getReviewSummary } from "./quizCore.js";
+import { giveLearnCard, hasLearnCard, normalizeLearningItems } from "./bookMenu.js";
+import { openPhonicsMenu } from "./phonicsCore.js";
 import { levels, getTotalWordCount, getWordCount } from "./vocab/index.js";
 import { getPhraseCount } from "./phraseData.js";
 import { getSituationCount, getLevelSituationCount } from "./sentenceData.js";
+import { CONFIG } from "./config.js";
+import {
+  STAGE_FOLLOW_CONFIG,
+  effectiveStage,
+  stageLabel,
+  stageDescription,
+  parseStage,
+} from "./stage.js";
 
 function reply(player, text) {
   try {
@@ -71,6 +84,7 @@ export function showPlayerProgress(viewer, target) {
     ? "§fLv." + progress.level + " " + lvl.star + " " + lvl.nameCn + " " + lvl.name
     : "§fLv." + progress.level;
   reply(viewer, "§a等级: " + levelText + "§r");
+  reply(viewer, "§a阶段: §f" + stageLabel(getEffectiveStage(progress)) + "§r");
 
   reply(viewer, "§a单词: §f" + progress.totalWords + " / " + maxWords + "§r");
   let levelLine = "";
@@ -137,14 +151,39 @@ export function showSentenceAlbum(player) {
 
 export function showHelp(player) {
   reply(player, "§e§l📘 English Learning 命令§r");
+  reply(player, "§7右键英语学习万能卡可以打开下面的全部功能。§r");
   reply(player, "§a───────────────────────§r");
   reply(player, "§b/eng:words §7— 查看自己的单词图鉴§r");
   reply(player, "§b/eng:sentences §7— 查看情景对话收集§r");
   reply(player, "§b/eng:quiz §7— 开始英语复习§r");
-  reply(player, "§b/eng:book §7— 领取英语复习书§r");
+  reply(player, "§b/eng:book §7— 领取英语学习万能卡§r");
+  reply(player, "§b/eng:phonics §7— 打开自然拼读课程§r");
   reply(player, "§b/eng:review [玩家] §7— 查看复习摘要，支持离线玩家（查看他人需管理员）§r");
   reply(player, "§b/eng:progress [玩家] §7— 查看学习进度与当前任务，支持离线玩家（需管理员）§r");
+  reply(player, "§b/eng:level [阶段] [玩家] §7— 查看或设置学习阶段（auto/nouns/phrases/all）§r");
   reply(player, "§b/eng:commands §7— 显示本命令列表§r");
+}
+
+/** Print the effective stage and where it comes from. */
+function showStage(viewer, target) {
+  const progress = target.progress;
+  const stage = getEffectiveStage(progress);
+  let source = "默认";
+  if (progress.stage >= 1) source = "个人设置";
+  else if (CONFIG.childAge > 0) source = "跟随配置 " + CONFIG.childAge + " 岁";
+  reply(viewer, "§a学习阶段: §f" + stageLabel(stage) + "§7（" + source + "）§r");
+  reply(viewer, "§7" + stageDescription(stage) + "§r");
+}
+
+function stageForMessage(stage) {
+  return stage === STAGE_FOLLOW_CONFIG ? effectiveStage(0, CONFIG.childAge) : stage;
+}
+
+function stageMessage(stage) {
+  const resolved = stageForMessage(stage);
+  const prefix =
+    stage === STAGE_FOLLOW_CONFIG ? "§a阶段已改为跟随配置：§f" : "§a阶段已设为：§f";
+  return prefix + stageLabel(resolved) + "§r\n§7" + stageDescription(resolved) + "§r";
 }
 
 /** Find an online player by name, then fall back to the saved offline record. */
@@ -162,6 +201,7 @@ function resolveTarget(query) {
       id: online.id,
       name: online.name,
       online: true,
+      player: online,
       progress: getProgress(online),
     };
   }
@@ -229,18 +269,31 @@ export function registerCommands(registry) {
   registry.registerCommand(
     {
       name: "eng:book",
-      description: "Get the quiz book / 领取英语复习书",
+      description: "Get the learning card / 领取英语学习万能卡",
       permissionLevel: CommandPermissionLevel.Any,
       cheatsRequired: false,
     },
     makeCallback((player) => {
-      if (hasQuizBook(player)) {
-        reply(player, "§e你已经有复习书了。§r");
+      normalizeLearningItems(player);
+      if (hasLearnCard(player)) {
+        reply(player, "§e你已经有英语学习万能卡了。§r");
         return;
       }
-      if (!giveQuizBook(player)) {
-        reply(player, "§c无法发放复习书，请清理背包后再试。§r");
+      if (!giveLearnCard(player, true)) {
+        reply(player, "§c卡片无法发放，请清理背包后再试。§r");
       }
+    })
+  );
+
+  registry.registerCommand(
+    {
+      name: "eng:phonics",
+      description: "Open phonics lessons / 打开自然拼读课程",
+      permissionLevel: CommandPermissionLevel.Any,
+      cheatsRequired: false,
+    },
+    makeCallback((player) => {
+      openPhonicsMenu(player);
     })
   );
 
@@ -309,6 +362,65 @@ export function registerCommands(registry) {
         return;
       }
       showPlayerProgress(sender, target);
+    })
+  );
+
+  registry.registerCommand(
+    {
+      name: "eng:level",
+      description: "Show or set the learning stage / 查看或设置学习阶段",
+      permissionLevel: CommandPermissionLevel.Any,
+      cheatsRequired: false,
+      optionalParameters: [
+        { name: "stage", type: CustomCommandParamType.String },
+        { name: "player", type: CustomCommandParamType.String },
+      ],
+    },
+    makeCallback((sender, stageArg, nameArg) => {
+      const stageText = stageArg == null ? "" : String(stageArg).trim();
+      const name = nameArg == null ? "" : String(nameArg).trim();
+
+      if (!stageText) {
+        showStage(sender, {
+          id: sender.id,
+          name: sender.name,
+          online: true,
+          player: sender,
+          progress: getProgress(sender),
+        });
+        return;
+      }
+
+      const stage = parseStage(stageText);
+      if (stage == null) {
+        reply(sender, "§c无效的阶段。可用: auto, nouns, phrases, all§r");
+        return;
+      }
+
+      if (!name) {
+        setPlayerStage(sender, stage);
+        reply(sender, stageMessage(stage));
+        return;
+      }
+
+      if (sender.commandPermissionLevel < CommandPermissionLevel.GameDirectors) {
+        reply(sender, "§c只有管理员可以修改其他玩家的阶段。§r");
+        return;
+      }
+
+      const target = resolveTarget(name);
+      if (!target) {
+        reply(sender, "§c找不到玩家: " + name + "§r");
+        return;
+      }
+
+      if (target.player) setPlayerStage(target.player, stage);
+      else setStageById(target.id, stage);
+
+      reply(sender, "§a已将 " + target.name + " 的阶段设为：§f" + stageLabel(stageForMessage(stage)) + "§r");
+      if (target.player && target.player.id !== sender.id) {
+        reply(target.player, stageMessage(stage));
+      }
     })
   );
 

@@ -2,9 +2,11 @@
 import { world, system } from "@minecraft/server";
 import { CONFIG } from "./config.js";
 import { setCooldown } from "./cooldown.js";
-import { getPlayerLevel, hasSituation, unlockSentence } from "./progress.js";
+import { getEffectiveStage, getProgress, hasSituation, unlockSentence } from "./progress.js";
+import { STAGE_SENTENCES } from "./stage.js";
 import { getSentenceAudioKey } from "./sentenceAudio.js";
-import { sentenceDurations } from "./sentenceDurations.js";
+import { audioMs } from "./audioDurations.js";
+import { GAP_EN_CN_MS, GAP_LINE_MS, msToTicks } from "./audioTiming.js";
 import { isQuizActive } from "./quizState.js";
 
 const SITUATION_COOLDOWN_TICKS = 200;
@@ -53,13 +55,12 @@ function playLines(player, situation, index, inLevel) {
     return;
   }
 
-  const duration = sentenceDurations[situation.id + "." + index] || { en: 2, cn: 2 };
-  const enTicks = Math.ceil(duration.en * 20) + 4;
-  const cnTicks = Math.ceil(duration.cn * 20) + 4;
+  const enTicks = msToTicks(audioMs(getSentenceAudioKey(situation.id, index, "en"), 2000) + GAP_EN_CN_MS);
+  const cnTicks = msToTicks(audioMs(getSentenceAudioKey(situation.id, index, "cn"), 2000) + GAP_LINE_MS);
 
   playLineAudio(player, situation, index, "en");
   system.runTimeout(() => playLineAudio(player, situation, index, "cn"), enTicks);
-  system.runTimeout(() => playLines(player, situation, index + 1, inLevel), enTicks + cnTicks + 10);
+  system.runTimeout(() => playLines(player, situation, index + 1, inLevel), enTicks + cnTicks);
 }
 
 /**
@@ -69,7 +70,9 @@ function playLines(player, situation, index, inLevel) {
 export function showSituation(player, situation, matchedTarget) {
   if (isQuizActive(player.id)) return false;
 
-  const playerLevel = getPlayerLevel(player);
+  const progress = getProgress(player);
+  if (getEffectiveStage(progress) < STAGE_SENTENCES) return false;
+  const playerLevel = progress.level;
   const inLevel = situation.level <= playerLevel;
 
   // Discoveries are shown even out of level, without progress. Other

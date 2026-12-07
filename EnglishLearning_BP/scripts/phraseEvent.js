@@ -1,7 +1,7 @@
 // phraseEvent.js - v3.0.2 Phrase trigger for weather changes and player status
 // Fix: edge-triggered status detection (only fires on state CHANGE, not continuously)
 import { world, system } from "@minecraft/server";
-import { weatherPhrases, statusPhrases } from "./phraseData.js";
+import { weatherPhraseByEvent, statusPhraseByEvent } from "./phraseData.js";
 import { showPhrase } from "./phraseCore.js";
 
 const STATUS_CHECK_INTERVAL = 60; // every 3 seconds
@@ -42,7 +42,7 @@ export function startPhraseEvents() {
 
           if (!eventType) return;
 
-          const phrase = weatherPhrases.find(p => p.event === eventType);
+          const phrase = weatherPhraseByEvent.get(eventType);
           if (phrase) {
             showPhrase(player, phrase, phrase.level);
           }
@@ -65,7 +65,7 @@ export function startPhraseEvents() {
           // Fire detection (edge: not on fire -> on fire)
           const onFire = !!player.getComponent("minecraft:onfire");
           if (edgeRising(lastOnFire, pid, onFire)) {
-            const phrase = statusPhrases.find(p => p.event === "fire");
+            const phrase = statusPhraseByEvent.get("fire");
             if (phrase) showPhrase(player, phrase, phrase.level);
           }
 
@@ -85,7 +85,7 @@ export function startPhraseEvents() {
             }
           } catch (e) {}
           if (edgeRising(lastDrowning, pid, isDrowning)) {
-            const phrase = statusPhrases.find(p => p.event === "drowning");
+            const phrase = statusPhraseByEvent.get("drowning");
             if (phrase) showPhrase(player, phrase, phrase.level);
           }
 
@@ -103,11 +103,11 @@ export function startPhraseEvents() {
             // Only trigger on state CHANGE
             if (state !== prevState) {
               if (state === "low") {
-                const phrase = statusPhrases.find(p => p.event === "low_health");
+                const phrase = statusPhraseByEvent.get("low_health");
                 if (phrase) showPhrase(player, phrase, phrase.level);
               } else if (state === "full" && prevState === "low") {
                 // Only trigger full_health when recovering FROM low health
-                const phrase = statusPhrases.find(p => p.event === "full_health");
+                const phrase = statusPhraseByEvent.get("full_health");
                 if (phrase) showPhrase(player, phrase, phrase.level);
               }
             }
@@ -123,7 +123,7 @@ export function startPhraseEvents() {
             else if (currentDim === "minecraft:the_end") eventType = "end_enter";
 
             if (eventType) {
-              const phrase = statusPhrases.find(p => p.event === eventType);
+              const phrase = statusPhraseByEvent.get(eventType);
               if (phrase) showPhrase(player, phrase, phrase.level);
             }
           }
@@ -132,7 +132,7 @@ export function startPhraseEvents() {
           // Elytra flight detection (edge: not gliding -> gliding)
           try {
             if (edgeRising(lastGliding, pid, !!player.isGliding)) {
-              const phrase = statusPhrases.find(p => p.event === "elytra_fly");
+              const phrase = statusPhraseByEvent.get("elytra_fly");
               if (phrase) showPhrase(player, phrase, phrase.level);
             }
           } catch (e) {}
@@ -142,7 +142,7 @@ export function startPhraseEvents() {
             try {
               const time = world.getTimeOfDay();
               if (time >= 12500 && time <= 12600) {
-                const phrase = statusPhrases.find(p => p.event === "night");
+                const phrase = statusPhraseByEvent.get("night");
                 if (phrase) showPhrase(player, phrase, phrase.level);
               }
             } catch (e) {}
@@ -157,7 +157,7 @@ export function startPhraseEvents() {
     world.afterEvents.entityDie.subscribe((event) => {
       const entity = event.deadEntity;
       if (!entity || entity.typeId !== "minecraft:player") return;
-      const phrase = statusPhrases.find(p => p.event === "player_death");
+      const phrase = statusPhraseByEvent.get("player_death");
       if (phrase) showPhrase(entity, phrase, phrase.level);
     });
   } catch (e) {}
@@ -166,7 +166,7 @@ export function startPhraseEvents() {
   try {
     world.afterEvents.playerSpawn.subscribe((event) => {
       if (!event.initialSpawn) {
-        const phrase = statusPhrases.find(p => p.event === "respawn");
+        const phrase = statusPhraseByEvent.get("respawn");
         if (phrase) {
           system.runTimeout(() => {
             showPhrase(event.player, phrase, phrase.level);

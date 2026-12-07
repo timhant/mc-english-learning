@@ -7,6 +7,7 @@ export const CONFIG = {
   detectRange: 2,             // entity proximity range (blocks)
   voiceEnabled: true,         // TTS audio
   maxLevel: 5,
+  childAge: 0,               // 0 = off. 5-7 nouns, 8-10 +phrases, 11+ all
   playLockTicks: 40,          // 2 seconds playback lock (prevent audio overlap)
 
   // v4.3 interactive review quiz
@@ -20,12 +21,17 @@ export const CONFIG = {
   quizReminderDelaySeconds: 30,
   quizSessionIdleSeconds: 600,
   quizBedGraceSeconds: 300,
-  quizBookEnabled: true,
-  quizBookCooldownSeconds: 2,
+  learnCardEnabled: true,      // give the learning card on join
+  cardCooldownSeconds: 2,      // cooldown between two card menu openings
   quizXpPerSession: 5,
   quizXpPerfectBonus: 5,
   quizStreakBonusDays: 7,
   quizStreakBonusXp: 20,
+
+  // v4.9 phonics
+  phonicsEnabled: true,
+  phonicsSessionSize: 5,
+  phonicsGapTicks: 6,
 };
 
 export const COOLDOWN_TICKS = CONFIG.cooldownSeconds * 20;

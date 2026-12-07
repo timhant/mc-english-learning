@@ -2,7 +2,8 @@
 import { world, system, ItemStack } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { CONFIG } from "./config.js";
-import { REVIEW_ITEMS, REVIEW_BY_KEY } from "./reviewData.js";
+import { REVIEW_ITEMS, REVIEW_BY_KEY, SENTENCE_BY_SITUATION } from "./reviewData.js";
+import { getPhonicsLearnedKeys } from "./phonicsProgress.js";
 import {
   decodeState,
   encodeState,
@@ -16,12 +17,6 @@ import {
 import { planSession, ENGLISH_OPTION_TYPES } from "./quizQuestions.js";
 import { REPLAY_BUTTON_LABEL } from "./quizText.js";
 import {
-  QUIZ_BOOK_TYPE,
-  QUIZ_BOOK_NAME,
-  QUIZ_BOOK_LORE,
-  isQuizBookItem,
-} from "./quizBook.js";
-import {
   REWARD_TYPES,
   REWARD_ITEM_NAMES,
   pickReward,
@@ -30,10 +25,12 @@ import { shouldStartBedReview } from "./bedTrigger.js";
 import {
   getProgress,
   getProgressById,
+  getEffectiveStage,
   recordQuizCompletion,
   getQuizStats,
 } from "./progress.js";
-import { setQuizActive } from "./quizState.js";
+import { setQuizActive, isPhonicsActive } from "./quizState.js";
+import { LEARN_CARD_TYPE } from "./learnCard.js";
 
 const PROP_PREFIX = "eng_review_";
 const QUESTION_RETRY_LIMIT = 2;
@@ -43,7 +40,6 @@ const FORM_BUSY_RETRY_TICKS = 20;
 const sessions = new Map();
 const stateCache = new Map();
 const bedGrace = new Map();
-const bookCooldowns = new Map();
 let nextSessionId = 1;
 let formDriver = null;
 const formDrivers = new Map();
@@ -99,116 +95,20 @@ export function getQuizReviewEntry(playerId, key) {
   }
 }
 
-export function createQuizBook() {
-  const book = new ItemStack(QUIZ_BOOK_TYPE, 1);
-  book.nameTag = QUIZ_BOOK_NAME;
-  book.setLore(QUIZ_BOOK_LORE);
-  return book;
-}
-
-export function hasQuizBook(player) {
-  try {
-    const inventory = player.getComponent("minecraft:inventory");
-    const container = inventory ? inventory.container : null;
-    if (!container) return false;
-    for (let i = 0; i < container.size; i++) {
-      if (isQuizBookItem(container.getItem(i))) return true;
-    }
-  } catch (e) {}
-  return false;
-}
-
-export function giveQuizBook(player, force) {
-  if (!CONFIG.quizBookEnabled) return false;
-  removeLegacyQuizBooks(player);
-  if (!force && hasQuizBook(player)) return false;
-
-  try {
-    const book = createQuizBook();
-    const inventory = player.getComponent("minecraft:inventory");
-    const container = inventory ? inventory.container : null;
-
-    if (container) {
-      const leftover = container.addItem(book);
-      if (leftover) {
-        player.dimension.spawnItem(leftover, player.location);
-        console.warn("[English Learning] quiz book did not fit in the inventory, dropped for " + player.name);
-      } else {
-        console.warn("[English Learning] quiz book added to the inventory of " + player.name);
-      }
-    } else {
-      player.dimension.spawnItem(book, player.location);
-      console.warn("[English Learning] no inventory container, quiz book dropped for " + player.name);
-    }
-
-    reply(player, "§a获得英语复习书。右键使用。§r");
-    return true;
-  } catch (e) {
-    return false;
-  }
-}
-
-/** Remove the old written-book version from existing inventories. */
-export function removeLegacyQuizBooks(player) {
-  try {
-    const inventory = player.getComponent("minecraft:inventory");
-    const container = inventory ? inventory.container : null;
-    if (!container) return;
-    for (let i = 0; i < container.size; i++) {
-      const item = container.getItem(i);
-      if (!item) continue;
-      if (item.typeId !== "minecraft:written_book") continue;
-      if (String(item.nameTag || "") !== QUIZ_BOOK_NAME) continue;
-      container.setItem(i, undefined);
-    }
-  } catch (e) {}
-}
-
 /**
- * Start a review from the custom quiz book. The custom item has no vanilla
- * UI, so use on a block and use in air both go through here.
+ * Record a phonics answer in the shared spaced-review state.
+ * A wrong answer puts the word in box 0, so it enters normal review.
  */
-export function startQuizFromBook(player) {
+export function recordPhonicsReviewAnswer(playerId, key, correct) {
   try {
-    if (!player || !player.isValid) return false;
-
-    if (sessions.has(player.id)) {
-      reply(player, "§e复习正在进行中。");
-      return true;
-    }
-
-    const now = Date.now();
-    if ((bookCooldowns.get(player.id) || 0) > now) return true;
-    bookCooldowns.set(player.id, now + CONFIG.quizBookCooldownSeconds * 1000);
-
-    system.runTimeout(() => {
-      try {
-        if (!player.isValid) return;
-        startQuiz(player, { fromBook: true });
-      } catch (e) {}
-    }, 1);
-
+    if (!playerId) return false;
+    const item = REVIEW_BY_KEY.get(String(key));
+    if (!item) return false;
+    const state = loadState(playerId, false);
+    applyAnswer(state, item, Boolean(correct), Date.now());
+    saveState(playerId);
     return true;
   } catch (e) {
-    return false;
-  }
-}
-
-/** Register the custom item component during startup. */
-export function registerQuizBookComponent(registry) {
-  if (!registry) return false;
-  try {
-    registry.registerCustomComponent("eng:quiz_book_use", {
-      onUse(event) {
-        startQuizFromBook(event.source);
-      },
-      onUseOn(event) {
-        startQuizFromBook(event.source);
-      },
-    });
-    return true;
-  } catch (e) {
-    console.warn("[English Learning] quiz book component failed: " + e);
     return false;
   }
 }
@@ -239,12 +139,18 @@ function reply(player, text) {
   } catch (e) {}
 }
 
-function learnedItemsFromProgress(progress) {
+function learnedItemsFromProgress(progress, playerId) {
   const keys = new Set();
   for (let i = 1; i <= 5; i++) {
     for (const id of progress.unlocked["level" + i] || []) keys.add("word:" + id);
     for (const key of progress.phrases["level" + i] || []) keys.add(String(key));
+    for (const id of progress.sentences["level" + i] || []) {
+      const items = SENTENCE_BY_SITUATION.get(String(id));
+      if (!items) continue;
+      for (const item of items) keys.add(item.key);
+    }
   }
+  for (const key of getPhonicsLearnedKeys(playerId)) keys.add(key);
 
   const items = [];
   for (const key of keys) {
@@ -252,6 +158,31 @@ function learnedItemsFromProgress(progress) {
     if (item) items.push(item);
   }
   return items;
+}
+
+/** True when a review item belongs to the player's current content stage. */
+function isVisibleAtStage(item, stage) {
+  if (stage >= 3) return true;
+  if (stage >= 2) return item.type !== "sentence";
+  return item.type === "word";
+}
+
+/** Review catalog limited to the player's current content stage. */
+const stageCatalogCache = new Map();
+function catalogForStage(stage) {
+  if (stage >= 3) return REVIEW_ITEMS;
+  let cached = stageCatalogCache.get(stage);
+  if (!cached) {
+    cached = REVIEW_ITEMS.filter((item) => isVisibleAtStage(item, stage));
+    stageCatalogCache.set(stage, cached);
+  }
+  return cached;
+}
+
+function visibleLearnedItems(progress, stage, playerId) {
+  return learnedItemsFromProgress(progress, playerId).filter((item) =>
+    isVisibleAtStage(item, stage)
+  );
 }
 
 function saveState(playerId) {
@@ -276,7 +207,7 @@ function loadState(playerId, forceSync) {
   const now = Date.now();
   if (forceSync || now - cached.syncedAt >= CONFIG.quizSyncIntervalSeconds * 1000) {
     const progress = getProgressById(playerId);
-    const learned = learnedItemsFromProgress(progress);
+    const learned = learnedItemsFromProgress(progress, playerId);
     syncLearned(
       cached.state,
       REVIEW_ITEMS,
@@ -298,7 +229,8 @@ function peekDueCount(playerId) {
     const state = cached
       ? cached.state
       : decodeState(world.getDynamicProperty(PROP_PREFIX + playerId));
-    return countDue(state, REVIEW_ITEMS, Date.now());
+    const stage = getEffectiveStage(getProgressById(playerId));
+    return countDue(state, catalogForStage(stage), Date.now());
   } catch (e) {
     return 0;
   }
@@ -320,7 +252,8 @@ function hasBedGrace(playerId) {
 
 export function getReviewSummary(playerId, progress) {
   const state = loadState(playerId, false);
-  const summary = dueSummary(state, REVIEW_ITEMS, Date.now(), 5);
+  const stage = getEffectiveStage(progress);
+  const summary = dueSummary(state, catalogForStage(stage), Date.now(), 5);
   return {
     due: summary.total,
     nextDueMs: summary.nextDueMs,
@@ -719,6 +652,10 @@ export function startQuiz(player, options) {
     reply(player, "§e复习正在进行中。");
     return;
   }
+  if (isPhonicsActive(player.id)) {
+    reply(player, "§e先完成正在进行的拼读练习。");
+    return;
+  }
 
   const fromBed = Boolean(options && options.fromBed);
   const fromBook = Boolean(options && options.fromBook);
@@ -729,7 +666,9 @@ export function startQuiz(player, options) {
   }
 
   const progress = getProgress(player);
-  const learned = learnedItemsFromProgress(progress);
+  const stage = getEffectiveStage(progress);
+  const catalog = catalogForStage(stage);
+  const learned = visibleLearnedItems(progress, stage, player.id);
   if (learned.length < CONFIG.quizMinSessionSize) {
     reply(player, "§c先学习至少 " + CONFIG.quizMinSessionSize + " 个内容再来复习。");
     return;
@@ -737,12 +676,12 @@ export function startQuiz(player, options) {
 
   const learnedSet = new Set(learned.map((item) => item.key));
   const state = loadState(player.id, true);
-  const dueItems = selectDue(state, REVIEW_ITEMS, Date.now())
+  const dueItems = selectDue(state, catalog, Date.now())
     .map((entry) => entry.item)
     .filter((item) => learnedSet.has(item.key));
 
   const questions = planSession({
-    catalog: REVIEW_ITEMS,
+    catalog,
     learnedItems: learned,
     dueItems,
     level: progress.level,
@@ -794,7 +733,8 @@ export function handleBedInteraction(event) {
     if (!player || !player.isValid || !block) return false;
 
     const progress = getProgressById(player.id);
-    const learned = learnedItemsFromProgress(progress).length;
+    const stage = getEffectiveStage(progress);
+    const learned = visibleLearnedItems(progress, stage, player.id).length;
     const due = peekDueCount(player.id);
 
     const start = shouldStartBedReview({
@@ -836,16 +776,16 @@ export function startQuizSystem() {
     } catch (e) {}
   });
 
-  // Diagnostic: record when the quiz book leaves a slot, so a missing book
-  // can be traced in the server log.
+  // Diagnostic: record when the learning card leaves a slot, so a missing
+  // card can be traced in the server log.
   world.afterEvents.playerInventoryItemChange.subscribe((event) => {
     try {
       const before = event.beforeItemStack;
-      if (!before || before.typeId !== QUIZ_BOOK_TYPE) return;
+      if (!before || before.typeId !== LEARN_CARD_TYPE) return;
       const after = event.itemStack;
-      if (after && after.typeId === QUIZ_BOOK_TYPE) return;
+      if (after && after.typeId === LEARN_CARD_TYPE) return;
       console.warn(
-        "[English Learning] quiz book left slot " + event.slot +
+        "[English Learning] learn card left slot " + event.slot +
         " inventory=" + event.inventoryType +
         " player=" + event.player.name +
         " new=" + (after ? after.typeId : "empty")
@@ -865,20 +805,11 @@ export function startQuizSystem() {
     sessions.delete(event.playerId);
     stateCache.delete(event.playerId);
     bedGrace.delete(event.playerId);
-    bookCooldowns.delete(event.playerId);
     setQuizActive(event.playerId, false);
   });
 
   world.afterEvents.playerSpawn.subscribe((event) => {
     const player = event.player;
-
-    // Always restore the quiz book if the player no longer has one.
-    system.runTimeout(() => {
-      try {
-        if (!player.isValid) return;
-        if (CONFIG.quizBookEnabled) giveQuizBook(player, false);
-      } catch (e) {}
-    }, 40);
 
     if (!event.initialSpawn) return;
     system.runTimeout(() => {

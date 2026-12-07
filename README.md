@@ -3,7 +3,7 @@
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft-Bedrock%201.26.60%2B-green?logo=minecraft)](https://www.minecraft.net/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Script API](https://img.shields.io/badge/Script%20API-2.11.0-orange)](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/)
-[![Version](https://img.shields.io/badge/Version-4.5.4-brightgreen)]()
+[![Version](https://img.shields.io/badge/Version-4.10.0-brightgreen)]()
 
 **Learn English while playing Minecraft! 边玩我的世界，边学英语！**
 
@@ -23,20 +23,32 @@ A Minecraft Bedrock Edition addon that helps **preschool and early-school childr
 
 ## Features
 
-### 📚 530 Words — 5-Level Gameplay Progression
+### 📚 580 Words — 5-Level Gameplay Progression
 
 Words are organized into 5 levels that mirror natural Minecraft progression:
 
 | Level | Theme | Words |
 |:---:|:---|:---:|
-| ⭐ Lv1 | First Day — farm animals, basic blocks, first night | 109 |
-| ⭐⭐ Lv2 | First Week — building, mining, villagers, early farms | 148 |
-| ⭐⭐⭐ Lv3 | Exploration — biomes, ruins, hostile mobs, deep caves | 125 |
-| ⭐⭐⭐⭐ Lv4 | Nether Journey — nether mobs, brewing, enchanting | 83 |
-| ⭐⭐⭐⭐⭐ Lv5 | The End — endgame content, rare blocks, final boss | 65 |
-| | **Total** | **530** |
+| ⭐ Lv1 | First Day — farm animals, basic blocks, first night | 117 |
+| ⭐⭐ Lv2 | First Week — building, mining, villagers, early farms | 160 |
+| ⭐⭐⭐ Lv3 | Exploration — biomes, ruins, hostile mobs, deep caves | 135 |
+| ⭐⭐⭐⭐ Lv4 | Nether Journey — nether mobs, brewing, enchanting | 93 |
+| ⭐⭐⭐⭐⭐ Lv5 | The End — endgame content, rare blocks, final boss | 75 |
+| | **Total** | **580** |
 
 Unlock 80% of words in your current level to advance!
+
+### 👶 Age-Based Stages
+
+One world can serve children of different ages. `childAge` in `config.js` or the `/eng:level` command limits which content triggers:
+
+| Stage | Content | Suggested age |
+|:---:|:---|:---:|
+| 1 | Nouns only | 5-7 |
+| 2 | Nouns + phrases | 8-10 |
+| 3 | Nouns + phrases + situational dialogue | 11+ |
+
+`auto` follows `childAge`. Stage 1 hides phrases and dialogue. Review questions follow the same limit.
 
 ### 💬 155 Action Phrases
 
@@ -63,15 +75,31 @@ Unlock 80% of words in your current level to advance!
 
 ### 🌙 Bedtime Review
 
-Every player receives a quiz book. Right-click it to start a review. At night, click a bed in the Overworld to review before sleeping. Correct answers move a word to a longer interval. Finish a review to choose a reward: food, rare minerals, or fuel, 5 items each. Type `/eng:quiz` or `/eng:book` if the book is lost.
+Every player receives a quiz book. Right-click it to start a review. At night, click a bed in the Overworld to review before sleeping. Correct answers move an item to a longer interval. Reviews cover words, phrases, and situation lines you have already seen. Finish a review to choose a reward: food, rare minerals, or fuel, 5 items each. Type `/eng:quiz` or `/eng:book` if the book is lost.
+
+### 🔤 Phonics | 自然拼读
+
+A 42-sound synthetic phonics course for children and adults. Open it with the phonics card or `/eng:phonics`.
+
+- **L1**: 42 letter sounds in 7 Jolly Phonics groups. The first group already reads sat, pin, and tap.
+- **L2**: 5 short vowels and 20 CVC word families.
+- **Practice**: hear a sound and pick the grapheme, hear a word and pick its first sound, blend sounds into a word, fill the missing letter.
+- **Adult mode**: IPA always visible, dictation, and spelling notes.
+- **Review**: a word answered wrong enters the normal spaced review.
+- **Audio**: Edge TTS for both the 42 sounds and the example words, one voice.
+- **Getting started**: a seven page guide explains phonemes and blending before the first lesson.
+- **Sound table**: browse all 42 sounds, tap one to hear it and read the mouth tip.
+- **Parent guide**: two pages on how to practise and how review works.
+
+Every lesson plays each sound, then blends the sounds into a word. The learning card is given on join. `/eng:book` gives it again if lost.
 
 ### 🔊 Audio System
 
-- **Bilingual TTS**: English first (JennyNeural), then Chinese (XiaoxiaoNeural)
-- **1662 audio files** via Microsoft Edge TTS
+- **Bilingual TTS**: English first (EmmaNeural, rate -15%), then Chinese (XiaoxiaoNeural)
+- **2017 audio files** via Microsoft Edge TTS, all trimmed and loudness matched
 - **Playback lock** (2s) prevents audio overlap — clean, calm, child-friendly
 
-### 💬 120 条情景对话
+### 💬 140 条情景对话
 
 由真实游戏行为触发的简短对话：
 
@@ -86,7 +114,7 @@ Every player receives a quiz book. Right-click it to start a review. At night, c
 
 每句在聊天栏显示，并先读英文，再读中文。
 
-### 💬 120 Situational Dialogues
+### 💬 140 Situational Dialogues
 
 Short dialogues triggered by real gameplay:
 
@@ -109,18 +137,30 @@ Parents type `/eng:words` to check collection progress — like a Pokédex for E
 
 ## 功能介绍
 
-### 📚 530 个单词 — 5 级游戏进程分级
+### 📚 580 个单词 — 5 级游戏进程分级
 
 | 等级 | 主题 | 词数 |
 |:---:|:---|:---:|
-| ⭐ Lv1 | 第一天 — 农场动物、基础方块、第一夜 | 109 |
-| ⭐⭐ Lv2 | 第一周 — 建造、挖矿、村民、早期农场 | 148 |
-| ⭐⭐⭐ Lv3 | 探索期 — 生态群系、遗迹、敌对怪物、深层洞穴 | 125 |
-| ⭐⭐⭐⭐ Lv4 | 下界征途 — 下界生物、药水酿造、附魔 | 83 |
-| ⭐⭐⭐⭐⭐ Lv5 | 终末之地 — 末地内容、稀有方块、最终 Boss | 65 |
-| | **总计** | **530** |
+| ⭐ Lv1 | 第一天 — 农场动物、基础方块、第一夜 | 117 |
+| ⭐⭐ Lv2 | 第一周 — 建造、挖矿、村民、早期农场 | 160 |
+| ⭐⭐⭐ Lv3 | 探索期 — 生态群系、遗迹、敌对怪物、深层洞穴 | 135 |
+| ⭐⭐⭐⭐ Lv4 | 下界征途 — 下界生物、药水酿造、附魔 | 93 |
+| ⭐⭐⭐⭐⭐ Lv5 | 终末之地 — 末地内容、稀有方块、最终 Boss | 75 |
+| | **总计** | **580** |
 
 解锁当前等级 80% 单词即可升级！
+
+### 👶 年龄与难度阶段
+
+同一个世界可以给不同年龄的孩子使用。`config.js` 的 `childAge` 或 `/eng:level` 命令控制触发哪些内容：
+
+| 阶段 | 内容 | 建议年龄 |
+|:---:|:---|:---:|
+| 1 | 只触发名词 | 5-7 岁 |
+| 2 | 名词 + 短语 | 8-10 岁 |
+| 3 | 名词 + 短语 + 情景对白 | 11 岁以上 |
+
+`auto` 跟随 `childAge`。阶段 1 不出现短语和情景对白。复习题目也遵守同一阶段。
 
 ### 💬 155 条动作短语
 
@@ -146,15 +186,50 @@ Parents type `/eng:words` to check collection progress — like a Pokédex for E
 
 ### 🌙 睡前复习
 
-每位玩家会获得一本英语复习书。右键复习书即可开始复习。夜里在主世界点击床，也可以先复习再睡。答对会把单词推进到更长的复习间隔。完成复习后可选择奖励：食物、稀有矿物或燃料，每次 5 个。复习书丢失后可输入 `/eng:book` 重新领取，也可以输入 `/eng:quiz` 直接开始。
+每位玩家会获得一张英语学习万能卡。右键万能卡打开学习菜单。菜单只列四项，查看类和设置类功能各收在一个二级页面里。不用记忆命令也能使用全部功能。夜里在主世界点击床，也可以先复习再睡。答对会把内容推进到更长的复习间隔。复习覆盖单词、短语，以及已经看过的情景对白。完成复习后可选择奖励：食物、稀有矿物或燃料，每次 5 个。万能卡丢失后可输入 `/eng:book` 重新领取，也可以输入 `/eng:quiz` 直接开始。
+
+| 主菜单 | 二级页面 | 内容 |
+|:--|:--|:--|
+| 开始复习 | 无 | 直接进入复习 |
+| 自然拼读 | 无 | 打开拼读菜单 |
+| 我的记录 | 复习摘要 | 已学数量、待复习数量、连续天数、到期内容 |
+| 我的记录 | 学习进度 | 等级、阶段、各等级单词、短语和情景收集 |
+| 我的记录 | 单词图鉴 | 按等级分页查看，未学单词显示 ??? |
+| 我的记录 | 情景收集 | 按等级分页查看，点开已解锁对白看英文和中文 |
+| 设置 | 学习模式 | 儿童模式或成人模式，只影响自然拼读 |
+| 设置 | 学习阶段 | 跟随配置、只学名词、名词加短语、全部内容 |
+| 设置 | 命令一览 | 保留的命令说明 |
+
+菜单只用文字，不使用表情符号。按钮尺寸由客户端界面决定，附加包不能修改。设置页会显示当前值，选中后立即生效。
 
 开始复习前会检查安全：玩家生命值需高于 6，不能着火。手动复习还要求 8 格内没有能直接看到的敌对生物。墙后、地板下或洞穴里的怪物不算，躲在安全屋里也能复习。
 
+### 🔤 自然拼读 Phonics
+
+42 音素体系，儿童和成人都能用。从万能卡菜单进入，或输入 `/eng:phonics` 打开。
+
+- **L1**：42 个字母音，分 7 组。第一组就能读 sat、pin、tap。
+- **L2**：5 个短元音和 20 个 CVC 词族。
+- **练习**：听音选字母、听词选首音、听音拼词、补全单词。
+- **成人模式**：常显 IPA，支持听写和拼写说明。模式在万能卡的设置页切换。
+- **重听**：选择题和听写都可以点“再听一次”。
+- **复习**：答错的词进入现有间隔复习。
+- **入门**：首次进入自动打开“拼读入门”，七页讲清音素和拼读方法，可跳过，可重看。
+- **音素表**：42 个音素分页浏览，点一下听发音，看口型提示和例词。
+- **家长说明**：两页，讲怎么陪学和怎么复习。
+- **音频**：音素和例词用同一个 Edge TTS 音色，音素从载体词里截取。
+
+每课先逐个播放音素，再拼成整词。万能卡首次进服发放，丢失后用 `/eng:book` 补发。
+
 ### 🔊 音频系统
 
-- **双语 TTS**：先英文（JennyNeural），后中文（XiaoxiaoNeural）
-- **1662 音频文件**，Microsoft Edge TTS 生成
+- **英文音色**：en-US-EmmaNeural，语速 -15%。音素载体词用 -30%，再按对齐结果截取
+- **中文音色**：zh-CN-XiaoxiaoNeural，保持不变
+- **统一响度**：英文和中文都按语音段调到 -19 LUFS，峰值不超过 -1.5 dBTP
+- **静音裁剪**：开头留 40 ms，结尾留 120 ms，播放节奏由间隔常量控制
+- **短音素**：短于 180 ms 的音素自动播两遍
 - **播放锁**（2秒）防止音频重叠 — 干净、平静、儿童友好
+- **时长表**：`audioDurations.js` 记录每个片段的长度，英文和中文之间按实测间隔播放
 
 ---
 
@@ -172,12 +247,12 @@ Parents type `/eng:words` to check collection progress — like a Pokédex for E
 
 3. Register the behavior pack in `worlds/<world_name>/world_behavior_packs.json`:
    ```json
-   [{ "pack_id": "a3f1d7e2-8c4b-4f6a-9d2e-1b5c8a3f7e90", "version": [4, 5, 4] }]
+   [{ "pack_id": "a3f1d7e2-8c4b-4f6a-9d2e-1b5c8a3f7e90", "version": [4, 10, 0] }]
    ```
 
 4. Register the resource pack in `worlds/<world_name>/world_resource_packs.json`:
    ```json
-   [{ "pack_id": "d4e5f6a7-1b2c-3d4e-5f6a-7b8c9d0e1f2a", "version": [4, 5, 4] }]
+   [{ "pack_id": "d4e5f6a7-1b2c-3d4e-5f6a-7b8c9d0e1f2a", "version": [4, 10, 0] }]
    ```
 
 5. Restart the server. Minecraft 1.26.60+ does not require experiments for this stable Script API version | 重启服务器。1.26.60+ 不需要开启实验功能
@@ -206,9 +281,12 @@ Parents type `/eng:words` to check collection progress — like a Pokédex for E
 | `/eng:words` | View word album 查看单词图鉴 |
 | `/eng:sentences` | View situational dialogue collection 查看情景对话收集 |
 | `/eng:quiz` | Start an interactive review quiz 开始英语复习 |
-| `/eng:book` | Get the quiz book 领取英语复习书 |
+| Right-click the card 右键万能卡 | Open the learning menu 打开学习菜单 |
+| `/eng:book` | Get the learning card 领取英语学习万能卡 |
+| `/eng:phonics` | Open phonics lessons 打开自然拼读课程 |
 | `/eng:review [player]` | View a review summary, online or offline 查看复习摘要，支持离线玩家（查看他人需管理员） |
 | `/eng:progress [player]` | View a player's progress, online or offline 查看玩家进度，支持离线玩家（需管理员，带空格的名字加引号） |
+| `/eng:level [stage] [player]` | View or set the learning stage: `auto`, `nouns`, `phrases`, `all` 查看或设置学习阶段 |
 | `/eng:commands` | List all commands 查看命令列表 |
 
 **Tip for parents**: Play together! Voice narration reads everything aloud — even parents who aren't confident in English can learn alongside their kids.
@@ -223,7 +301,7 @@ EnglishLearning_BP/              # Behavior Pack (logic)
 └── scripts/
     ├── main.js                   # Entry point, event registration
     ├── commands.js               # Custom commands and parent progress view
-    ├── sentenceData.js           # 120 situational sentences and dialogues
+    ├── sentenceData.js           # 140 situational sentences and dialogues
     ├── sentenceCore.js           # Dialogue display, audio, and cooldown
     ├── sentenceTrigger.js        # Interaction and discovery triggers
     ├── sentenceAudio.js          # Sentence audio key mapping
@@ -236,6 +314,15 @@ EnglishLearning_BP/              # Behavior Pack (logic)
     ├── phraseCore.js             # Phrase display and prerequisite checks
     ├── phraseData.js             # 155 action phrases
     ├── progress.js               # Player progress tracking
+    ├── stage.js                  # Age-based content stages
+    ├── phonicsData.js            # 42 sounds, 12 lessons, 164 words
+    ├── phonicsCore.js            # Phonics menus, practice, dictation
+    ├── phonicsQuestions.js       # Phonics question generation
+    ├── phonicsAudio.js           # Sound and blend playback
+    ├── phonicsProgress.js        # Per-player phonics progress
+    ├── phonicsCodec.js           # Packed phonics state
+    ├── phonicsText.js            # IPA and dictation helpers
+    ├── phonicsBook.js            # Phonics card helpers
     ├── levelUp.js                # Level-up celebration & rewards
     ├── cooldown.js               # Shared cooldown tracking
     ├── voice.js                  # Voice playback + playback lock
@@ -246,11 +333,15 @@ EnglishLearning_BP/              # Behavior Pack (logic)
 
 EnglishLearning_RP/              # Resource Pack (audio + UI)
 ├── manifest.json
+├── items/
+│   └── phonics_card.json         # Custom phonics card item
+├── textures/items/
+│   └── phonics_card.png          # 16x16 card icon
 ├── ui/
 │   └── hud_screen.json           # Custom HUD positioning (JSON UI Override)
 └── sounds/
     ├── sound_definitions.json
-    └── eng/                      # 1662 audio files
+    └── eng/                      # 2017 audio files
 ```
 
 ---
@@ -265,7 +356,10 @@ Edit `EnglishLearning_BP/scripts/config.js`:
 | `outOfLevelCooldown` | 120 | Out-of-level word cooldown 超纲词冷却 |
 | `playLockTicks` | 40 | Audio playback lock (~2s) 语音播放锁 |
 | `detectRange` | 2 | Entity detection range (blocks) 实体检测范围 |
+| `childAge` | 0 | Default age stage: 0 off, 5-7 nouns, 8-10 +phrases, 11+ all 默认年龄阶段 |
 | `voiceEnabled` | true | Toggle voice narration 语音开关 |
+| `phonicsEnabled` | true | Enable phonics lessons 自然拼读开关 |
+| `phonicsSessionSize` | 5 | Questions per phonics lesson 每课练习数 |
 
 ---
 
@@ -279,9 +373,9 @@ npm test          # static validation + quiz unit tests
 npm run test:e2e  # real BDS GameTest suite
 ```
 
-`npm test` validates manifest versions, vocabulary ids, phrase targets, situation triggers, audio definitions, command registration, and Script API events. It also runs quiz unit tests for question generation, review state, rewards, and text case.
+`npm test` validates manifest versions, vocabulary ids, phrase targets, situation triggers, audio definitions, command registration, and Script API events. It also runs quiz and phonics unit tests for question generation, review state, rewards, text case, phonics sounds, and lesson data.
 
-`npm run test:e2e` builds a test-only copy of the addon, deploys it to an isolated Bedrock Dedicated Server, and runs GameTests with simulated players. It covers the bed review handler, a complete review session, XP and reward delivery, wrong-answer retries, and audio gating. See `tests/e2e/README.md` for the one-time test server setup.
+`npm run test:e2e` builds a test-only copy of the addon, deploys it to an isolated Bedrock Dedicated Server, and runs GameTests with simulated players. It covers the bed review handler, a complete review session, XP and reward delivery, wrong-answer retries, audio gating, situation line questions, the book menu and its navigation, phonics menus, lesson completion, wrong-answer review entry, the phonics card, adult dictation, and stage-1 visibility. See `tests/e2e/README.md` for the one-time test server setup.
 
 仓库包含静态校验、单元测试和游戏内端到端测试：
 
@@ -291,9 +385,9 @@ npm test          # 静态校验 + 复习单元测试
 npm run test:e2e  # 真实 BDS GameTest 端到端测试
 ```
 
-`npm test` 覆盖 manifest 版本、词条 ID、短语目标、情景触发、音频定义、命令注册与脚本事件 API，并测试出题、复习状态、奖励和大小写。
+`npm test` 覆盖 manifest 版本、词条 ID、短语目标、情景触发、音频定义、命令注册与脚本事件 API，并测试出题、复习状态、奖励、大小写、拼读音素和课程数据。
 
-`npm run test:e2e` 会构建测试专用包，部署到隔离的 BDS 测试服，用模拟玩家运行 GameTest。覆盖床触发复习、完整复习流程、XP 与奖励发放、答错重做、音频屏蔽、复习书发放与掉落回收、8 格怪物检查与墙体遮挡。首次搭建见 `tests/e2e/README.md`。
+`npm run test:e2e` 会构建测试专用包，部署到隔离的 BDS 测试服，用模拟玩家运行 GameTest。覆盖床触发复习、完整复习流程、XP 与奖励发放、答错重做、音频屏蔽、万能卡发放与掉落回收、万能卡菜单及其导航、旧物品替换、8 格怪物检查与墙体遮挡、情景对白题、拼读菜单、课程完成、答错进入复习、成人听写、听写重听和阶段 1 可见性。首次搭建见 `tests/e2e/README.md`。
 
 ---
 
@@ -301,8 +395,9 @@ npm run test:e2e  # 真实 BDS GameTest 端到端测试
 
 - **Platform**: Minecraft Bedrock Edition 1.26.60+
 - **API**: `@minecraft/server` 2.11.0 (Script API)
-- **Audio**: 1662 OGG files, Microsoft Edge TTS
-- **Vocabulary**: 530 words (5 levels), 155 action phrases, 120 situational dialogues
+- **Audio**: 2017 OGG files, Microsoft Edge TTS, trimmed and loudness matched
+- **Vocabulary**: 580 words (5 levels), 155 action phrases, 140 situational dialogues
+- **Phonics**: 42 sounds, 12 lessons, 164 words, intro guide, sound table and parent guide
 - **Triggers**: Entity proximity · Block break/place · Item switch · Player actions · Trading and discoveries · Death, health, hunger, weather, and time · Crafting and station use
 - **Display**: Custom JSON UI Override for HUD repositioning
 - **Cooldown**: Shared cooldown pool (nouns & phrases, phrases prioritized)

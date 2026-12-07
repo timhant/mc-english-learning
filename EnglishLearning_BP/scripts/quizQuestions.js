@@ -11,6 +11,8 @@ export const Q = Object.freeze({
   MISSING_LETTER: "MISSING_LETTER",
   PHRASE_MEANING: "PHRASE_MEANING",
   LISTEN_PHRASE: "LISTEN_PHRASE",
+  SENTENCE_MEANING: "SENTENCE_MEANING",
+  SENTENCE_WORD: "SENTENCE_WORD",
 });
 
 export const ENGLISH_OPTION_TYPES = Object.freeze([
@@ -18,18 +20,21 @@ export const ENGLISH_OPTION_TYPES = Object.freeze([
   Q.MEANING_WORD,
   Q.FIRST_LETTER,
   Q.MISSING_LETTER,
+  Q.SENTENCE_WORD,
 ]);
 
 export const LISTENING_TYPES = Object.freeze([
   Q.LISTEN_WORD,
   Q.LISTEN_MEANING,
   Q.LISTEN_PHRASE,
+  Q.SENTENCE_MEANING,
 ]);
 
 export const CHINESE_OPTION_TYPES = Object.freeze([
   Q.LISTEN_MEANING,
   Q.PHRASE_MEANING,
   Q.LISTEN_PHRASE,
+  Q.SENTENCE_MEANING,
 ]);
 
 const LETTER_CONFUSION = Object.freeze({
@@ -72,6 +77,8 @@ const BODY = Object.freeze({
   [Q.MISSING_LETTER]: "§7听一听，补全单词§r",
   [Q.PHRASE_MEANING]: "§7这句话是什么意思？§r",
   [Q.LISTEN_PHRASE]: "§7听一听，选择中文意思§r",
+  [Q.SENTENCE_MEANING]: "§7听一听，选择这句话的中文意思§r",
+  [Q.SENTENCE_WORD]: "§7听一听，补全这句话§r",
 });
 
 export function mulberry32(seed) {
@@ -97,7 +104,7 @@ function shuffle(list, rng) {
 }
 
 function optionCountFor(item, ctx) {
-  if (item.type === "phrase") return 3;
+  if (item.type === "phrase" || item.type === "sentence") return 3;
   const wanted = Number(ctx.optionCount || 3);
   return wanted >= 4 ? 4 : 3;
 }
@@ -236,6 +243,64 @@ function missingLetter(item, ctx) {
   return { raw, prompt: raw.split("").join(" "), answer, distractors };
 }
 
+function wordDistractors(correct, ctx, need) {
+  const correctLower = String(correct).toLowerCase();
+  const seen = new Set([correctLower]);
+  const candidates = [];
+
+  const pushWord = (raw) => {
+    const word = String(raw == null ? "" : raw)
+      .toLowerCase()
+      .replace(/[^a-z']/g, "");
+    if (word.length < 3 || seen.has(word)) return;
+    seen.add(word);
+    candidates.push(word);
+  };
+
+  for (const entry of ctx.catalog) {
+    if (entry.type === "word") {
+      if (!entry.en.includes(" ")) pushWord(entry.en);
+      continue;
+    }
+    for (const token of String(entry.en).split(/\s+/)) pushWord(token);
+  }
+
+  if (candidates.length < need) return null;
+  const shuffled = shuffle(candidates, ctx.rng);
+  shuffled.sort(
+    (a, b) =>
+      Math.abs(a.length - correctLower.length) - Math.abs(b.length - correctLower.length)
+  );
+  return shuffled.slice(0, need);
+}
+
+function sentenceBlank(item, ctx) {
+  if (item.type !== "sentence") return null;
+
+  const text = String(item.en);
+  const pattern = /[A-Za-z][A-Za-z']*/g;
+  const matches = [];
+  let match;
+  while ((match = pattern.exec(text)) !== null) {
+    if (match[0].length >= 3) matches.push({ word: match[0], index: match.index });
+  }
+  if (!matches.length) return null;
+
+  let target = matches[0];
+  for (const candidate of matches) {
+    if (candidate.word.length > target.word.length) target = candidate;
+  }
+
+  const answer = target.word;
+  const need = optionCountFor(item, ctx) - 1;
+  const distractors = wordDistractors(answer, ctx, need);
+  if (!distractors) return null;
+
+  const prompt =
+    text.slice(0, target.index) + "____" + text.slice(target.index + answer.length);
+  return { prompt, answer: displayWord(answer), distractors };
+}
+
 function finalize(correct, distractors, rng) {
   const options = shuffle([correct].concat(distractors), rng);
   return { options, correctIndex: options.indexOf(correct) };
@@ -324,6 +389,27 @@ export function buildQuestion(item, type, ctx) {
       audioRepeat = 2;
       break;
     }
+    case Q.SENTENCE_MEANING: {
+      if (item.type !== "sentence") return null;
+      distractors = cnDistractors(item, ctx, n);
+      if (!distractors) return null;
+      correct = item.cn;
+      audioKey = item.audio;
+      audioLang = "en";
+      audioRepeat = 1;
+      break;
+    }
+    case Q.SENTENCE_WORD: {
+      const built = sentenceBlank(item, ctx);
+      if (!built) return null;
+      correct = built.answer;
+      distractors = built.distractors;
+      prompt = built.prompt;
+      audioKey = item.audio;
+      audioLang = "en";
+      audioRepeat = 1;
+      break;
+    }
     case Q.MISSING_LETTER: {
       const built = missingLetter(item, ctx);
       if (!built) return null;
@@ -343,6 +429,8 @@ export function buildQuestion(item, type, ctx) {
   let body = BODY[type];
   if (type === Q.MISSING_LETTER || type === Q.MEANING_WORD || type === Q.PHRASE_MEANING) {
     body = body + "\n\n§f§l" + prompt + "§r";
+  } else if (type === Q.SENTENCE_WORD) {
+    body = body + "\n\n§f§l" + prompt + "§r\n§7" + item.cn + "§r";
   }
 
   return {
@@ -400,19 +488,30 @@ export function planSession(ctx) {
   const due = ctx.dueItems || [];
   const learnedWords = shuffle(learned.filter((item) => item.type === "word"), ctx.rng);
   const learnedPhrases = shuffle(learned.filter((item) => item.type === "phrase"), ctx.rng);
+  const learnedSentences = shuffle(
+    learned.filter((item) => item.type === "sentence"),
+    ctx.rng
+  );
   const wordPool = mergePools(due.filter((item) => item.type === "word"), learnedWords);
   const phrasePool = mergePools(due.filter((item) => item.type === "phrase"), learnedPhrases);
+  const sentencePool = mergePools(
+    due.filter((item) => item.type === "sentence"),
+    learnedSentences
+  );
 
   if (wordPool.length < 2) return null;
 
   const picked = [];
   if (size >= 5 && phrasePool.length > 0) picked.push(phrasePool.shift());
+  if (size >= 5 && sentencePool.length > 0) picked.push(sentencePool.shift());
   while (picked.length < size && wordPool.length > 0) picked.push(wordPool.shift());
   while (picked.length < size && phrasePool.length > 0) picked.push(phrasePool.shift());
+  while (picked.length < size && sentencePool.length > 0) picked.push(sentencePool.shift());
   if (picked.length < 3) return null;
 
   const words = picked.filter((item) => item.type === "word");
   const phrases = picked.filter((item) => item.type === "phrase");
+  const sentences = picked.filter((item) => item.type === "sentence");
   const plan = [];
 
   const takeWord = (type) => {
@@ -441,6 +540,12 @@ export function planSession(ctx) {
     takeWord(Q.MEANING_WORD);
   }
 
+  if (sentences.length) {
+    const sentence = sentences[0];
+    const type = ctx.rng() < 0.5 ? Q.SENTENCE_WORD : Q.SENTENCE_MEANING;
+    plan.splice(Math.min(2, plan.length), 0, { item: sentence, type });
+  }
+
   const questions = [];
   for (let i = 0; i < plan.length; i++) {
     const questionCtx = {
@@ -457,7 +562,12 @@ export function planSession(ctx) {
       question = buildQuestion(plan[i].item, Q.FIRST_LETTER, questionCtx);
     }
     if (!question) {
-      const fallback = plan[i].item.type === "phrase" ? Q.PHRASE_MEANING : Q.LISTEN_MEANING;
+      const fallback =
+        plan[i].item.type === "phrase"
+          ? Q.PHRASE_MEANING
+          : plan[i].item.type === "sentence"
+            ? Q.SENTENCE_MEANING
+            : Q.LISTEN_MEANING;
       question = buildQuestion(plan[i].item, fallback, questionCtx);
     }
     if (question) questions.push(question);

@@ -66,6 +66,13 @@ export const level4 = {
     { id: "minecraft:cracked_nether_bricks", en: "CRACKED NETHER BRICKS", cn: "裂纹下界砖", phonetic: "/krækt ˈneðər brɪks/" },
     { id: "minecraft:quartz_bricks", en: "QUARTZ BRICKS", cn: "石英砖", phonetic: "/kwɔːrts brɪks/" },
     { id: "minecraft:smooth_quartz", en: "SMOOTH QUARTZ", cn: "平滑石英", phonetic: "/smuːð kwɔːrts/" },
+    { id: "minecraft:red_nether_brick_wall", en: "RED NETHER BRICK WALL", cn: "红色下界砖墙", phonetic: "/red ˈneðər brɪk wɔːl/" },
+    { id: "minecraft:polished_blackstone_bricks", en: "POLISHED BLACKSTONE BRICKS", cn: "磨制黑石砖", phonetic: "/ˈpɒlɪʃt ˈblækstoʊn brɪks/" },
+    { id: "minecraft:chiseled_polished_blackstone", en: "CHISELED POLISHED BLACKSTONE", cn: "雕纹磨制黑石", phonetic: "/ˈtʃɪzəld ˈpɒlɪʃt ˈblækstoʊn/" },
+    { id: "minecraft:ochre_froglight", en: "OCHRE FROGLIGHT", cn: "赭黄蛙明灯", phonetic: "/ˈoʊkər ˈfrɒɡlaɪt/" },
+    { id: "minecraft:verdant_froglight", en: "VERDANT FROGLIGHT", cn: "青翠蛙明灯", phonetic: "/ˈvɜːrdənt ˈfrɒɡlaɪt/" },
+    { id: "minecraft:nether_brick_wall", en: "NETHER BRICK WALL", cn: "下界砖墙", phonetic: "/ˈneðər brɪk wɔːl/" },
+    { id: "minecraft:polished_blackstone_wall", en: "POLISHED BLACKSTONE WALL", cn: "磨制黑石墙", phonetic: "/ˈpɒlɪʃt ˈblækstoʊn wɔːl/" },
   ],
   items: [
     { id: "minecraft:netherite_sword", en: "NETHERITE SWORD", cn: "下界合金剑", phonetic: "/ˈneðəraɪt sɔːrd/" },
@@ -94,5 +101,8 @@ export const level4 = {
     { id: "minecraft:soul_torch", en: "SOUL TORCH", cn: "灵魂火把", phonetic: "/soʊl tɔːrtʃ/" },
     { id: "minecraft:warped_door", en: "WARPED DOOR", cn: "诡异门", phonetic: "/wɔːrpt dɔːr/" },
     { id: "minecraft:netherite_hoe", en: "NETHERITE HOE", cn: "下界合金锄", phonetic: "/ˈneðəraɪt hoʊ/" },
+    { id: "minecraft:golden_chestplate", en: "GOLDEN CHESTPLATE", cn: "金胸甲", phonetic: "/ˈɡoʊldən ˈtʃestpleɪt/" },
+    { id: "minecraft:golden_boots", en: "GOLDEN BOOTS", cn: "金靴子", phonetic: "/ˈɡoʊldən buːts/" },
+    { id: "minecraft:golden_leggings", en: "GOLDEN LEGGINGS", cn: "金护腿", phonetic: "/ˈɡoʊldən ˈleɡɪŋz/" },
   ],
 };

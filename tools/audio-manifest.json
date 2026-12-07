@@ -1,0 +1,6512 @@
+{
+  "voice": "en-US-EmmaNeural",
+  "voices": {
+    "default": "en-US-EmmaNeural",
+    "narration": "zh-CN-XiaoxiaoNeural"
+  },
+  "rates": {
+    "word": "-15%",
+    "phrase": "-15%",
+    "sentence": "-15%",
+    "phonicsWord": "-15%",
+    "phoneme": "-30%",
+    "narration": "-5%"
+  },
+  "loudness": {
+    "targetLufs": -19,
+    "maxTruePeak": -1.5
+  },
+  "trim": {
+    "headMs": 60,
+    "tailMs": 180
+  },
+  "items": [
+    {
+      "key": "cow_en",
+      "text": "cow",
+      "kind": "word"
+    },
+    {
+      "key": "pig_en",
+      "text": "pig",
+      "kind": "word"
+    },
+    {
+      "key": "sheep_en",
+      "text": "sheep",
+      "kind": "word"
+    },
+    {
+      "key": "chicken_en",
+      "text": "chicken",
+      "kind": "word"
+    },
+    {
+      "key": "horse_en",
+      "text": "horse",
+      "kind": "word"
+    },
+    {
+      "key": "donkey_en",
+      "text": "donkey",
+      "kind": "word"
+    },
+    {
+      "key": "cat_en",
+      "text": "cat",
+      "kind": "word"
+    },
+    {
+      "key": "wolf_en",
+      "text": "wolf",
+      "kind": "word"
+    },
+    {
+      "key": "rabbit_en",
+      "text": "rabbit",
+      "kind": "word"
+    },
+    {
+      "key": "bee_en",
+      "text": "bee",
+      "kind": "word"
+    },
+    {
+      "key": "bat_en",
+      "text": "bat",
+      "kind": "word"
+    },
+    {
+      "key": "squid_en",
+      "text": "squid",
+      "kind": "word"
+    },
+    {
+      "key": "cod_en",
+      "text": "cod",
+      "kind": "word"
+    },
+    {
+      "key": "zombie_en",
+      "text": "zombie",
+      "kind": "word"
+    },
+    {
+      "key": "skeleton_en",
+      "text": "skeleton",
+      "kind": "word"
+    },
+    {
+      "key": "spider_en",
+      "text": "spider",
+      "kind": "word"
+    },
+    {
+      "key": "creeper_en",
+      "text": "creeper",
+      "kind": "word"
+    },
+    {
+      "key": "dirt_en",
+      "text": "dirt",
+      "kind": "word"
+    },
+    {
+      "key": "grass_en",
+      "text": "grass",
+      "kind": "word"
+    },
+    {
+      "key": "stone_en",
+      "text": "stone",
+      "kind": "word"
+    },
+    {
+      "key": "cobblestone_en",
+      "text": "cobblestone",
+      "kind": "word"
+    },
+    {
+      "key": "sand_en",
+      "text": "sand",
+      "kind": "word"
+    },
+    {
+      "key": "gravel_en",
+      "text": "gravel",
+      "kind": "word"
+    },
+    {
+      "key": "oak_log_en",
+      "text": "oak log",
+      "kind": "word"
+    },
+    {
+      "key": "oak_planks_en",
+      "text": "oak planks",
+      "kind": "word"
+    },
+    {
+      "key": "crafting_table_en",
+      "text": "crafting table",
+      "kind": "word"
+    },
+    {
+      "key": "furnace_en",
+      "text": "furnace",
+      "kind": "word"
+    },
+    {
+      "key": "chest_en",
+      "text": "chest",
+      "kind": "word"
+    },
+    {
+      "key": "torch_en",
+      "text": "torch",
+      "kind": "word"
+    },
+    {
+      "key": "bed_en",
+      "text": "bed",
+      "kind": "word"
+    },
+    {
+      "key": "door_en",
+      "text": "door",
+      "kind": "word"
+    },
+    {
+      "key": "ladder_en",
+      "text": "ladder",
+      "kind": "word"
+    },
+    {
+      "key": "glass_en",
+      "text": "glass",
+      "kind": "word"
+    },
+    {
+      "key": "fence_en",
+      "text": "fence",
+      "kind": "word"
+    },
+    {
+      "key": "flower_en",
+      "text": "flower",
+      "kind": "word"
+    },
+    {
+      "key": "mushroom_en",
+      "text": "mushroom",
+      "kind": "word"
+    },
+    {
+      "key": "sugar_cane_en",
+      "text": "sugar cane",
+      "kind": "word"
+    },
+    {
+      "key": "wheat_en",
+      "text": "wheat",
+      "kind": "word"
+    },
+    {
+      "key": "pumpkin_en",
+      "text": "pumpkin",
+      "kind": "word"
+    },
+    {
+      "key": "leaves_en",
+      "text": "leaves",
+      "kind": "word"
+    },
+    {
+      "key": "water_en",
+      "text": "water",
+      "kind": "word"
+    },
+    {
+      "key": "lava_en",
+      "text": "lava",
+      "kind": "word"
+    },
+    {
+      "key": "coal_ore_en",
+      "text": "coal ore",
+      "kind": "word"
+    },
+    {
+      "key": "iron_ore_en",
+      "text": "iron ore",
+      "kind": "word"
+    },
+    {
+      "key": "copper_ore_en",
+      "text": "copper ore",
+      "kind": "word"
+    },
+    {
+      "key": "farmland_en",
+      "text": "farmland",
+      "kind": "word"
+    },
+    {
+      "key": "trapdoor_en",
+      "text": "trapdoor",
+      "kind": "word"
+    },
+    {
+      "key": "slab_en",
+      "text": "slab",
+      "kind": "word"
+    },
+    {
+      "key": "stairs_en",
+      "text": "stairs",
+      "kind": "word"
+    },
+    {
+      "key": "sign_en",
+      "text": "sign",
+      "kind": "word"
+    },
+    {
+      "key": "wool_en",
+      "text": "wool",
+      "kind": "word"
+    },
+    {
+      "key": "carpet_en",
+      "text": "carpet",
+      "kind": "word"
+    },
+    {
+      "key": "flower_pot_en",
+      "text": "flower pot",
+      "kind": "word"
+    },
+    {
+      "key": "fern_en",
+      "text": "fern",
+      "kind": "word"
+    },
+    {
+      "key": "beetroot_en",
+      "text": "beetroot",
+      "kind": "word"
+    },
+    {
+      "key": "mud_en",
+      "text": "mud",
+      "kind": "word"
+    },
+    {
+      "key": "sandstone_en",
+      "text": "sandstone",
+      "kind": "word"
+    },
+    {
+      "key": "seagrass_en",
+      "text": "seagrass",
+      "kind": "word"
+    },
+    {
+      "key": "kelp_en",
+      "text": "kelp",
+      "kind": "word"
+    },
+    {
+      "key": "moss_carpet_en",
+      "text": "moss carpet",
+      "kind": "word"
+    },
+    {
+      "key": "clay_en",
+      "text": "clay",
+      "kind": "word"
+    },
+    {
+      "key": "dandelion_en",
+      "text": "dandelion",
+      "kind": "word"
+    },
+    {
+      "key": "poppy_en",
+      "text": "poppy",
+      "kind": "word"
+    },
+    {
+      "key": "oak_sapling_en",
+      "text": "oak sapling",
+      "kind": "word"
+    },
+    {
+      "key": "birch_sapling_en",
+      "text": "birch sapling",
+      "kind": "word"
+    },
+    {
+      "key": "andesite_en",
+      "text": "andesite",
+      "kind": "word"
+    },
+    {
+      "key": "diorite_en",
+      "text": "diorite",
+      "kind": "word"
+    },
+    {
+      "key": "granite_en",
+      "text": "granite",
+      "kind": "word"
+    },
+    {
+      "key": "calcite_en",
+      "text": "calcite",
+      "kind": "word"
+    },
+    {
+      "key": "fence_gate_en",
+      "text": "fence gate",
+      "kind": "word"
+    },
+    {
+      "key": "carved_pumpkin_en",
+      "text": "carved pumpkin",
+      "kind": "word"
+    },
+    {
+      "key": "oak_wood_en",
+      "text": "oak wood",
+      "kind": "word"
+    },
+    {
+      "key": "short_grass_en",
+      "text": "short grass",
+      "kind": "word"
+    },
+    {
+      "key": "wooden_sword_en",
+      "text": "wooden sword",
+      "kind": "word"
+    },
+    {
+      "key": "wooden_pickaxe_en",
+      "text": "wooden pickaxe",
+      "kind": "word"
+    },
+    {
+      "key": "wooden_axe_en",
+      "text": "wooden axe",
+      "kind": "word"
+    },
+    {
+      "key": "wooden_shovel_en",
+      "text": "wooden shovel",
+      "kind": "word"
+    },
+    {
+      "key": "wooden_hoe_en",
+      "text": "wooden hoe",
+      "kind": "word"
+    },
+    {
+      "key": "stone_sword_en",
+      "text": "stone sword",
+      "kind": "word"
+    },
+    {
+      "key": "stone_pickaxe_en",
+      "text": "stone pickaxe",
+      "kind": "word"
+    },
+    {
+      "key": "stone_axe_en",
+      "text": "stone axe",
+      "kind": "word"
+    },
+    {
+      "key": "apple_en",
+      "text": "apple",
+      "kind": "word"
+    },
+    {
+      "key": "bread_en",
+      "text": "bread",
+      "kind": "word"
+    },
+    {
+      "key": "stick_en",
+      "text": "stick",
+      "kind": "word"
+    },
+    {
+      "key": "coal_en",
+      "text": "coal",
+      "kind": "word"
+    },
+    {
+      "key": "bone_en",
+      "text": "bone",
+      "kind": "word"
+    },
+    {
+      "key": "arrow_en",
+      "text": "arrow",
+      "kind": "word"
+    },
+    {
+      "key": "bow_en",
+      "text": "bough",
+      "kind": "word",
+      "spokenAs": "bough"
+    },
+    {
+      "key": "shield_en",
+      "text": "shield",
+      "kind": "word"
+    },
+    {
+      "key": "leather_en",
+      "text": "leather",
+      "kind": "word"
+    },
+    {
+      "key": "string_en",
+      "text": "string",
+      "kind": "word"
+    },
+    {
+      "key": "feather_en",
+      "text": "feather",
+      "kind": "word"
+    },
+    {
+      "key": "egg_en",
+      "text": "egg",
+      "kind": "word"
+    },
+    {
+      "key": "seeds_en",
+      "text": "seeds",
+      "kind": "word"
+    },
+    {
+      "key": "bucket_en",
+      "text": "bucket",
+      "kind": "word"
+    },
+    {
+      "key": "carrot_en",
+      "text": "carrot",
+      "kind": "word"
+    },
+    {
+      "key": "potato_en",
+      "text": "potato",
+      "kind": "word"
+    },
+    {
+      "key": "melon_slice_en",
+      "text": "melon slice",
+      "kind": "word"
+    },
+    {
+      "key": "sweet_berries_en",
+      "text": "sweet berries",
+      "kind": "word"
+    },
+    {
+      "key": "mushroom_stew_en",
+      "text": "mushroom stew",
+      "kind": "word"
+    },
+    {
+      "key": "raw_beef_en",
+      "text": "raw beef",
+      "kind": "word"
+    },
+    {
+      "key": "raw_porkchop_en",
+      "text": "raw porkchop",
+      "kind": "word"
+    },
+    {
+      "key": "raw_chicken_en",
+      "text": "raw chicken",
+      "kind": "word"
+    },
+    {
+      "key": "flint_en",
+      "text": "flint",
+      "kind": "word"
+    },
+    {
+      "key": "charcoal_en",
+      "text": "charcoal",
+      "kind": "word"
+    },
+    {
+      "key": "rotten_flesh_en",
+      "text": "rotten flesh",
+      "kind": "word"
+    },
+    {
+      "key": "gunpowder_en",
+      "text": "gunpowder",
+      "kind": "word"
+    },
+    {
+      "key": "cooked_cod_en",
+      "text": "cooked cod",
+      "kind": "word"
+    },
+    {
+      "key": "painting_en",
+      "text": "painting",
+      "kind": "word"
+    },
+    {
+      "key": "bone_meal_en",
+      "text": "bone meal",
+      "kind": "word"
+    },
+    {
+      "key": "pumpkin_seeds_en",
+      "text": "pumpkin seeds",
+      "kind": "word"
+    },
+    {
+      "key": "melon_seeds_en",
+      "text": "melon seeds",
+      "kind": "word"
+    },
+    {
+      "key": "mutton_en",
+      "text": "mutton",
+      "kind": "word"
+    },
+    {
+      "key": "bowl_en",
+      "text": "bowl",
+      "kind": "word"
+    },
+    {
+      "key": "clay_ball_en",
+      "text": "clay ball",
+      "kind": "word"
+    },
+    {
+      "key": "cooked_rabbit_en",
+      "text": "cooked rabbit",
+      "kind": "word"
+    },
+    {
+      "key": "rabbit_hide_en",
+      "text": "rabbit hide",
+      "kind": "word"
+    },
+    {
+      "key": "villager_en",
+      "text": "villager",
+      "kind": "word"
+    },
+    {
+      "key": "iron_golem_en",
+      "text": "iron golem",
+      "kind": "word"
+    },
+    {
+      "key": "fox_en",
+      "text": "fox",
+      "kind": "word"
+    },
+    {
+      "key": "ocelot_en",
+      "text": "ocelot",
+      "kind": "word"
+    },
+    {
+      "key": "parrot_en",
+      "text": "parrot",
+      "kind": "word"
+    },
+    {
+      "key": "turtle_en",
+      "text": "turtle",
+      "kind": "word"
+    },
+    {
+      "key": "dolphin_en",
+      "text": "dolphin",
+      "kind": "word"
+    },
+    {
+      "key": "panda_en",
+      "text": "panda",
+      "kind": "word"
+    },
+    {
+      "key": "goat_en",
+      "text": "goat",
+      "kind": "word"
+    },
+    {
+      "key": "salmon_en",
+      "text": "salmon",
+      "kind": "word"
+    },
+    {
+      "key": "tropical_fish_en",
+      "text": "tropical fish",
+      "kind": "word"
+    },
+    {
+      "key": "witch_en",
+      "text": "witch",
+      "kind": "word"
+    },
+    {
+      "key": "slime_en",
+      "text": "slime",
+      "kind": "word"
+    },
+    {
+      "key": "husk_en",
+      "text": "husk",
+      "kind": "word"
+    },
+    {
+      "key": "stray_en",
+      "text": "stray",
+      "kind": "word"
+    },
+    {
+      "key": "enderman_en",
+      "text": "enderman",
+      "kind": "word"
+    },
+    {
+      "key": "phantom_en",
+      "text": "phantom",
+      "kind": "word"
+    },
+    {
+      "key": "drowned_en",
+      "text": "drowned",
+      "kind": "word"
+    },
+    {
+      "key": "zombie_villager_en",
+      "text": "zombie villager",
+      "kind": "word"
+    },
+    {
+      "key": "bogged_en",
+      "text": "bogged",
+      "kind": "word"
+    },
+    {
+      "key": "tadpole_en",
+      "text": "tadpole",
+      "kind": "word"
+    },
+    {
+      "key": "trader_llama_en",
+      "text": "trader llama",
+      "kind": "word"
+    },
+    {
+      "key": "gold_ore_en",
+      "text": "gold ore",
+      "kind": "word"
+    },
+    {
+      "key": "diamond_ore_en",
+      "text": "diamond ore",
+      "kind": "word"
+    },
+    {
+      "key": "redstone_ore_en",
+      "text": "redstone ore",
+      "kind": "word"
+    },
+    {
+      "key": "lapis_ore_en",
+      "text": "lapis ore",
+      "kind": "word"
+    },
+    {
+      "key": "emerald_ore_en",
+      "text": "emerald ore",
+      "kind": "word"
+    },
+    {
+      "key": "deepslate_en",
+      "text": "deepslate",
+      "kind": "word"
+    },
+    {
+      "key": "iron_block_en",
+      "text": "iron block",
+      "kind": "word"
+    },
+    {
+      "key": "gold_block_en",
+      "text": "gold block",
+      "kind": "word"
+    },
+    {
+      "key": "birch_log_en",
+      "text": "birch log",
+      "kind": "word"
+    },
+    {
+      "key": "spruce_log_en",
+      "text": "spruce log",
+      "kind": "word"
+    },
+    {
+      "key": "jungle_log_en",
+      "text": "jungle log",
+      "kind": "word"
+    },
+    {
+      "key": "acacia_log_en",
+      "text": "acacia log",
+      "kind": "word"
+    },
+    {
+      "key": "ice_en",
+      "text": "ice",
+      "kind": "word"
+    },
+    {
+      "key": "snow_en",
+      "text": "snow",
+      "kind": "word"
+    },
+    {
+      "key": "cactus_en",
+      "text": "cactus",
+      "kind": "word"
+    },
+    {
+      "key": "melon_en",
+      "text": "melon",
+      "kind": "word"
+    },
+    {
+      "key": "bamboo_en",
+      "text": "bamboo",
+      "kind": "word"
+    },
+    {
+      "key": "vine_en",
+      "text": "vine",
+      "kind": "word"
+    },
+    {
+      "key": "lily_pad_en",
+      "text": "lily pad",
+      "kind": "word"
+    },
+    {
+      "key": "sunflower_en",
+      "text": "sunflower",
+      "kind": "word"
+    },
+    {
+      "key": "hay_en",
+      "text": "hay",
+      "kind": "word"
+    },
+    {
+      "key": "bookshelf_en",
+      "text": "bookshelf",
+      "kind": "word"
+    },
+    {
+      "key": "anvil_en",
+      "text": "anvil",
+      "kind": "word"
+    },
+    {
+      "key": "stone_brick_en",
+      "text": "stone brick",
+      "kind": "word"
+    },
+    {
+      "key": "brick_en",
+      "text": "brick",
+      "kind": "word"
+    },
+    {
+      "key": "mossy_stone_en",
+      "text": "mossy stone",
+      "kind": "word"
+    },
+    {
+      "key": "rail_en",
+      "text": "rail",
+      "kind": "word"
+    },
+    {
+      "key": "barrel_en",
+      "text": "barrel",
+      "kind": "word"
+    },
+    {
+      "key": "lantern_en",
+      "text": "lantern",
+      "kind": "word"
+    },
+    {
+      "key": "campfire_en",
+      "text": "campfire",
+      "kind": "word"
+    },
+    {
+      "key": "bell_en",
+      "text": "bell",
+      "kind": "word"
+    },
+    {
+      "key": "composter_en",
+      "text": "composter",
+      "kind": "word"
+    },
+    {
+      "key": "smoker_en",
+      "text": "smoker",
+      "kind": "word"
+    },
+    {
+      "key": "stonecutter_en",
+      "text": "stonecutter",
+      "kind": "word"
+    },
+    {
+      "key": "grindstone_en",
+      "text": "grindstone",
+      "kind": "word"
+    },
+    {
+      "key": "tnt_en",
+      "text": "TNT",
+      "kind": "word"
+    },
+    {
+      "key": "obsidian_en",
+      "text": "obsidian",
+      "kind": "word"
+    },
+    {
+      "key": "terracotta_en",
+      "text": "terracotta",
+      "kind": "word"
+    },
+    {
+      "key": "concrete_en",
+      "text": "concrete",
+      "kind": "word"
+    },
+    {
+      "key": "loom_en",
+      "text": "loom",
+      "kind": "word"
+    },
+    {
+      "key": "lectern_en",
+      "text": "lectern",
+      "kind": "word"
+    },
+    {
+      "key": "cartography_table_en",
+      "text": "cartography table",
+      "kind": "word"
+    },
+    {
+      "key": "fletching_table_en",
+      "text": "fletching table",
+      "kind": "word"
+    },
+    {
+      "key": "beehive_en",
+      "text": "beehive",
+      "kind": "word"
+    },
+    {
+      "key": "jukebox_en",
+      "text": "jukebox",
+      "kind": "word"
+    },
+    {
+      "key": "note_block_en",
+      "text": "note block",
+      "kind": "word"
+    },
+    {
+      "key": "tripwire_hook_en",
+      "text": "tripwire hook",
+      "kind": "word"
+    },
+    {
+      "key": "pressure_plate_en",
+      "text": "pressure plate",
+      "kind": "word"
+    },
+    {
+      "key": "lever_en",
+      "text": "lever",
+      "kind": "word"
+    },
+    {
+      "key": "button_en",
+      "text": "button",
+      "kind": "word"
+    },
+    {
+      "key": "dark_oak_log_en",
+      "text": "dark oak log",
+      "kind": "word"
+    },
+    {
+      "key": "mangrove_log_en",
+      "text": "mangrove log",
+      "kind": "word"
+    },
+    {
+      "key": "cherry_log_en",
+      "text": "cherry log",
+      "kind": "word"
+    },
+    {
+      "key": "glass_pane_en",
+      "text": "glass pane",
+      "kind": "word"
+    },
+    {
+      "key": "iron_bars_en",
+      "text": "iron bars",
+      "kind": "word"
+    },
+    {
+      "key": "dried_kelp_block_en",
+      "text": "dried kelp block",
+      "kind": "word"
+    },
+    {
+      "key": "blue_orchid_en",
+      "text": "blue orchid",
+      "kind": "word"
+    },
+    {
+      "key": "cornflower_en",
+      "text": "cornflower",
+      "kind": "word"
+    },
+    {
+      "key": "allium_en",
+      "text": "allium",
+      "kind": "word"
+    },
+    {
+      "key": "tulip_en",
+      "text": "tulip",
+      "kind": "word"
+    },
+    {
+      "key": "spruce_sapling_en",
+      "text": "spruce sapling",
+      "kind": "word"
+    },
+    {
+      "key": "redstone_torch_en",
+      "text": "redstone torch",
+      "kind": "word"
+    },
+    {
+      "key": "stripped_oak_log_en",
+      "text": "stripped oak log",
+      "kind": "word"
+    },
+    {
+      "key": "cherry_planks_en",
+      "text": "cherry planks",
+      "kind": "word"
+    },
+    {
+      "key": "bamboo_planks_en",
+      "text": "bamboo planks",
+      "kind": "word"
+    },
+    {
+      "key": "mud_bricks_en",
+      "text": "mud bricks",
+      "kind": "word"
+    },
+    {
+      "key": "packed_mud_en",
+      "text": "packed mud",
+      "kind": "word"
+    },
+    {
+      "key": "mangrove_roots_en",
+      "text": "mangrove roots",
+      "kind": "word"
+    },
+    {
+      "key": "big_dripleaf_en",
+      "text": "big dripleaf",
+      "kind": "word"
+    },
+    {
+      "key": "small_dripleaf_block_en",
+      "text": "small dripleaf",
+      "kind": "word"
+    },
+    {
+      "key": "polished_andesite_en",
+      "text": "polished andesite",
+      "kind": "word"
+    },
+    {
+      "key": "polished_diorite_en",
+      "text": "polished diorite",
+      "kind": "word"
+    },
+    {
+      "key": "birch_planks_en",
+      "text": "birch planks",
+      "kind": "word"
+    },
+    {
+      "key": "spruce_planks_en",
+      "text": "spruce planks",
+      "kind": "word"
+    },
+    {
+      "key": "dark_oak_planks_en",
+      "text": "dark oak planks",
+      "kind": "word"
+    },
+    {
+      "key": "bee_nest_en",
+      "text": "bee nest",
+      "kind": "word"
+    },
+    {
+      "key": "stripped_birch_log_en",
+      "text": "stripped birch log",
+      "kind": "word"
+    },
+    {
+      "key": "iron_sword_en",
+      "text": "iron sword",
+      "kind": "word"
+    },
+    {
+      "key": "iron_pickaxe_en",
+      "text": "iron pickaxe",
+      "kind": "word"
+    },
+    {
+      "key": "iron_axe_en",
+      "text": "iron axe",
+      "kind": "word"
+    },
+    {
+      "key": "iron_shovel_en",
+      "text": "iron shovel",
+      "kind": "word"
+    },
+    {
+      "key": "iron_hoe_en",
+      "text": "iron hoe",
+      "kind": "word"
+    },
+    {
+      "key": "iron_helmet_en",
+      "text": "iron helmet",
+      "kind": "word"
+    },
+    {
+      "key": "iron_chestplate_en",
+      "text": "iron chestplate",
+      "kind": "word"
+    },
+    {
+      "key": "iron_leggings_en",
+      "text": "iron leggings",
+      "kind": "word"
+    },
+    {
+      "key": "iron_boots_en",
+      "text": "iron boots",
+      "kind": "word"
+    },
+    {
+      "key": "fishing_rod_en",
+      "text": "fishing rod",
+      "kind": "word"
+    },
+    {
+      "key": "shears_en",
+      "text": "shears",
+      "kind": "word"
+    },
+    {
+      "key": "flint_and_steel_en",
+      "text": "flint and steel",
+      "kind": "word"
+    },
+    {
+      "key": "compass_en",
+      "text": "compass",
+      "kind": "word"
+    },
+    {
+      "key": "clock_en",
+      "text": "clock",
+      "kind": "word"
+    },
+    {
+      "key": "map_en",
+      "text": "map",
+      "kind": "word"
+    },
+    {
+      "key": "book_en",
+      "text": "book",
+      "kind": "word"
+    },
+    {
+      "key": "paper_en",
+      "text": "paper",
+      "kind": "word"
+    },
+    {
+      "key": "iron_ingot_en",
+      "text": "iron ingot",
+      "kind": "word"
+    },
+    {
+      "key": "gold_ingot_en",
+      "text": "gold ingot",
+      "kind": "word"
+    },
+    {
+      "key": "diamond_en",
+      "text": "diamond",
+      "kind": "word"
+    },
+    {
+      "key": "emerald_en",
+      "text": "emerald",
+      "kind": "word"
+    },
+    {
+      "key": "steak_en",
+      "text": "steak",
+      "kind": "word"
+    },
+    {
+      "key": "porkchop_en",
+      "text": "porkchop",
+      "kind": "word"
+    },
+    {
+      "key": "cooked_chicken_en",
+      "text": "cooked chicken",
+      "kind": "word"
+    },
+    {
+      "key": "cookie_en",
+      "text": "cookie",
+      "kind": "word"
+    },
+    {
+      "key": "cake_en",
+      "text": "cake",
+      "kind": "word"
+    },
+    {
+      "key": "milk_en",
+      "text": "milk",
+      "kind": "word"
+    },
+    {
+      "key": "lead_en",
+      "text": "led",
+      "kind": "word",
+      "spokenAs": "led"
+    },
+    {
+      "key": "saddle_en",
+      "text": "saddle",
+      "kind": "word"
+    },
+    {
+      "key": "name_tag_en",
+      "text": "name tag",
+      "kind": "word"
+    },
+    {
+      "key": "golden_sword_en",
+      "text": "golden sword",
+      "kind": "word"
+    },
+    {
+      "key": "golden_pickaxe_en",
+      "text": "golden pickaxe",
+      "kind": "word"
+    },
+    {
+      "key": "leather_helmet_en",
+      "text": "leather helmet",
+      "kind": "word"
+    },
+    {
+      "key": "chainmail_helmet_en",
+      "text": "chainmail helmet",
+      "kind": "word"
+    },
+    {
+      "key": "pumpkin_pie_en",
+      "text": "pumpkin pie",
+      "kind": "word"
+    },
+    {
+      "key": "honey_bottle_en",
+      "text": "honey bottle",
+      "kind": "word"
+    },
+    {
+      "key": "honeycomb_en",
+      "text": "honeycomb",
+      "kind": "word"
+    },
+    {
+      "key": "dye_en",
+      "text": "dye",
+      "kind": "word"
+    },
+    {
+      "key": "banner_en",
+      "text": "banner",
+      "kind": "word"
+    },
+    {
+      "key": "minecart_en",
+      "text": "minecart",
+      "kind": "word"
+    },
+    {
+      "key": "boat_en",
+      "text": "boat",
+      "kind": "word"
+    },
+    {
+      "key": "copper_ingot_en",
+      "text": "copper ingot",
+      "kind": "word"
+    },
+    {
+      "key": "raw_iron_en",
+      "text": "raw iron",
+      "kind": "word"
+    },
+    {
+      "key": "raw_gold_en",
+      "text": "raw gold",
+      "kind": "word"
+    },
+    {
+      "key": "raw_copper_en",
+      "text": "raw copper",
+      "kind": "word"
+    },
+    {
+      "key": "dried_kelp_en",
+      "text": "dried kelp",
+      "kind": "word"
+    },
+    {
+      "key": "suspicious_stew_en",
+      "text": "suspicious stew",
+      "kind": "word"
+    },
+    {
+      "key": "baked_potato_en",
+      "text": "baked potato",
+      "kind": "word"
+    },
+    {
+      "key": "cooked_salmon_en",
+      "text": "cooked salmon",
+      "kind": "word"
+    },
+    {
+      "key": "item_frame_en",
+      "text": "item frame",
+      "kind": "word"
+    },
+    {
+      "key": "chest_boat_en",
+      "text": "boat with chest",
+      "kind": "word"
+    },
+    {
+      "key": "chest_minecart_en",
+      "text": "minecart with chest",
+      "kind": "word"
+    },
+    {
+      "key": "beetroot_soup_en",
+      "text": "beetroot soup",
+      "kind": "word"
+    },
+    {
+      "key": "poisonous_potato_en",
+      "text": "poisonous potato",
+      "kind": "word"
+    },
+    {
+      "key": "iron_nugget_en",
+      "text": "iron nugget",
+      "kind": "word"
+    },
+    {
+      "key": "beetroot_seeds_en",
+      "text": "beetroot seeds",
+      "kind": "word"
+    },
+    {
+      "key": "sugar_en",
+      "text": "sugar",
+      "kind": "word"
+    },
+    {
+      "key": "leather_boots_en",
+      "text": "leather boots",
+      "kind": "word"
+    },
+    {
+      "key": "leather_leggings_en",
+      "text": "leather leggings",
+      "kind": "word"
+    },
+    {
+      "key": "leather_chestplate_en",
+      "text": "leather chestplate",
+      "kind": "word"
+    },
+    {
+      "key": "writable_book_en",
+      "text": "book and quill",
+      "kind": "word"
+    },
+    {
+      "key": "polar_bear_en",
+      "text": "polar bear",
+      "kind": "word"
+    },
+    {
+      "key": "llama_en",
+      "text": "llama",
+      "kind": "word"
+    },
+    {
+      "key": "trader_en",
+      "text": "trader",
+      "kind": "word"
+    },
+    {
+      "key": "frog_en",
+      "text": "frog",
+      "kind": "word"
+    },
+    {
+      "key": "camel_en",
+      "text": "camel",
+      "kind": "word"
+    },
+    {
+      "key": "sniffer_en",
+      "text": "sniffer",
+      "kind": "word"
+    },
+    {
+      "key": "armadillo_en",
+      "text": "armadillo",
+      "kind": "word"
+    },
+    {
+      "key": "axolotl_en",
+      "text": "axolotl",
+      "kind": "word"
+    },
+    {
+      "key": "glow_squid_en",
+      "text": "glow squid",
+      "kind": "word"
+    },
+    {
+      "key": "cave_spider_en",
+      "text": "cave spider",
+      "kind": "word"
+    },
+    {
+      "key": "silverfish_en",
+      "text": "silverfish",
+      "kind": "word"
+    },
+    {
+      "key": "pillager_en",
+      "text": "pillager",
+      "kind": "word"
+    },
+    {
+      "key": "ravager_en",
+      "text": "ravager",
+      "kind": "word"
+    },
+    {
+      "key": "vex_en",
+      "text": "vex",
+      "kind": "word"
+    },
+    {
+      "key": "guardian_en",
+      "text": "guardian",
+      "kind": "word"
+    },
+    {
+      "key": "snow_golem_en",
+      "text": "snow golem",
+      "kind": "word"
+    },
+    {
+      "key": "mule_en",
+      "text": "mule",
+      "kind": "word"
+    },
+    {
+      "key": "mooshroom_en",
+      "text": "mooshroom",
+      "kind": "word"
+    },
+    {
+      "key": "skeleton_horse_en",
+      "text": "skeleton horse",
+      "kind": "word"
+    },
+    {
+      "key": "zombie_horse_en",
+      "text": "zombie horse",
+      "kind": "word"
+    },
+    {
+      "key": "vindicator_en",
+      "text": "vindicator",
+      "kind": "word"
+    },
+    {
+      "key": "creaking_en",
+      "text": "creaking",
+      "kind": "word"
+    },
+    {
+      "key": "evoker_en",
+      "text": "evoker",
+      "kind": "word"
+    },
+    {
+      "key": "diamond_block_en",
+      "text": "diamond block",
+      "kind": "word"
+    },
+    {
+      "key": "enchanting_table_en",
+      "text": "enchanting table",
+      "kind": "word"
+    },
+    {
+      "key": "brewing_stand_en",
+      "text": "brewing stand",
+      "kind": "word"
+    },
+    {
+      "key": "cauldron_en",
+      "text": "cauldron",
+      "kind": "word"
+    },
+    {
+      "key": "smithing_table_en",
+      "text": "smithing table",
+      "kind": "word"
+    },
+    {
+      "key": "blast_furnace_en",
+      "text": "blast furnace",
+      "kind": "word"
+    },
+    {
+      "key": "soul_sand_en",
+      "text": "soul sand",
+      "kind": "word"
+    },
+    {
+      "key": "spawner_en",
+      "text": "spawner",
+      "kind": "word"
+    },
+    {
+      "key": "cobweb_en",
+      "text": "cobweb",
+      "kind": "word"
+    },
+    {
+      "key": "bone_block_en",
+      "text": "bone block",
+      "kind": "word"
+    },
+    {
+      "key": "target_en",
+      "text": "target",
+      "kind": "word"
+    },
+    {
+      "key": "piston_en",
+      "text": "piston",
+      "kind": "word"
+    },
+    {
+      "key": "sticky_piston_en",
+      "text": "sticky piston",
+      "kind": "word"
+    },
+    {
+      "key": "redstone_block_en",
+      "text": "redstone block",
+      "kind": "word"
+    },
+    {
+      "key": "repeater_en",
+      "text": "repeater",
+      "kind": "word"
+    },
+    {
+      "key": "comparator_en",
+      "text": "comparator",
+      "kind": "word"
+    },
+    {
+      "key": "observer_en",
+      "text": "observer",
+      "kind": "word"
+    },
+    {
+      "key": "hopper_en",
+      "text": "hopper",
+      "kind": "word"
+    },
+    {
+      "key": "dropper_en",
+      "text": "dropper",
+      "kind": "word"
+    },
+    {
+      "key": "dispenser_en",
+      "text": "dispenser",
+      "kind": "word"
+    },
+    {
+      "key": "daylight_sensor_en",
+      "text": "daylight sensor",
+      "kind": "word"
+    },
+    {
+      "key": "amethyst_en",
+      "text": "amethyst",
+      "kind": "word"
+    },
+    {
+      "key": "dripstone_en",
+      "text": "dripstone",
+      "kind": "word"
+    },
+    {
+      "key": "moss_en",
+      "text": "moss",
+      "kind": "word"
+    },
+    {
+      "key": "tuff_en",
+      "text": "tuff",
+      "kind": "word"
+    },
+    {
+      "key": "copper_block_en",
+      "text": "copper block",
+      "kind": "word"
+    },
+    {
+      "key": "prismarine_en",
+      "text": "prismarine",
+      "kind": "word"
+    },
+    {
+      "key": "sea_lantern_en",
+      "text": "sea lantern",
+      "kind": "word"
+    },
+    {
+      "key": "sponge_en",
+      "text": "sponge",
+      "kind": "word"
+    },
+    {
+      "key": "flowering_azalea_en",
+      "text": "flowering azalea",
+      "kind": "word"
+    },
+    {
+      "key": "glow_lichen_en",
+      "text": "glow lichen",
+      "kind": "word"
+    },
+    {
+      "key": "pointed_dripstone_en",
+      "text": "pointed dripstone",
+      "kind": "word"
+    },
+    {
+      "key": "coral_en",
+      "text": "coral",
+      "kind": "word"
+    },
+    {
+      "key": "chain_en",
+      "text": "chain",
+      "kind": "word"
+    },
+    {
+      "key": "lightning_rod_en",
+      "text": "lightning rod",
+      "kind": "word"
+    },
+    {
+      "key": "candle_en",
+      "text": "candle",
+      "kind": "word"
+    },
+    {
+      "key": "ender_chest_en",
+      "text": "ender chest",
+      "kind": "word"
+    },
+    {
+      "key": "decorated_pot_en",
+      "text": "decorated pot",
+      "kind": "word"
+    },
+    {
+      "key": "chiseled_bookshelf_en",
+      "text": "chiseled bookshelf",
+      "kind": "word"
+    },
+    {
+      "key": "suspicious_sand_en",
+      "text": "suspicious sand",
+      "kind": "word"
+    },
+    {
+      "key": "suspicious_gravel_en",
+      "text": "suspicious gravel",
+      "kind": "word"
+    },
+    {
+      "key": "scaffolding_en",
+      "text": "scaffolding",
+      "kind": "word"
+    },
+    {
+      "key": "hanging_sign_en",
+      "text": "hanging sign",
+      "kind": "word"
+    },
+    {
+      "key": "trapped_chest_en",
+      "text": "trapped chest",
+      "kind": "word"
+    },
+    {
+      "key": "lily_of_the_valley_en",
+      "text": "lily of the valley",
+      "kind": "word"
+    },
+    {
+      "key": "azure_bluet_en",
+      "text": "azure bluet",
+      "kind": "word"
+    },
+    {
+      "key": "oxeye_daisy_en",
+      "text": "oxeye daisy",
+      "kind": "word"
+    },
+    {
+      "key": "jungle_sapling_en",
+      "text": "jungle sapling",
+      "kind": "word"
+    },
+    {
+      "key": "dark_oak_sapling_en",
+      "text": "dark oak sapling",
+      "kind": "word"
+    },
+    {
+      "key": "acacia_sapling_en",
+      "text": "acacia sapling",
+      "kind": "word"
+    },
+    {
+      "key": "cherry_sapling_en",
+      "text": "cherry sapling",
+      "kind": "word"
+    },
+    {
+      "key": "pitcher_plant_en",
+      "text": "pitcher plant",
+      "kind": "word"
+    },
+    {
+      "key": "torchflower_en",
+      "text": "torchflower",
+      "kind": "word"
+    },
+    {
+      "key": "amethyst_cluster_en",
+      "text": "amethyst cluster",
+      "kind": "word"
+    },
+    {
+      "key": "budding_amethyst_en",
+      "text": "budding amethyst",
+      "kind": "word"
+    },
+    {
+      "key": "cobbled_deepslate_en",
+      "text": "cobbled deepslate",
+      "kind": "word"
+    },
+    {
+      "key": "deepslate_bricks_en",
+      "text": "deepslate bricks",
+      "kind": "word"
+    },
+    {
+      "key": "deepslate_tiles_en",
+      "text": "deepslate tiles",
+      "kind": "word"
+    },
+    {
+      "key": "mossy_stone_bricks_en",
+      "text": "mossy stone bricks",
+      "kind": "word"
+    },
+    {
+      "key": "cracked_stone_bricks_en",
+      "text": "cracked stone bricks",
+      "kind": "word"
+    },
+    {
+      "key": "chiseled_stone_bricks_en",
+      "text": "chiseled stone bricks",
+      "kind": "word"
+    },
+    {
+      "key": "polished_deepslate_en",
+      "text": "polished deepslate",
+      "kind": "word"
+    },
+    {
+      "key": "raw_iron_block_en",
+      "text": "raw iron block",
+      "kind": "word"
+    },
+    {
+      "key": "raw_copper_block_en",
+      "text": "raw copper block",
+      "kind": "word"
+    },
+    {
+      "key": "deepslate_diamond_ore_en",
+      "text": "deepslate diamond ore",
+      "kind": "word"
+    },
+    {
+      "key": "deepslate_gold_ore_en",
+      "text": "deepslate gold ore",
+      "kind": "word"
+    },
+    {
+      "key": "deepslate_brick_wall_en",
+      "text": "deepslate brick wall",
+      "kind": "word"
+    },
+    {
+      "key": "polished_deepslate_wall_en",
+      "text": "polished deepslate wall",
+      "kind": "word"
+    },
+    {
+      "key": "chiseled_deepslate_en",
+      "text": "chiseled deepslate",
+      "kind": "word"
+    },
+    {
+      "key": "cracked_deepslate_bricks_en",
+      "text": "cracked deepslate bricks",
+      "kind": "word"
+    },
+    {
+      "key": "cracked_deepslate_tiles_en",
+      "text": "cracked deepslate tiles",
+      "kind": "word"
+    },
+    {
+      "key": "diamond_sword_en",
+      "text": "diamond sword",
+      "kind": "word"
+    },
+    {
+      "key": "diamond_pickaxe_en",
+      "text": "diamond pickaxe",
+      "kind": "word"
+    },
+    {
+      "key": "diamond_axe_en",
+      "text": "diamond axe",
+      "kind": "word"
+    },
+    {
+      "key": "diamond_shovel_en",
+      "text": "diamond shovel",
+      "kind": "word"
+    },
+    {
+      "key": "diamond_helmet_en",
+      "text": "diamond helmet",
+      "kind": "word"
+    },
+    {
+      "key": "diamond_chestplate_en",
+      "text": "diamond chestplate",
+      "kind": "word"
+    },
+    {
+      "key": "diamond_leggings_en",
+      "text": "diamond leggings",
+      "kind": "word"
+    },
+    {
+      "key": "diamond_boots_en",
+      "text": "diamond boots",
+      "kind": "word"
+    },
+    {
+      "key": "crossbow_en",
+      "text": "crossbow",
+      "kind": "word"
+    },
+    {
+      "key": "spyglass_en",
+      "text": "spyglass",
+      "kind": "word"
+    },
+    {
+      "key": "golden_apple_en",
+      "text": "golden apple",
+      "kind": "word"
+    },
+    {
+      "key": "potion_en",
+      "text": "potion",
+      "kind": "word"
+    },
+    {
+      "key": "ender_pearl_en",
+      "text": "ender pearl",
+      "kind": "word"
+    },
+    {
+      "key": "experience_bottle_en",
+      "text": "experience bottle",
+      "kind": "word"
+    },
+    {
+      "key": "enchanted_book_en",
+      "text": "enchanted book",
+      "kind": "word"
+    },
+    {
+      "key": "trident_en",
+      "text": "trident",
+      "kind": "word"
+    },
+    {
+      "key": "pufferfish_en",
+      "text": "pufferfish",
+      "kind": "word"
+    },
+    {
+      "key": "slime_ball_en",
+      "text": "slime ball",
+      "kind": "word"
+    },
+    {
+      "key": "redstone_en",
+      "text": "redstone",
+      "kind": "word"
+    },
+    {
+      "key": "lapis_lazuli_en",
+      "text": "lapis lazuli",
+      "kind": "word"
+    },
+    {
+      "key": "glowstone_dust_en",
+      "text": "glowstone dust",
+      "kind": "word"
+    },
+    {
+      "key": "brush_en",
+      "text": "brush",
+      "kind": "word"
+    },
+    {
+      "key": "goat_horn_en",
+      "text": "goat horn",
+      "kind": "word"
+    },
+    {
+      "key": "glow_ink_sac_en",
+      "text": "glow ink sac",
+      "kind": "word"
+    },
+    {
+      "key": "amethyst_shard_en",
+      "text": "amethyst shard",
+      "kind": "word"
+    },
+    {
+      "key": "glass_bottle_en",
+      "text": "glass bottle",
+      "kind": "word"
+    },
+    {
+      "key": "spider_eye_en",
+      "text": "spider eye",
+      "kind": "word"
+    },
+    {
+      "key": "fermented_spider_eye_en",
+      "text": "fermented spider eye",
+      "kind": "word"
+    },
+    {
+      "key": "phantom_membrane_en",
+      "text": "phantom membrane",
+      "kind": "word"
+    },
+    {
+      "key": "rabbit_foot_en",
+      "text": "rabbit foot",
+      "kind": "word"
+    },
+    {
+      "key": "splash_potion_en",
+      "text": "splash potion",
+      "kind": "word"
+    },
+    {
+      "key": "lingering_potion_en",
+      "text": "lingering potion",
+      "kind": "word"
+    },
+    {
+      "key": "prismarine_shard_en",
+      "text": "prismarine shard",
+      "kind": "word"
+    },
+    {
+      "key": "prismarine_crystals_en",
+      "text": "prismarine crystals",
+      "kind": "word"
+    },
+    {
+      "key": "golden_carrot_en",
+      "text": "golden carrot",
+      "kind": "word"
+    },
+    {
+      "key": "rabbit_stew_en",
+      "text": "rabbit stew",
+      "kind": "word"
+    },
+    {
+      "key": "cocoa_beans_en",
+      "text": "cocoa beans",
+      "kind": "word"
+    },
+    {
+      "key": "glow_berries_en",
+      "text": "glow berries",
+      "kind": "word"
+    },
+    {
+      "key": "armor_stand_en",
+      "text": "armor stand",
+      "kind": "word"
+    },
+    {
+      "key": "carrot_on_a_stick_en",
+      "text": "carrot on a stick",
+      "kind": "word"
+    },
+    {
+      "key": "torchflower_seeds_en",
+      "text": "torchflower seeds",
+      "kind": "word"
+    },
+    {
+      "key": "blaze_en",
+      "text": "blaze",
+      "kind": "word"
+    },
+    {
+      "key": "ghast_en",
+      "text": "ghast",
+      "kind": "word"
+    },
+    {
+      "key": "magma_cube_en",
+      "text": "magma cube",
+      "kind": "word"
+    },
+    {
+      "key": "piglin_en",
+      "text": "piglin",
+      "kind": "word"
+    },
+    {
+      "key": "hoglin_en",
+      "text": "hoglin",
+      "kind": "word"
+    },
+    {
+      "key": "strider_en",
+      "text": "strider",
+      "kind": "word"
+    },
+    {
+      "key": "piglin_brute_en",
+      "text": "piglin brute",
+      "kind": "word"
+    },
+    {
+      "key": "wither_skeleton_en",
+      "text": "wither skeleton",
+      "kind": "word"
+    },
+    {
+      "key": "elder_guardian_en",
+      "text": "elder guardian",
+      "kind": "word"
+    },
+    {
+      "key": "nautilus_en",
+      "text": "nautilus",
+      "kind": "word"
+    },
+    {
+      "key": "zoglin_en",
+      "text": "zoglin",
+      "kind": "word"
+    },
+    {
+      "key": "happy_ghast_en",
+      "text": "happy ghast",
+      "kind": "word"
+    },
+    {
+      "key": "zombified_piglin_en",
+      "text": "zombified piglin",
+      "kind": "word"
+    },
+    {
+      "key": "netherrack_en",
+      "text": "netherrack",
+      "kind": "word"
+    },
+    {
+      "key": "nether_brick_en",
+      "text": "nether brick",
+      "kind": "word"
+    },
+    {
+      "key": "glowstone_en",
+      "text": "glowstone",
+      "kind": "word"
+    },
+    {
+      "key": "magma_en",
+      "text": "magma block",
+      "kind": "word"
+    },
+    {
+      "key": "soul_soil_en",
+      "text": "soul soil",
+      "kind": "word"
+    },
+    {
+      "key": "warped_stem_en",
+      "text": "warped stem",
+      "kind": "word"
+    },
+    {
+      "key": "crimson_stem_en",
+      "text": "crimson stem",
+      "kind": "word"
+    },
+    {
+      "key": "warped_planks_en",
+      "text": "warped planks",
+      "kind": "word"
+    },
+    {
+      "key": "crimson_planks_en",
+      "text": "crimson planks",
+      "kind": "word"
+    },
+    {
+      "key": "shroomlight_en",
+      "text": "shroomlight",
+      "kind": "word"
+    },
+    {
+      "key": "nether_gold_ore_en",
+      "text": "nether gold ore",
+      "kind": "word"
+    },
+    {
+      "key": "ancient_debris_en",
+      "text": "ancient debris",
+      "kind": "word"
+    },
+    {
+      "key": "basalt_en",
+      "text": "basalt",
+      "kind": "word"
+    },
+    {
+      "key": "blackstone_en",
+      "text": "blackstone",
+      "kind": "word"
+    },
+    {
+      "key": "respawn_anchor_en",
+      "text": "respawn anchor",
+      "kind": "word"
+    },
+    {
+      "key": "crying_obsidian_en",
+      "text": "crying obsidian",
+      "kind": "word"
+    },
+    {
+      "key": "nether_wart_en",
+      "text": "nether wart",
+      "kind": "word"
+    },
+    {
+      "key": "sculk_en",
+      "text": "sculk",
+      "kind": "word"
+    },
+    {
+      "key": "sculk_sensor_en",
+      "text": "sculk sensor",
+      "kind": "word"
+    },
+    {
+      "key": "sculk_shrieker_en",
+      "text": "sculk shrieker",
+      "kind": "word"
+    },
+    {
+      "key": "sculk_catalyst_en",
+      "text": "sculk catalyst",
+      "kind": "word"
+    },
+    {
+      "key": "crimson_fungus_en",
+      "text": "crimson fungus",
+      "kind": "word"
+    },
+    {
+      "key": "warped_fungus_en",
+      "text": "warped fungus",
+      "kind": "word"
+    },
+    {
+      "key": "crimson_roots_en",
+      "text": "crimson roots",
+      "kind": "word"
+    },
+    {
+      "key": "warped_roots_en",
+      "text": "warped roots",
+      "kind": "word"
+    },
+    {
+      "key": "twisting_vines_en",
+      "text": "twisting vines",
+      "kind": "word"
+    },
+    {
+      "key": "weeping_vines_en",
+      "text": "weeping vines",
+      "kind": "word"
+    },
+    {
+      "key": "nether_sprouts_en",
+      "text": "nether sprouts",
+      "kind": "word"
+    },
+    {
+      "key": "gilded_blackstone_en",
+      "text": "gilded blackstone",
+      "kind": "word"
+    },
+    {
+      "key": "quartz_en",
+      "text": "quartz",
+      "kind": "word"
+    },
+    {
+      "key": "soul_campfire_en",
+      "text": "soul campfire",
+      "kind": "word"
+    },
+    {
+      "key": "polished_basalt_en",
+      "text": "polished basalt",
+      "kind": "word"
+    },
+    {
+      "key": "polished_blackstone_en",
+      "text": "polished blackstone",
+      "kind": "word"
+    },
+    {
+      "key": "warped_wart_block_en",
+      "text": "warped wart block",
+      "kind": "word"
+    },
+    {
+      "key": "nether_wart_block_en",
+      "text": "nether wart block",
+      "kind": "word"
+    },
+    {
+      "key": "wither_rose_en",
+      "text": "wither rose",
+      "kind": "word"
+    },
+    {
+      "key": "crimson_hyphae_en",
+      "text": "crimson hyphae",
+      "kind": "word"
+    },
+    {
+      "key": "warped_hyphae_en",
+      "text": "warped hyphae",
+      "kind": "word"
+    },
+    {
+      "key": "stripped_crimson_stem_en",
+      "text": "stripped crimson stem",
+      "kind": "word"
+    },
+    {
+      "key": "stripped_warped_stem_en",
+      "text": "stripped warped stem",
+      "kind": "word"
+    },
+    {
+      "key": "red_nether_brick_en",
+      "text": "red nether brick",
+      "kind": "word"
+    },
+    {
+      "key": "chiseled_nether_bricks_en",
+      "text": "chiseled nether bricks",
+      "kind": "word"
+    },
+    {
+      "key": "cracked_nether_bricks_en",
+      "text": "cracked nether bricks",
+      "kind": "word"
+    },
+    {
+      "key": "quartz_bricks_en",
+      "text": "quartz bricks",
+      "kind": "word"
+    },
+    {
+      "key": "smooth_quartz_en",
+      "text": "smooth quartz",
+      "kind": "word"
+    },
+    {
+      "key": "red_nether_brick_wall_en",
+      "text": "red nether brick wall",
+      "kind": "word"
+    },
+    {
+      "key": "polished_blackstone_bricks_en",
+      "text": "polished blackstone bricks",
+      "kind": "word"
+    },
+    {
+      "key": "chiseled_polished_blackstone_en",
+      "text": "chiseled polished blackstone",
+      "kind": "word"
+    },
+    {
+      "key": "ochre_froglight_en",
+      "text": "ochre froglight",
+      "kind": "word"
+    },
+    {
+      "key": "verdant_froglight_en",
+      "text": "verdant froglight",
+      "kind": "word"
+    },
+    {
+      "key": "nether_brick_wall_en",
+      "text": "nether brick wall",
+      "kind": "word"
+    },
+    {
+      "key": "polished_blackstone_wall_en",
+      "text": "polished blackstone wall",
+      "kind": "word"
+    },
+    {
+      "key": "netherite_sword_en",
+      "text": "netherite sword",
+      "kind": "word"
+    },
+    {
+      "key": "netherite_pickaxe_en",
+      "text": "netherite pickaxe",
+      "kind": "word"
+    },
+    {
+      "key": "netherite_axe_en",
+      "text": "netherite axe",
+      "kind": "word"
+    },
+    {
+      "key": "netherite_helmet_en",
+      "text": "netherite helmet",
+      "kind": "word"
+    },
+    {
+      "key": "netherite_chestplate_en",
+      "text": "netherite chestplate",
+      "kind": "word"
+    },
+    {
+      "key": "netherite_leggings_en",
+      "text": "netherite leggings",
+      "kind": "word"
+    },
+    {
+      "key": "netherite_boots_en",
+      "text": "netherite boots",
+      "kind": "word"
+    },
+    {
+      "key": "blaze_rod_en",
+      "text": "blaze rod",
+      "kind": "word"
+    },
+    {
+      "key": "blaze_powder_en",
+      "text": "blaze powder",
+      "kind": "word"
+    },
+    {
+      "key": "nether_star_en",
+      "text": "nether star",
+      "kind": "word"
+    },
+    {
+      "key": "ghast_tear_en",
+      "text": "ghast tear",
+      "kind": "word"
+    },
+    {
+      "key": "magma_cream_en",
+      "text": "magma cream",
+      "kind": "word"
+    },
+    {
+      "key": "netherite_ingot_en",
+      "text": "netherite ingot",
+      "kind": "word"
+    },
+    {
+      "key": "netherite_scrap_en",
+      "text": "netherite scrap",
+      "kind": "word"
+    },
+    {
+      "key": "gold_nugget_en",
+      "text": "gold nugget",
+      "kind": "word"
+    },
+    {
+      "key": "soul_lantern_en",
+      "text": "soul lantern",
+      "kind": "word"
+    },
+    {
+      "key": "warped_fungus_on_a_stick_en",
+      "text": "warped fungus on a stick",
+      "kind": "word"
+    },
+    {
+      "key": "fire_charge_en",
+      "text": "fire charge",
+      "kind": "word"
+    },
+    {
+      "key": "eye_of_ender_en",
+      "text": "eye of ender",
+      "kind": "word"
+    },
+    {
+      "key": "wither_skull_en",
+      "text": "wither skull",
+      "kind": "word"
+    },
+    {
+      "key": "smithing_template_en",
+      "text": "smithing template",
+      "kind": "word"
+    },
+    {
+      "key": "lodestone_compass_en",
+      "text": "lodestone compass",
+      "kind": "word"
+    },
+    {
+      "key": "soul_torch_en",
+      "text": "soul torch",
+      "kind": "word"
+    },
+    {
+      "key": "warped_door_en",
+      "text": "warped door",
+      "kind": "word"
+    },
+    {
+      "key": "netherite_hoe_en",
+      "text": "netherite hoe",
+      "kind": "word"
+    },
+    {
+      "key": "golden_chestplate_en",
+      "text": "golden chestplate",
+      "kind": "word"
+    },
+    {
+      "key": "golden_boots_en",
+      "text": "golden boots",
+      "kind": "word"
+    },
+    {
+      "key": "golden_leggings_en",
+      "text": "golden leggings",
+      "kind": "word"
+    },
+    {
+      "key": "ender_dragon_en",
+      "text": "ender dragon",
+      "kind": "word"
+    },
+    {
+      "key": "shulker_en",
+      "text": "shulker",
+      "kind": "word"
+    },
+    {
+      "key": "endermite_en",
+      "text": "endermite",
+      "kind": "word"
+    },
+    {
+      "key": "allay_en",
+      "text": "allay",
+      "kind": "word"
+    },
+    {
+      "key": "warden_en",
+      "text": "warden",
+      "kind": "word"
+    },
+    {
+      "key": "wither_en",
+      "text": "wither",
+      "kind": "word"
+    },
+    {
+      "key": "breeze_en",
+      "text": "breeze",
+      "kind": "word"
+    },
+    {
+      "key": "end_stone_en",
+      "text": "end stone",
+      "kind": "word"
+    },
+    {
+      "key": "end_brick_en",
+      "text": "end brick",
+      "kind": "word"
+    },
+    {
+      "key": "purpur_block_en",
+      "text": "purpur block",
+      "kind": "word"
+    },
+    {
+      "key": "end_rod_en",
+      "text": "end rod",
+      "kind": "word"
+    },
+    {
+      "key": "dragon_egg_en",
+      "text": "dragon egg",
+      "kind": "word"
+    },
+    {
+      "key": "chorus_plant_en",
+      "text": "chorus plant",
+      "kind": "word"
+    },
+    {
+      "key": "chorus_flower_en",
+      "text": "chorus flower",
+      "kind": "word"
+    },
+    {
+      "key": "beacon_en",
+      "text": "beacon",
+      "kind": "word"
+    },
+    {
+      "key": "conduit_en",
+      "text": "conduit",
+      "kind": "word"
+    },
+    {
+      "key": "lodestone_en",
+      "text": "lodestone",
+      "kind": "word"
+    },
+    {
+      "key": "emerald_block_en",
+      "text": "emerald block",
+      "kind": "word"
+    },
+    {
+      "key": "netherite_block_en",
+      "text": "netherite block",
+      "kind": "word"
+    },
+    {
+      "key": "shulker_box_en",
+      "text": "shulker box",
+      "kind": "word"
+    },
+    {
+      "key": "reinforced_deepslate_en",
+      "text": "reinforced deepslate",
+      "kind": "word"
+    },
+    {
+      "key": "heavy_core_en",
+      "text": "heavy core",
+      "kind": "word"
+    },
+    {
+      "key": "vault_en",
+      "text": "vault",
+      "kind": "word"
+    },
+    {
+      "key": "trial_spawner_en",
+      "text": "trial spawner",
+      "kind": "word"
+    },
+    {
+      "key": "copper_bulb_en",
+      "text": "copper bulb",
+      "kind": "word"
+    },
+    {
+      "key": "copper_grate_en",
+      "text": "copper grate",
+      "kind": "word"
+    },
+    {
+      "key": "crafter_en",
+      "text": "crafter",
+      "kind": "word"
+    },
+    {
+      "key": "tinted_glass_en",
+      "text": "tinted glass",
+      "kind": "word"
+    },
+    {
+      "key": "purpur_pillar_en",
+      "text": "purpur pillar",
+      "kind": "word"
+    },
+    {
+      "key": "copper_door_en",
+      "text": "copper door",
+      "kind": "word"
+    },
+    {
+      "key": "copper_trapdoor_en",
+      "text": "copper trapdoor",
+      "kind": "word"
+    },
+    {
+      "key": "dragon_head_en",
+      "text": "dragon head",
+      "kind": "word"
+    },
+    {
+      "key": "end_portal_frame_en",
+      "text": "end portal frame",
+      "kind": "word"
+    },
+    {
+      "key": "prismarine_bricks_en",
+      "text": "prismarine bricks",
+      "kind": "word"
+    },
+    {
+      "key": "dark_prismarine_en",
+      "text": "dark prismarine",
+      "kind": "word"
+    },
+    {
+      "key": "magenta_stained_glass_en",
+      "text": "magenta stained glass",
+      "kind": "word"
+    },
+    {
+      "key": "bedrock_en",
+      "text": "bedrock",
+      "kind": "word"
+    },
+    {
+      "key": "end_stone_brick_wall_en",
+      "text": "end stone brick wall",
+      "kind": "word"
+    },
+    {
+      "key": "smooth_basalt_en",
+      "text": "smooth basalt",
+      "kind": "word"
+    },
+    {
+      "key": "pearlescent_froglight_en",
+      "text": "pearlescent froglight",
+      "kind": "word"
+    },
+    {
+      "key": "exposed_copper_en",
+      "text": "exposed copper",
+      "kind": "word"
+    },
+    {
+      "key": "weathered_copper_en",
+      "text": "weathered copper",
+      "kind": "word"
+    },
+    {
+      "key": "oxidized_copper_en",
+      "text": "oxidized copper",
+      "kind": "word"
+    },
+    {
+      "key": "sculk_vein_en",
+      "text": "sculk vein",
+      "kind": "word"
+    },
+    {
+      "key": "elytra_en",
+      "text": "elytra",
+      "kind": "word"
+    },
+    {
+      "key": "totem_of_undying_en",
+      "text": "totem of undying",
+      "kind": "word"
+    },
+    {
+      "key": "end_crystal_en",
+      "text": "end crystal",
+      "kind": "word"
+    },
+    {
+      "key": "chorus_fruit_en",
+      "text": "chorus fruit",
+      "kind": "word"
+    },
+    {
+      "key": "dragon_breath_en",
+      "text": "dragon breath",
+      "kind": "word"
+    },
+    {
+      "key": "firework_rocket_en",
+      "text": "firework rocket",
+      "kind": "word"
+    },
+    {
+      "key": "recovery_compass_en",
+      "text": "recovery compass",
+      "kind": "word"
+    },
+    {
+      "key": "echo_shard_en",
+      "text": "echo shard",
+      "kind": "word"
+    },
+    {
+      "key": "disc_fragment_en",
+      "text": "disc fragment",
+      "kind": "word"
+    },
+    {
+      "key": "heart_of_the_sea_en",
+      "text": "heart of the sea",
+      "kind": "word"
+    },
+    {
+      "key": "nautilus_shell_en",
+      "text": "nautilus shell",
+      "kind": "word"
+    },
+    {
+      "key": "turtle_helmet_en",
+      "text": "turtle helmet",
+      "kind": "word"
+    },
+    {
+      "key": "mace_en",
+      "text": "mace",
+      "kind": "word"
+    },
+    {
+      "key": "wind_charge_en",
+      "text": "wind charge",
+      "kind": "word"
+    },
+    {
+      "key": "trial_key_en",
+      "text": "trial key",
+      "kind": "word"
+    },
+    {
+      "key": "ominous_trial_key_en",
+      "text": "ominous trial key",
+      "kind": "word"
+    },
+    {
+      "key": "ominous_bottle_en",
+      "text": "ominous bottle",
+      "kind": "word"
+    },
+    {
+      "key": "wolf_armor_en",
+      "text": "wolf armor",
+      "kind": "word"
+    },
+    {
+      "key": "shulker_shell_en",
+      "text": "shulker shell",
+      "kind": "word"
+    },
+    {
+      "key": "music_disc_en",
+      "text": "music disc",
+      "kind": "word"
+    },
+    {
+      "key": "globe_banner_pattern_en",
+      "text": "globe banner pattern",
+      "kind": "word"
+    },
+    {
+      "key": "creeper_banner_pattern_en",
+      "text": "creeper banner pattern",
+      "kind": "word"
+    },
+    {
+      "key": "spire_armor_trim_en",
+      "text": "spire armor trim",
+      "kind": "word"
+    },
+    {
+      "key": "eye_armor_trim_en",
+      "text": "eye armor trim",
+      "kind": "word"
+    },
+    {
+      "key": "popped_chorus_fruit_en",
+      "text": "popped chorus fruit",
+      "kind": "word"
+    },
+    {
+      "key": "enchanted_golden_apple_en",
+      "text": "enchanted golden apple",
+      "kind": "word"
+    },
+    {
+      "key": "firework_star_en",
+      "text": "firework star",
+      "kind": "word"
+    },
+    {
+      "key": "turtle_scute_en",
+      "text": "turtle scute",
+      "kind": "word"
+    },
+    {
+      "key": "breeze_rod_en",
+      "text": "breeze rod",
+      "kind": "word"
+    },
+    {
+      "key": "armadillo_scute_en",
+      "text": "armadillo scute",
+      "kind": "word"
+    },
+    {
+      "key": "glistering_melon_slice_en",
+      "text": "glistering melon slice",
+      "kind": "word"
+    },
+    {
+      "key": "phrase.kill_a_zombie_en",
+      "text": "Kill a zombie",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_skeleton_en",
+      "text": "Kill a skeleton",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_spider_en",
+      "text": "Kill a spider",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_creeper_en",
+      "text": "Kill a creeper",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_cow_en",
+      "text": "Kill a cow",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_pig_en",
+      "text": "Kill a pig",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_sheep_en",
+      "text": "Kill a sheep",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_chicken_en",
+      "text": "Kill a chicken",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_rabbit_en",
+      "text": "Kill a rabbit",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_bat_en",
+      "text": "Kill a bat",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_the_stone_en",
+      "text": "Mine the stone",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.dig_the_dirt_en",
+      "text": "Dig the dirt",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.dig_the_sand_en",
+      "text": "Dig the sand",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.dig_the_gravel_en",
+      "text": "Dig the gravel",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.chop_the_oak_log_en",
+      "text": "Chop the oak log",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_the_cobblestone_en",
+      "text": "Mine the cobblestone",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_coal_ore_en",
+      "text": "Mine coal ore",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_iron_ore_en",
+      "text": "Mine iron ore",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_copper_ore_en",
+      "text": "Mine copper ore",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.dig_the_clay_en",
+      "text": "Dig the clay",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.dig_the_grass_en",
+      "text": "Dig the grass",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.break_the_leaves_en",
+      "text": "Break the leaves",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_torch_en",
+      "text": "Place a torch",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_bed_en",
+      "text": "Place a bed",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_crafting_table_en",
+      "text": "Place a crafting table",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_furnace_en",
+      "text": "Place a furnace",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_chest_en",
+      "text": "Place a chest",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_door_en",
+      "text": "Place a door",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.build_a_fence_en",
+      "text": "Build a fence",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_ladder_en",
+      "text": "Place a ladder",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.build_with_cobblestone_en",
+      "text": "Build with cobblestone",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.build_with_oak_planks_en",
+      "text": "Build with oak planks",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.eat_an_apple_en",
+      "text": "Eat an apple",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.eat_some_bread_en",
+      "text": "Eat some bread",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.hold_raw_beef_en",
+      "text": "Hold raw beef",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.hold_raw_chicken_en",
+      "text": "Hold raw chicken",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.it_s_raining_en",
+      "text": "It's raining",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.the_rain_stopped_en",
+      "text": "The rain stopped",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.you_re_on_fire_en",
+      "text": "You're on fire!",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.night_is_coming_en",
+      "text": "Night is coming",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_drowned_en",
+      "text": "Kill a drowned",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_husk_en",
+      "text": "Kill a husk",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_stray_en",
+      "text": "Kill a stray",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_witch_en",
+      "text": "Kill a witch",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_an_enderman_en",
+      "text": "Kill an enderman",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_phantom_en",
+      "text": "Kill a phantom",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_slime_en",
+      "text": "Kill a slime",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_dolphin_en",
+      "text": "Kill a dolphin",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_zombie_villager_en",
+      "text": "Kill a zombie villager",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_bogged_en",
+      "text": "Kill a bogged",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_diamond_ore_en",
+      "text": "Mine diamond ore",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_gold_ore_en",
+      "text": "Mine gold ore",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_redstone_ore_en",
+      "text": "Mine redstone ore",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_lapis_ore_en",
+      "text": "Mine lapis ore",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_emerald_ore_en",
+      "text": "Mine emerald ore",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.break_the_ice_en",
+      "text": "Break the ice",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.break_the_melon_en",
+      "text": "Break the melon",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.chop_the_birch_log_en",
+      "text": "Chop the birch log",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.chop_the_jungle_log_en",
+      "text": "Chop the jungle log",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.chop_the_dark_oak_log_en",
+      "text": "Chop the dark oak log",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_an_anvil_en",
+      "text": "Place an anvil",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_bookshelf_en",
+      "text": "Place a bookshelf",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_campfire_en",
+      "text": "Place a campfire",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_barrel_en",
+      "text": "Place a barrel",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_smoker_en",
+      "text": "Place a smoker",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_some_tnt_en",
+      "text": "Place some TNT",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.hang_a_lantern_en",
+      "text": "Hang a lantern",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_glass_pane_en",
+      "text": "Place a glass pane",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_rail_en",
+      "text": "Place a rail",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.eat_cooked_beef_en",
+      "text": "Eat cooked beef",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.eat_cooked_chicken_en",
+      "text": "Eat cooked chicken",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.eat_a_pork_chop_en",
+      "text": "Eat a pork chop",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.eat_a_cookie_en",
+      "text": "Eat a cookie",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.eat_some_cake_en",
+      "text": "Eat some cake",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.drink_the_milk_en",
+      "text": "Drink the milk",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.eat_a_baked_potato_en",
+      "text": "Eat a baked potato",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.it_s_thundering_en",
+      "text": "It's thundering!",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.you_re_drowning_en",
+      "text": "You're drowning!",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_cave_spider_en",
+      "text": "Kill a cave spider",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_guardian_en",
+      "text": "Kill a guardian",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_pillager_en",
+      "text": "Kill a pillager",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_ravager_en",
+      "text": "Kill a ravager",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_silverfish_en",
+      "text": "Kill a silverfish",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_vex_en",
+      "text": "Kill a vex",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_vindicator_en",
+      "text": "Kill a vindicator",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_an_evoker_en",
+      "text": "Kill an evoker",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_pufferfish_en",
+      "text": "Kill a pufferfish",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_creaking_en",
+      "text": "Kill a creaking",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_the_amethyst_en",
+      "text": "Mine the amethyst",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.break_the_cobweb_en",
+      "text": "Break the cobweb",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.break_the_moss_en",
+      "text": "Break the moss",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.break_the_coral_en",
+      "text": "Break the coral",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_the_dripstone_en",
+      "text": "Mine the dripstone",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_the_bone_block_en",
+      "text": "Mine the bone block",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.break_the_sponge_en",
+      "text": "Break the sponge",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_glowstone_en",
+      "text": "Mine glowstone",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_blast_furnace_en",
+      "text": "Place a blast furnace",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_an_enchanting_table_en",
+      "text": "Place an enchanting table",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_brewing_stand_en",
+      "text": "Place a brewing stand",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_an_ender_chest_en",
+      "text": "Place an ender chest",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_hopper_en",
+      "text": "Place a hopper",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_piston_en",
+      "text": "Place a piston",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_dispenser_en",
+      "text": "Place a dispenser",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_scaffolding_en",
+      "text": "Place scaffolding",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_trapped_chest_en",
+      "text": "Place a trapped chest",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.eat_a_golden_apple_en",
+      "text": "Eat a golden apple",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.eat_a_golden_carrot_en",
+      "text": "Eat a golden carrot",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.eat_rabbit_stew_en",
+      "text": "Eat rabbit stew",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.your_health_is_low_en",
+      "text": "Your health is low!",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.you_re_fully_healed_en",
+      "text": "You're fully healed",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_blaze_en",
+      "text": "Kill a blaze",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_ghast_en",
+      "text": "Kill a ghast",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_wither_skeleton_en",
+      "text": "Kill a wither skeleton",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_magma_cube_en",
+      "text": "Kill a magma cube",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_hoglin_en",
+      "text": "Kill a hoglin",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_piglin_en",
+      "text": "Kill a piglin",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_piglin_brute_en",
+      "text": "Kill a piglin brute",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_an_elder_guardian_en",
+      "text": "Kill an elder guardian",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_zoglin_en",
+      "text": "Kill a zoglin",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_ancient_debris_en",
+      "text": "Mine ancient debris",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_the_netherrack_en",
+      "text": "Mine the netherrack",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_nether_gold_ore_en",
+      "text": "Mine nether gold ore",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_the_basalt_en",
+      "text": "Mine the basalt",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_the_blackstone_en",
+      "text": "Mine the blackstone",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_the_sculk_en",
+      "text": "Mine the sculk",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.harvest_nether_wart_en",
+      "text": "Harvest nether wart",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_obsidian_en",
+      "text": "Place obsidian",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_respawn_anchor_en",
+      "text": "Place a respawn anchor",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_soul_torch_en",
+      "text": "Place a soul torch",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.hang_a_soul_lantern_en",
+      "text": "Hang a soul lantern",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_soul_campfire_en",
+      "text": "Place a soul campfire",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_crying_obsidian_en",
+      "text": "Place crying obsidian",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.welcome_to_the_nether_en",
+      "text": "Welcome to the Nether!",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.back_to_the_overworld_en",
+      "text": "Back to the Overworld",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.defeat_the_ender_dragon_en",
+      "text": "Defeat the Ender Dragon!",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.defeat_the_wither_en",
+      "text": "Defeat the Wither!",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_shulker_en",
+      "text": "Kill a shulker",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_an_endermite_en",
+      "text": "Kill an endermite",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.defeat_the_warden_en",
+      "text": "Defeat the Warden!",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.kill_a_breeze_en",
+      "text": "Kill a breeze",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_the_end_stone_en",
+      "text": "Mine the end stone",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_the_purpur_block_en",
+      "text": "Mine the purpur block",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_the_end_bricks_en",
+      "text": "Mine the end bricks",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.break_the_chorus_plant_en",
+      "text": "Break the chorus plant",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.mine_reinforced_deepslate_en",
+      "text": "Mine reinforced deepslate",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_beacon_en",
+      "text": "Place a beacon",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_conduit_en",
+      "text": "Place a conduit",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_shulker_box_en",
+      "text": "Place a shulker box",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_a_lodestone_en",
+      "text": "Place a lodestone",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.place_an_end_rod_en",
+      "text": "Place an end rod",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.eat_chorus_fruit_en",
+      "text": "Eat chorus fruit",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.welcome_to_the_end_en",
+      "text": "Welcome to the End!",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.you_re_flying_en",
+      "text": "You're flying!",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.never_give_up_en",
+      "text": "Never give up!",
+      "kind": "phrase"
+    },
+    {
+      "key": "phrase.try_again_en",
+      "text": "Try again!",
+      "kind": "phrase"
+    },
+    {
+      "key": "sentence.join_welcome.0_en",
+      "text": "Welcome to Minecraft! Let's learn English together.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.join_welcome.1_en",
+      "text": "Okay! Let's start.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.sleep_bed.0_en",
+      "text": "Good night! Sweet dreams.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.sleep_bed.1_en",
+      "text": "Sleeping in a bed sets your respawn point.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.feed_chicken.0_en",
+      "text": "Here you are, little chicken.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.pet_cat.0_en",
+      "text": "Hello, kitty! You are so cute.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_apple.0_en",
+      "text": "An apple! I'm hungry.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_apple.1_en",
+      "text": "Eat it to restore your health.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_bread.0_en",
+      "text": "Bread! It smells good.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_egg.0_en",
+      "text": "An egg! Maybe a chicken will hatch.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_wool.0_en",
+      "text": "Soft wool! We can make a bed.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_milk.0_en",
+      "text": "Fresh milk! It can clear bad effects.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_torch.0_en",
+      "text": "A torch! Now we can see in the dark.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_torch.1_en",
+      "text": "Be careful. Monsters are afraid of light.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_boat.0_en",
+      "text": "A boat! Let's sail on the river.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_bone.0_en",
+      "text": "A bone! Wolves love bones.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.death_fall.0_en",
+      "text": "That was a long fall. Watch your step.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.death_lava.0_en",
+      "text": "Lava is dangerous! Stay away from it.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.death_drown.0_en",
+      "text": "You ran out of air. Take a deep breath.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.death_mob.0_en",
+      "text": "A monster got you. Let's fight back next time.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.death_freezing.0_en",
+      "text": "You froze! Let's go somewhere warm.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.death_explosion.0_en",
+      "text": "An explosion! Be careful with TNT.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.death_projectile.0_en",
+      "text": "Arrows can hurt. Keep moving!",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.death_generic.0_en",
+      "text": "Oh no! You died. Don't worry. Try again!",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.death_generic.1_en",
+      "text": "Every mistake helps you learn.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.respawn_back.0_en",
+      "text": "You're back! Let's continue our adventure.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.low_health_critical.0_en",
+      "text": "You're almost out of health! Run away!",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.low_health.0_en",
+      "text": "Your health is low. Eat something!",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.hungry.0_en",
+      "text": "You're hungry. Let's find some food.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.tool_break.0_en",
+      "text": "Your tool broke. Let's make a new one.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.night_fall.0_en",
+      "text": "It's getting dark. Let's go home.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.midnight_monsters.0_en",
+      "text": "It's midnight. Monsters are nearby.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.sunrise.0_en",
+      "text": "Good morning! A new day begins.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.rain_start.0_en",
+      "text": "It's raining. Let's find shelter.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.thunder_start.0_en",
+      "text": "Thunder! Let's stay inside.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.rain_stop.0_en",
+      "text": "The rain stopped. Let's go outside.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.on_fire.0_en",
+      "text": "You're on fire! Jump into water!",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_crafting_table.0_en",
+      "text": "A crafting table! Now we can make tools.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_furnace.0_en",
+      "text": "A furnace! We can smelt ore now.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_chest.0_en",
+      "text": "A chest! Let's store our things.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.place_torch.0_en",
+      "text": "A torch! Now it's brighter here.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.feed_pig.0_en",
+      "text": "Pigs love carrots. Here you go!",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.feed_pig.1_en",
+      "text": "Carrots help pigs grow.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.ride_horse.0_en",
+      "text": "Let's go for a ride!",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.ride_horse.1_en",
+      "text": "Hold the saddle to ride a horse.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.place_sapling.0_en",
+      "text": "Plant the sapling. It will grow into a tree.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.place_ladder.0_en",
+      "text": "A ladder helps me climb.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.ring_bell.0_en",
+      "text": "Ring the bell! The villagers can hear it.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.use_composter.0_en",
+      "text": "Put plants in the composter to make bone meal.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.place_campfire.0_en",
+      "text": "A campfire keeps us warm.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.place_lantern.0_en",
+      "text": "A lantern lights up the dark.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.harvest_carrot.0_en",
+      "text": "A fresh carrot! Crunchy and sweet.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.harvest_potato.0_en",
+      "text": "Potatoes! We can bake them later.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.villager_hello.0_en",
+      "text": "Hello, villager! Nice to meet you.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.trade_greeting.0_en",
+      "text": "Hello! What would you like to buy?",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.trade_greeting.1_en",
+      "text": "I'd like some bread, please.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.trade_emerald.0_en",
+      "text": "Three emeralds for one bread. Is that okay?",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.trade_emerald.1_en",
+      "text": "Yes, please. Here you are.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.trade_emerald.2_en",
+      "text": "Thank you! Come again.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.trade_sell.0_en",
+      "text": "I have some wheat to sell.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.trade_sell.1_en",
+      "text": "I can give you three emeralds.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_emerald.0_en",
+      "text": "An emerald! Let's trade with the villagers.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_iron.0_en",
+      "text": "Iron! We can make tools and armor.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_wheat.0_en",
+      "text": "Wheat! We can make bread.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.tame_wolf.0_en",
+      "text": "Good boy! You are my friend now.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.tame_wolf.1_en",
+      "text": "A wolf will follow you and help you fight.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.catch_fish.0_en",
+      "text": "I caught a fish!",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.catch_fish.1_en",
+      "text": "Great! Let's cook it for dinner.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_coal.0_en",
+      "text": "Coal! We can make torches.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_gold.0_en",
+      "text": "Gold! It shines so bright.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_pumpkin.0_en",
+      "text": "A pumpkin! Let's make a jack-o'-lantern.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_iron_pickaxe.0_en",
+      "text": "An iron pickaxe! It's stronger than stone.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_shield.0_en",
+      "text": "A shield! It can block attacks.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_bow.0_en",
+      "text": "A bow! Let's practice shooting.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_fishing_rod.0_en",
+      "text": "A fishing rod! Let's catch some fish.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.meet_wandering_trader.0_en",
+      "text": "A wandering trader! What do you have today?",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.meet_wandering_trader.1_en",
+      "text": "Wandering traders bring rare items from far away.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.tame_parrot.0_en",
+      "text": "The parrot likes the seeds. Come with me!",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.tame_parrot.1_en",
+      "text": "Parrots can sit on your shoulder.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.feed_wolf.0_en",
+      "text": "Good dog! Have some meat.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.feed_wolf.1_en",
+      "text": "A well-fed wolf is a strong friend.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.use_compass.0_en",
+      "text": "The compass points to my spawn point.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.use_compass.1_en",
+      "text": "Follow it to find your way home.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.use_clock.0_en",
+      "text": "The clock shows the time of day.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.use_spyglass.0_en",
+      "text": "I can see far away with this spyglass.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.place_birch_planks.0_en",
+      "text": "Birch planks are light and bright.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.place_spruce_planks.0_en",
+      "text": "Spruce wood is dark and strong.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.use_bee_nest.0_en",
+      "text": "Bees store honey in this nest.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.use_bee_nest.1_en",
+      "text": "Be careful, angry bees can sting.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.harvest_beetroot_seeds.0_en",
+      "text": "Beetroot seeds! Let's plant them.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.use_sugar.0_en",
+      "text": "Sugar makes a cake sweet.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.use_sugar.1_en",
+      "text": "A cake needs sugar, eggs, and milk.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.wear_leather_boots.0_en",
+      "text": "Leather boots keep my feet warm.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.write_a_book.0_en",
+      "text": "I can write my own story.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.write_a_book.1_en",
+      "text": "A book and quill help you write.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_diamond.0_en",
+      "text": "Wow! Is that a diamond?",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_diamond.1_en",
+      "text": "Yes! Great job. Diamonds are very rare.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_redstone.0_en",
+      "text": "Redstone! Let's build something fun.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_lapis.0_en",
+      "text": "Lapis lazuli! A beautiful blue stone.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_lapis.1_en",
+      "text": "We can use it to enchant things.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_obsidian.0_en",
+      "text": "Obsidian! We need a diamond pickaxe for this.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.explore_cave.0_en",
+      "text": "Deepslate! We are deep underground.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.explore_cave.1_en",
+      "text": "Be careful. Monsters may be nearby.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_amethyst.0_en",
+      "text": "Amethyst! It makes a beautiful sound.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_copper.0_en",
+      "text": "Copper! We can make a lightning rod.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_mushroom.0_en",
+      "text": "A mushroom! Let's make mushroom stew.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_snowball.0_en",
+      "text": "A snowball! Let's have a snowball fight.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_flint.0_en",
+      "text": "Flint! We can make a flint and steel.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_bucket.0_en",
+      "text": "A bucket! We can carry water.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_map.0_en",
+      "text": "A map! Let's explore the world.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_diamond_sword.0_en",
+      "text": "A diamond sword! You are ready for battle.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.use_enchanting_table.0_en",
+      "text": "Enchanting! Your gear can become stronger.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.use_anvil.0_en",
+      "text": "An anvil! We can repair and rename items.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.use_grindstone.0_en",
+      "text": "A grindstone! We can repair your tools.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.place_redstone_torch.0_en",
+      "text": "A redstone torch powers the circuit.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.place_oak_stairs.0_en",
+      "text": "Stairs help me climb up.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.place_stone_bricks.0_en",
+      "text": "Stone bricks make a strong wall.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.use_honey.0_en",
+      "text": "Sweet honey! It fills my hunger.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.use_honey.1_en",
+      "text": "Honey also removes poison.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.mine_deepslate_diamond.0_en",
+      "text": "A diamond deep in the deepslate!",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.mine_deepslate_diamond.1_en",
+      "text": "Diamonds are very hard and very rare.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.mine_deepslate_gold.0_en",
+      "text": "Gold ore in the deepslate.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.mine_raw_iron_block.0_en",
+      "text": "A block of raw iron!",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.mine_raw_iron_block.1_en",
+      "text": "Smelt it to get iron ingots.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.pickup_glow_frame.0_en",
+      "text": "This frame glows in the dark.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_blaze_rod.0_en",
+      "text": "A blaze rod! We can brew potions.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_potion.0_en",
+      "text": "A potion! What does it do?",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_potion.1_en",
+      "text": "Drink it carefully. It may help you.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_netherite.0_en",
+      "text": "Ancient debris! We can make netherite.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_strider.0_en",
+      "text": "A strider! Let's ride across the lava.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_strider.1_en",
+      "text": "Hold on tight!",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_piglin.0_en",
+      "text": "A piglin! Don't look them in the eyes.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_wither.0_en",
+      "text": "You defeated the Wither! Amazing!",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_golden_apple.0_en",
+      "text": "A golden apple! It can heal you.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_ender_pearl.0_en",
+      "text": "An ender pearl! Throw it to teleport.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_crossbow.0_en",
+      "text": "A crossbow! It shoots arrows fast.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_ancient_debris.0_en",
+      "text": "Ancient debris! Mine it with a diamond pickaxe.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_blaze_powder.0_en",
+      "text": "Blaze powder! We need it for potions.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_magma_cream.0_en",
+      "text": "Magma cream! It can help us swim in lava.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.use_brewing_stand.0_en",
+      "text": "A brewing stand! Let's make a potion.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.use_smithing_table.0_en",
+      "text": "A smithing table! Let's upgrade your gear.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.harvest_wheat.0_en",
+      "text": "You harvested wheat! Let's make bread.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.plant_seeds.0_en",
+      "text": "You planted seeds! Wait for them to grow.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.place_nether_brick_fence.0_en",
+      "text": "A fence made of nether brick.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.place_ochre_froglight.0_en",
+      "text": "A froglight! It glows warm and yellow.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.place_verdant_froglight.0_en",
+      "text": "Green froglight glows like a forest.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_elytra.0_en",
+      "text": "An elytra! Let's fly!",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_elytra.1_en",
+      "text": "Jump and press the button to glide.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_dragon.0_en",
+      "text": "We did it! The dragon is gone!",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_dragon.1_en",
+      "text": "Congratulations! You saved the world.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_dragon.2_en",
+      "text": "Thank you for playing with me.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_shulker_shell.0_en",
+      "text": "A shulker shell! We can make a shulker box.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_chorus_fruit.0_en",
+      "text": "Chorus fruit! It can teleport you.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_beacon.0_en",
+      "text": "A beacon! It shines into the sky.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_conduit.0_en",
+      "text": "The conduit protects us underwater.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_totem.0_en",
+      "text": "A totem of undying! It can save your life.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_nether_star.0_en",
+      "text": "A nether star! We can make a beacon.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_dragon_egg.0_en",
+      "text": "The dragon egg! What a treasure!",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_echo_shard.0_en",
+      "text": "An echo shard! It can help us find the ancient city.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_enchanted_golden_apple.0_en",
+      "text": "An enchanted golden apple! It is very rare.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.first_heart_of_the_sea.0_en",
+      "text": "The heart of the sea! We can make a conduit.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.use_loom.0_en",
+      "text": "A loom! Let's make a banner.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.use_cartography_table.0_en",
+      "text": "A cartography table! Let's make a map.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.shear_sheep.0_en",
+      "text": "You got wool! Let's make a bed.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.place_bed.0_en",
+      "text": "A bed! Now we have a place to sleep.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.place_pearlescent_froglight.0_en",
+      "text": "Pearlescent froglight shines soft and pink.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.place_purpur_stairs.0_en",
+      "text": "Purpur stairs lead up to the end.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.pickup_firework_star.0_en",
+      "text": "A firework star!",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.pickup_firework_star.1_en",
+      "text": "Add it to a rocket to make colors.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.pickup_turtle_scute.0_en",
+      "text": "A turtle scute! I can make a helmet.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.pickup_breeze_rod.0_en",
+      "text": "A breeze rod hums with wind.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sentence.pickup_armadillo_scute.0_en",
+      "text": "Armadillo scute is tough and light.",
+      "kind": "sentence"
+    },
+    {
+      "key": "sat_en",
+      "text": "sat",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "sit_en",
+      "text": "sit",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "tap_en",
+      "text": "tap",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "pin_en",
+      "text": "pin",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "nap_en",
+      "text": "nap",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "tin_en",
+      "text": "tin",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "pan_en",
+      "text": "pan",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "sip_en",
+      "text": "sip",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "tip_en",
+      "text": "tip",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "tan_en",
+      "text": "tan",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "hen_en",
+      "text": "hen",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "red_en",
+      "text": "red",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "kid_en",
+      "text": "kid",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "man_en",
+      "text": "man",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "cap_en",
+      "text": "cap",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "net_en",
+      "text": "net",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "hit_en",
+      "text": "hit",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "rat_en",
+      "text": "rat",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "dad_en",
+      "text": "dad",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "ham_en",
+      "text": "ham",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "dog_en",
+      "text": "dog",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "log_en",
+      "text": "log",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "sun_en",
+      "text": "sun",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "bug_en",
+      "text": "bug",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "gum_en",
+      "text": "gum",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "bus_en",
+      "text": "bus",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "lip_en",
+      "text": "lip",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "fan_en",
+      "text": "fan",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "big_en",
+      "text": "big",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "hot_en",
+      "text": "hot",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "not_en",
+      "text": "not",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "rain_en",
+      "text": "rain",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "jam_en",
+      "text": "jam",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "tie_en",
+      "text": "tie",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "see_en",
+      "text": "see",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "fork_en",
+      "text": "fork",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "mail_en",
+      "text": "mail",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "sail_en",
+      "text": "sail",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "road_en",
+      "text": "road",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "pie_en",
+      "text": "pie",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "tree_en",
+      "text": "tree",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "corn_en",
+      "text": "corn",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "zip_en",
+      "text": "zip",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "web_en",
+      "text": "web",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "ring_en",
+      "text": "ring",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "van_en",
+      "text": "van",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "moon_en",
+      "text": "moon",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "zoo_en",
+      "text": "zoo",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "win_en",
+      "text": "win",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "sing_en",
+      "text": "sing",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "vet_en",
+      "text": "vet",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "food_en",
+      "text": "food",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "good_en",
+      "text": "good",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "look_en",
+      "text": "look",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "wood_en",
+      "text": "wood",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "yes_en",
+      "text": "yes",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "box_en",
+      "text": "box",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "chair_en",
+      "text": "chair",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "ship_en",
+      "text": "ship",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "thin_en",
+      "text": "thin",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "this_en",
+      "text": "this",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "yell_en",
+      "text": "yell",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "six_en",
+      "text": "six",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "chip_en",
+      "text": "chip",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "shop_en",
+      "text": "shop",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "thick_en",
+      "text": "thick",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "that_en",
+      "text": "that",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "bath_en",
+      "text": "bath",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "with_en",
+      "text": "with",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "queen_en",
+      "text": "queen",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "cloud_en",
+      "text": "cloud",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "coin_en",
+      "text": "coin",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "blue_en",
+      "text": "blue",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "her_en",
+      "text": "her",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "car_en",
+      "text": "car",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "quick_en",
+      "text": "quick",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "out_en",
+      "text": "out",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "oil_en",
+      "text": "oil",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "glue_en",
+      "text": "glue",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "star_en",
+      "text": "star",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "round_en",
+      "text": "round",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "boil_en",
+      "text": "boil",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "true_en",
+      "text": "true",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "hat_en",
+      "text": "hat",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "mat_en",
+      "text": "mat",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "lap_en",
+      "text": "lap",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "can_en",
+      "text": "can",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "bad_en",
+      "text": "bad",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "sad_en",
+      "text": "sad",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "mad_en",
+      "text": "mad",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "pad_en",
+      "text": "pad",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "bet_en",
+      "text": "bet",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "get_en",
+      "text": "get",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "jet_en",
+      "text": "jet",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "pet_en",
+      "text": "pet",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "pen_en",
+      "text": "pen",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "ten_en",
+      "text": "ten",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "den_en",
+      "text": "den",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "men_en",
+      "text": "men",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "led_en",
+      "text": "led",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "fed_en",
+      "text": "fed",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "wed_en",
+      "text": "wed",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "beg_en",
+      "text": "beg",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "leg_en",
+      "text": "leg",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "peg_en",
+      "text": "peg",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "keg_en",
+      "text": "keg",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "bit_en",
+      "text": "bit",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "fit_en",
+      "text": "fit",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "kit_en",
+      "text": "kit",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "bin_en",
+      "text": "bin",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "fin_en",
+      "text": "fin",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "dip_en",
+      "text": "dip",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "hip_en",
+      "text": "hip",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "rip_en",
+      "text": "rip",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "dig_en",
+      "text": "dig",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "fig_en",
+      "text": "fig",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "wig_en",
+      "text": "wig",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "cot_en",
+      "text": "cot",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "dot_en",
+      "text": "dot",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "lot_en",
+      "text": "lot",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "pot_en",
+      "text": "pot",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "hop_en",
+      "text": "hop",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "mop_en",
+      "text": "mop",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "pop_en",
+      "text": "pop",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "top_en",
+      "text": "top",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "cop_en",
+      "text": "cop",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "fog_en",
+      "text": "fog",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "jog_en",
+      "text": "jog",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "bog_en",
+      "text": "bog",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "cob_en",
+      "text": "cob",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "job_en",
+      "text": "job",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "rob_en",
+      "text": "rob",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "sob_en",
+      "text": "sob",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "bob_en",
+      "text": "bob",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "but_en",
+      "text": "but",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "cut_en",
+      "text": "cut",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "hut_en",
+      "text": "hut",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "nut_en",
+      "text": "nut",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "rut_en",
+      "text": "rut",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "fun_en",
+      "text": "fun",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "run_en",
+      "text": "run",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "bun_en",
+      "text": "bun",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "gun_en",
+      "text": "gun",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "cub_en",
+      "text": "cub",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "rub_en",
+      "text": "rub",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "tub_en",
+      "text": "tub",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "sub_en",
+      "text": "sub",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "hub_en",
+      "text": "hub",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "dug_en",
+      "text": "dug",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "hug_en",
+      "text": "hug",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "mug_en",
+      "text": "mug",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "rug_en",
+      "text": "rug",
+      "kind": "phonicsWord"
+    },
+    {
+      "key": "tutorial.what_cn",
+      "text": "自然拼读，就是看到字母，就知道它怎么读。不用背整个单词，只要学会字母的声音。",
+      "kind": "narration"
+    },
+    {
+      "key": "tutorial.phoneme_cn",
+      "text": "英语有四十二个最小的声音，叫音素。字母只是把声音写下来的样子。听一听下面三个音素。",
+      "kind": "narration"
+    },
+    {
+      "key": "tutorial.letters_cn",
+      "text": "同一个字母组合，可能有不同读法。两个 o 在 moon 里读长音，在 book 里读短音。",
+      "kind": "narration"
+    },
+    {
+      "key": "tutorial.blend_cn",
+      "text": "把几个音连起来，就是一个词。先听分开的音，再听整个词。",
+      "kind": "narration"
+    },
+    {
+      "key": "tutorial.how_cn",
+      "text": "我们分三步学。第一步学，听每个音。第二步练，每课做五道题。第三步复习，答错的词会再出现。",
+      "kind": "narration"
+    },
+    {
+      "key": "tutorial.try_cn",
+      "text": "现在试一试。听声音，选出正确的字母。答对三题，就可以开始学习。",
+      "kind": "narration"
+    },
+    {
+      "key": "tutorial.done_cn",
+      "text": "你已经知道自然拼读是什么了。现在从第一课开始吧。",
+      "kind": "narration"
+    },
+    {
+      "key": "tutorial.parent_method_cn",
+      "text": "每次五到十分钟，不要一次学太久。先听一遍，再让孩子跟着读一遍。不要急着纠正发音，先让孩子敢说。孩子读对了，具体表扬他哪里读对了。",
+      "kind": "narration"
+    },
+    {
+      "key": "tutorial.parent_review_cn",
+      "text": "答错的词会自动进入复习。复习在万能卡的开始复习里。忘记是正常的，重复出现就会记住。每天复习一次，比周末补一次更有效。",
+      "kind": "narration"
+    }
+  ],
+  "phonemes": [
+    {
+      "key": "ph_s",
+      "id": "s",
+      "ipa": "/s/",
+      "grapheme": "s",
+      "class": "fricative",
+      "gates": {
+        "min": 120,
+        "max": 900
+      },
+      "carrier": {
+        "text": "hiss",
+        "mode": "final",
+        "span": [
+          2,
+          3
+        ],
+        "alt": {
+          "text": "bus",
+          "mode": "final",
+          "span": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_a",
+      "id": "a",
+      "ipa": "/æ/",
+      "grapheme": "a",
+      "class": "vowel",
+      "gates": {
+        "min": 200,
+        "max": 900
+      },
+      "carrier": {
+        "text": "cat",
+        "mode": "medial",
+        "span": [
+          1,
+          1
+        ],
+        "alt": {
+          "text": "hat",
+          "mode": "medial",
+          "span": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_t",
+      "id": "t",
+      "ipa": "/t/",
+      "grapheme": "t",
+      "class": "stop",
+      "gates": {
+        "min": 120,
+        "max": 500
+      },
+      "carrier": {
+        "text": "tuh",
+        "mode": "stop",
+        "span": [
+          0,
+          0
+        ],
+        "alt": {
+          "text": "tap",
+          "mode": "initial",
+          "span": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_i",
+      "id": "i",
+      "ipa": "/ɪ/",
+      "grapheme": "i",
+      "class": "vowel",
+      "gates": {
+        "min": 200,
+        "max": 900
+      },
+      "carrier": {
+        "text": "sit",
+        "mode": "medial",
+        "span": [
+          1,
+          1
+        ],
+        "alt": {
+          "text": "tip",
+          "mode": "medial",
+          "span": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_p",
+      "id": "p",
+      "ipa": "/p/",
+      "grapheme": "p",
+      "class": "stop",
+      "gates": {
+        "min": 120,
+        "max": 500
+      },
+      "carrier": {
+        "text": "puh",
+        "mode": "stop",
+        "span": [
+          0,
+          0
+        ],
+        "alt": {
+          "text": "pan",
+          "mode": "initial",
+          "span": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_n",
+      "id": "n",
+      "ipa": "/n/",
+      "grapheme": "n",
+      "class": "nasal",
+      "gates": {
+        "min": 120,
+        "max": 900
+      },
+      "carrier": {
+        "text": "sun",
+        "mode": "final",
+        "span": [
+          2,
+          2
+        ],
+        "alt": {
+          "text": "ten",
+          "mode": "final",
+          "span": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_k",
+      "id": "k",
+      "ipa": "/k/",
+      "grapheme": "c k",
+      "class": "stop",
+      "gates": {
+        "min": 120,
+        "max": 500
+      },
+      "carrier": {
+        "text": "kuh",
+        "mode": "stop",
+        "span": [
+          0,
+          0
+        ],
+        "alt": {
+          "text": "cup",
+          "mode": "initial",
+          "span": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_e",
+      "id": "e",
+      "ipa": "/ɛ/",
+      "grapheme": "e",
+      "class": "vowel",
+      "gates": {
+        "min": 200,
+        "max": 900
+      },
+      "carrier": {
+        "text": "set",
+        "mode": "medial",
+        "span": [
+          1,
+          1
+        ],
+        "alt": {
+          "text": "net",
+          "mode": "medial",
+          "span": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_h",
+      "id": "h",
+      "ipa": "/h/",
+      "grapheme": "h",
+      "class": "fricative",
+      "gates": {
+        "min": 120,
+        "max": 900
+      },
+      "carrier": {
+        "text": "huh",
+        "mode": "whole",
+        "span": [
+          0,
+          2
+        ],
+        "gateClass": "vowel",
+        "alt": {
+          "text": "hat",
+          "mode": "initial",
+          "span": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_r",
+      "id": "r",
+      "ipa": "/ɹ/",
+      "grapheme": "r",
+      "class": "liquid",
+      "gates": {
+        "min": 100,
+        "max": 700
+      },
+      "carrier": {
+        "text": "red",
+        "mode": "initial",
+        "span": [
+          0,
+          0
+        ],
+        "onsetDropDb": 12,
+        "alt": {
+          "text": "run",
+          "mode": "initial",
+          "span": [
+            0,
+            0
+          ],
+          "onsetDropDb": 12
+        }
+      }
+    },
+    {
+      "key": "ph_m",
+      "id": "m",
+      "ipa": "/m/",
+      "grapheme": "m",
+      "class": "nasal",
+      "gates": {
+        "min": 120,
+        "max": 900
+      },
+      "carrier": {
+        "text": "hum",
+        "mode": "final",
+        "span": [
+          2,
+          2
+        ],
+        "alt": {
+          "text": "ram",
+          "mode": "final",
+          "span": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_d",
+      "id": "d",
+      "ipa": "/d/",
+      "grapheme": "d",
+      "class": "stop",
+      "gates": {
+        "min": 120,
+        "max": 500
+      },
+      "carrier": {
+        "text": "duh",
+        "mode": "stop",
+        "span": [
+          0,
+          0
+        ],
+        "alt": {
+          "text": "den",
+          "mode": "initial",
+          "span": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_g",
+      "id": "g",
+      "ipa": "/ɡ/",
+      "grapheme": "g",
+      "class": "stop",
+      "gates": {
+        "min": 120,
+        "max": 500
+      },
+      "carrier": {
+        "text": "guh",
+        "mode": "stop",
+        "span": [
+          0,
+          0
+        ],
+        "alt": {
+          "text": "gap",
+          "mode": "initial",
+          "span": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_o",
+      "id": "o",
+      "ipa": "/ɑ/",
+      "grapheme": "o",
+      "class": "vowel",
+      "gates": {
+        "min": 200,
+        "max": 900
+      },
+      "carrier": {
+        "text": "hot",
+        "mode": "medial",
+        "span": [
+          1,
+          1
+        ],
+        "alt": {
+          "text": "pot",
+          "mode": "medial",
+          "span": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_u",
+      "id": "u",
+      "ipa": "/ʌ/",
+      "grapheme": "u",
+      "class": "vowel",
+      "gates": {
+        "min": 200,
+        "max": 900
+      },
+      "carrier": {
+        "text": "cup",
+        "mode": "medial",
+        "span": [
+          1,
+          1
+        ],
+        "alt": {
+          "text": "cut",
+          "mode": "medial",
+          "span": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_l",
+      "id": "l",
+      "ipa": "/l/",
+      "grapheme": "l",
+      "class": "liquid",
+      "gates": {
+        "min": 100,
+        "max": 700
+      },
+      "carrier": {
+        "text": "ball",
+        "mode": "final",
+        "span": [
+          2,
+          3
+        ],
+        "alt": {
+          "text": "bell",
+          "mode": "final",
+          "span": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_f",
+      "id": "f",
+      "ipa": "/f/",
+      "grapheme": "f",
+      "class": "fricative",
+      "gates": {
+        "min": 120,
+        "max": 900
+      },
+      "carrier": {
+        "text": "off",
+        "mode": "final",
+        "span": [
+          1,
+          2
+        ],
+        "alt": {
+          "text": "if",
+          "mode": "final",
+          "span": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_b",
+      "id": "b",
+      "ipa": "/b/",
+      "grapheme": "b",
+      "class": "stop",
+      "gates": {
+        "min": 120,
+        "max": 500
+      },
+      "carrier": {
+        "text": "buh",
+        "mode": "stop",
+        "span": [
+          0,
+          0
+        ],
+        "alt": {
+          "text": "bat",
+          "mode": "initial",
+          "span": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_ai",
+      "id": "ai",
+      "ipa": "/eɪ/",
+      "grapheme": "ai",
+      "class": "vowel",
+      "gates": {
+        "min": 200,
+        "max": 900
+      },
+      "carrier": {
+        "text": "cake",
+        "mode": "medial",
+        "span": [
+          1,
+          1
+        ],
+        "alt": {
+          "text": "say",
+          "mode": "vowel",
+          "span": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_j",
+      "id": "j",
+      "ipa": "/dʒ/",
+      "grapheme": "j",
+      "class": "stop",
+      "gates": {
+        "min": 120,
+        "max": 500
+      },
+      "carrier": {
+        "text": "juh",
+        "mode": "stop",
+        "span": [
+          0,
+          0
+        ],
+        "alt": {
+          "text": "jam",
+          "mode": "initial",
+          "span": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_oa",
+      "id": "oa",
+      "ipa": "/oʊ/",
+      "grapheme": "oa",
+      "class": "vowel",
+      "gates": {
+        "min": 200,
+        "max": 900
+      },
+      "carrier": {
+        "text": "coat",
+        "mode": "medial",
+        "span": [
+          1,
+          2
+        ],
+        "alt": {
+          "text": "go",
+          "mode": "vowel",
+          "span": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_ie",
+      "id": "ie",
+      "ipa": "/aɪ/",
+      "grapheme": "ie",
+      "class": "vowel",
+      "gates": {
+        "min": 200,
+        "max": 900
+      },
+      "carrier": {
+        "text": "tie",
+        "mode": "vowel",
+        "span": [
+          1,
+          2
+        ],
+        "alt": {
+          "text": "pie",
+          "mode": "vowel",
+          "span": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_ee",
+      "id": "ee",
+      "ipa": "/iː/",
+      "grapheme": "ee",
+      "class": "vowel",
+      "gates": {
+        "min": 200,
+        "max": 900
+      },
+      "carrier": {
+        "text": "see",
+        "mode": "vowel",
+        "span": [
+          1,
+          2
+        ],
+        "alt": {
+          "text": "key",
+          "mode": "vowel",
+          "span": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_or",
+      "id": "or",
+      "ipa": "/ɔːr/",
+      "grapheme": "or",
+      "class": "vowel",
+      "gates": {
+        "min": 200,
+        "max": 900
+      },
+      "carrier": {
+        "text": "four",
+        "mode": "vowel",
+        "span": [
+          1,
+          3
+        ],
+        "alt": {
+          "text": "fork",
+          "mode": "medial",
+          "span": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_z",
+      "id": "z",
+      "ipa": "/z/",
+      "grapheme": "z",
+      "class": "fricative",
+      "gates": {
+        "min": 120,
+        "max": 900
+      },
+      "carrier": {
+        "text": "buzz",
+        "mode": "final",
+        "span": [
+          2,
+          3
+        ],
+        "alt": {
+          "text": "is",
+          "mode": "final",
+          "span": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_w",
+      "id": "w",
+      "ipa": "/w/",
+      "grapheme": "w",
+      "class": "glide",
+      "gates": {
+        "min": 100,
+        "max": 600
+      },
+      "carrier": {
+        "text": "wet",
+        "mode": "initial",
+        "span": [
+          0,
+          0
+        ],
+        "onsetDropDb": 12,
+        "alt": {
+          "text": "win",
+          "mode": "initial",
+          "span": [
+            0,
+            0
+          ],
+          "onsetDropDb": 12
+        }
+      }
+    },
+    {
+      "key": "ph_ng",
+      "id": "ng",
+      "ipa": "/ŋ/",
+      "grapheme": "ng",
+      "class": "nasal",
+      "gates": {
+        "min": 120,
+        "max": 900
+      },
+      "carrier": {
+        "text": "sing",
+        "mode": "final",
+        "span": [
+          2,
+          3
+        ],
+        "alt": {
+          "text": "long",
+          "mode": "final",
+          "span": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_v",
+      "id": "v",
+      "ipa": "/v/",
+      "grapheme": "v",
+      "class": "fricative",
+      "gates": {
+        "min": 120,
+        "max": 900
+      },
+      "carrier": {
+        "text": "have",
+        "mode": "final",
+        "span": [
+          2,
+          3
+        ],
+        "alt": {
+          "text": "give",
+          "mode": "final",
+          "span": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_oo_short",
+      "id": "oo_short",
+      "ipa": "/ʊ/",
+      "grapheme": "oo",
+      "class": "vowel",
+      "gates": {
+        "min": 200,
+        "max": 900
+      },
+      "carrier": {
+        "text": "put",
+        "mode": "medial",
+        "span": [
+          1,
+          1
+        ],
+        "alt": {
+          "text": "took",
+          "mode": "medial",
+          "span": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_oo_long",
+      "id": "oo_long",
+      "ipa": "/uː/",
+      "grapheme": "oo",
+      "class": "vowel",
+      "gates": {
+        "min": 200,
+        "max": 900
+      },
+      "carrier": {
+        "text": "two",
+        "mode": "vowel",
+        "span": [
+          2,
+          2
+        ],
+        "alt": {
+          "text": "zoo",
+          "mode": "vowel",
+          "span": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_y",
+      "id": "y",
+      "ipa": "/j/",
+      "grapheme": "y",
+      "class": "glide",
+      "gates": {
+        "min": 100,
+        "max": 600
+      },
+      "carrier": {
+        "text": "yes",
+        "mode": "initial",
+        "span": [
+          0,
+          0
+        ],
+        "onsetDropDb": 12,
+        "alt": {
+          "text": "yam",
+          "mode": "initial",
+          "span": [
+            0,
+            0
+          ],
+          "onsetDropDb": 12
+        }
+      }
+    },
+    {
+      "key": "ph_x",
+      "id": "x",
+      "ipa": "/ks/",
+      "grapheme": "x",
+      "class": "stop",
+      "gates": {
+        "min": 120,
+        "max": 500
+      },
+      "carrier": {
+        "text": "box",
+        "mode": "final",
+        "span": [
+          2,
+          2
+        ],
+        "alt": {
+          "text": "six",
+          "mode": "final",
+          "span": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_ch",
+      "id": "ch",
+      "ipa": "/tʃ/",
+      "grapheme": "ch",
+      "class": "stop",
+      "gates": {
+        "min": 120,
+        "max": 500
+      },
+      "carrier": {
+        "text": "chuh",
+        "mode": "stop",
+        "span": [
+          0,
+          1
+        ],
+        "alt": {
+          "text": "chin",
+          "mode": "initial",
+          "span": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_sh",
+      "id": "sh",
+      "ipa": "/ʃ/",
+      "grapheme": "sh",
+      "class": "fricative",
+      "gates": {
+        "min": 120,
+        "max": 900
+      },
+      "carrier": {
+        "text": "wash",
+        "mode": "final",
+        "span": [
+          2,
+          3
+        ],
+        "alt": {
+          "text": "fish",
+          "mode": "final",
+          "span": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_th_voiced",
+      "id": "th_voiced",
+      "ipa": "/ð/",
+      "grapheme": "th",
+      "class": "fricative",
+      "gates": {
+        "min": 120,
+        "max": 900
+      },
+      "carrier": {
+        "text": "breathe",
+        "mode": "final",
+        "span": [
+          4,
+          5
+        ],
+        "alt": {
+          "text": "smooth",
+          "mode": "final",
+          "span": [
+            4,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_th_unvoiced",
+      "id": "th_unvoiced",
+      "ipa": "/θ/",
+      "grapheme": "th",
+      "class": "fricative",
+      "gates": {
+        "min": 120,
+        "max": 900
+      },
+      "carrier": {
+        "text": "math",
+        "mode": "final",
+        "span": [
+          2,
+          3
+        ],
+        "alt": {
+          "text": "bath",
+          "mode": "final",
+          "span": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_qu",
+      "id": "qu",
+      "ipa": "/kw/",
+      "grapheme": "qu",
+      "class": "stop",
+      "gates": {
+        "min": 120,
+        "max": 500
+      },
+      "carrier": {
+        "text": "quit",
+        "mode": "initial",
+        "span": [
+          0,
+          1
+        ],
+        "onsetDropDb": 12,
+        "alt": {
+          "text": "quick",
+          "mode": "initial",
+          "span": [
+            0,
+            1
+          ],
+          "onsetDropDb": 12
+        }
+      }
+    },
+    {
+      "key": "ph_ou",
+      "id": "ou",
+      "ipa": "/aʊ/",
+      "grapheme": "ou",
+      "class": "vowel",
+      "gates": {
+        "min": 200,
+        "max": 900
+      },
+      "carrier": {
+        "text": "out",
+        "mode": "vowel",
+        "span": [
+          0,
+          1
+        ],
+        "alt": {
+          "text": "cow",
+          "mode": "vowel",
+          "span": [
+            0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_oi",
+      "id": "oi",
+      "ipa": "/ɔɪ/",
+      "grapheme": "oi",
+      "class": "vowel",
+      "gates": {
+        "min": 200,
+        "max": 900
+      },
+      "carrier": {
+        "text": "joy",
+        "mode": "vowel",
+        "span": [
+          1,
+          2
+        ],
+        "alt": {
+          "text": "boy",
+          "mode": "vowel",
+          "span": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_ue",
+      "id": "ue",
+      "ipa": "/uː/",
+      "grapheme": "ue",
+      "class": "vowel",
+      "gates": {
+        "min": 200,
+        "max": 900
+      },
+      "carrier": {
+        "text": "shoe",
+        "mode": "vowel",
+        "span": [
+          2,
+          3
+        ],
+        "alt": {
+          "text": "blue",
+          "mode": "vowel",
+          "span": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_er",
+      "id": "er",
+      "ipa": "/ɜːr/",
+      "grapheme": "er",
+      "class": "vowel",
+      "gates": {
+        "min": 200,
+        "max": 900
+      },
+      "carrier": {
+        "text": "fur",
+        "mode": "vowel",
+        "span": [
+          1,
+          2
+        ],
+        "alt": {
+          "text": "her",
+          "mode": "vowel",
+          "span": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "key": "ph_ar",
+      "id": "ar",
+      "ipa": "/ɑːr/",
+      "grapheme": "ar",
+      "class": "vowel",
+      "gates": {
+        "min": 200,
+        "max": 900
+      },
+      "carrier": {
+        "text": "car",
+        "mode": "vowel",
+        "span": [
+          1,
+          2
+        ],
+        "alt": {
+          "text": "star",
+          "mode": "vowel",
+          "span": [
+            2,
+            3
+          ]
+        }
+      }
+    }
+  ]
+}

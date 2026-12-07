@@ -9,8 +9,10 @@ import { phrasesByLevel } from "../EnglishLearning_BP/scripts/phraseData.js";
 import { getPhraseProgressKey } from "../EnglishLearning_BP/scripts/phraseKeys.js";
 import { allSituations, getSituationCount } from "../EnglishLearning_BP/scripts/sentenceData.js";
 import { getSentenceAudioKey } from "../EnglishLearning_BP/scripts/sentenceAudio.js";
-import { sentenceDurations } from "../EnglishLearning_BP/scripts/sentenceDurations.js";
+import { AUDIO_MS } from "../EnglishLearning_BP/scripts/audioDurations.js";
 import { getAudioKey } from "../EnglishLearning_BP/scripts/audioKeys.js";
+import { PHONICS_SOUNDS, PHONICS_LESSONS, PHONICS_WORDS } from "../EnglishLearning_BP/scripts/phonicsData.js";
+import { INTRO_PAGES, PARENT_PAGES } from "../EnglishLearning_BP/scripts/phonicsIntroData.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BP = path.join(ROOT, "EnglishLearning_BP");
@@ -282,9 +284,11 @@ for (const situation of allSituations) {
     situationLines.add(key);
   }
   situation.lines.forEach((line, index) => {
-    const duration = sentenceDurations[situation.id + "." + index];
-    if (!duration || typeof duration.en !== "number" || typeof duration.cn !== "number") {
-      fail("sentences", `${situation.id} line ${index} has no audio duration entry`);
+    for (const lang of ["en", "cn"]) {
+      const key = getSentenceAudioKey(situation.id, index, lang);
+      if (typeof AUDIO_MS[key] !== "number") {
+        fail("sentences", `${situation.id} line ${index} has no ${lang} clip length`);
+      }
     }
   });
 }
@@ -333,8 +337,122 @@ for (const situation of allSituations) {
     }
   });
 }
+for (const sound of PHONICS_SOUNDS) {
+  const id = `eng.${sound.audio}`;
+  usedSounds.add(id);
+  checkSound("audio", id);
+}
+for (const word of PHONICS_WORDS) {
+  const id = `eng.${word.audio}_en`;
+  usedSounds.add(id);
+  checkSound("audio", id);
+}
+for (const page of INTRO_PAGES.concat(PARENT_PAGES)) {
+  if (!page.say) fail("phonics", `guide page ${page.id} has no narration text`);
+  const id = `eng.${page.narration}`;
+  usedSounds.add(id);
+  checkSound("audio", id);
+}
 for (const id of Object.keys(soundDefs)) {
   if (!usedSounds.has(id)) fail("audio", `unused sound definition ${id}`);
+}
+
+// Clip lengths must cover every definition and stay inside sane bounds.
+for (const id of usedSounds) {
+  const key = id.slice("eng.".length);
+  const ms = AUDIO_MS[key];
+  if (typeof ms !== "number") {
+    fail("audio", `no clip length for ${key}`);
+    continue;
+  }
+  if (ms < 60) fail("audio", `${key} is only ${ms} ms`);
+  if (ms > 20000) fail("audio", `${key} is ${ms} ms, which is too long`);
+}
+for (const key of Object.keys(AUDIO_MS)) {
+  if (!soundDefs["eng." + key]) fail("audio", `clip length without a sound definition: ${key}`);
+}
+
+// ---------------------------------------------------------------- phonics
+if (PHONICS_SOUNDS.length < 42) fail("phonics", "less than 42 letter sounds");
+if (PHONICS_LESSONS.length < 12) fail("phonics", "less than 12 lessons");
+if (PHONICS_WORDS.length < 100) fail("phonics", "less than 100 unique words");
+const phonicsItem = readJson("EnglishLearning_BP/items/phonics_card.json");
+if (!phonicsItem) {
+  fail("phonics", "items/phonics_card.json is missing");
+} else {
+  const desc = phonicsItem["minecraft:item"]?.description || {};
+  const components = phonicsItem["minecraft:item"]?.components || {};
+  if (desc.identifier !== "eng:phonics_card") fail("phonics", "phonics card identifier is wrong");
+  if (components["minecraft:icon"] !== "phonics_card") fail("phonics", "phonics card icon is wrong");
+  if (!components["eng:phonics_card_use"]) fail("phonics", "phonics card component is missing");
+}
+if (!fs.existsSync(path.join(RP, "textures/items/phonics_card.png"))) {
+  fail("phonics", "phonics card texture is missing");
+}
+const itemTexture = readJson("EnglishLearning_RP/textures/item_texture.json");
+if (!itemTexture?.texture_data?.phonics_card) {
+  fail("phonics", "item_texture.json has no phonics_card entry");
+}
+const phonicsMainSource = fs.readFileSync(path.join(BP, "scripts/main.js"), "utf8");
+if (!phonicsMainSource.includes("registerLearnCardComponent")) {
+  fail("phonics", "main.js does not register the learning card component");
+}
+
+// ---------------------------------------------------------------- menu text
+// The client font has no emoji glyphs, so menu sources must stay plain.
+const MENU_SYMBOLS = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
+for (const name of ["bookMenu.js", "bookMenuModel.js", "phonicsCore.js", "learnCard.js"]) {
+  const source = fs.readFileSync(path.join(BP, "scripts", name), "utf8");
+  if (MENU_SYMBOLS.test(source)) fail("menu", name + " contains an emoji or symbol glyph");
+}
+
+// ---------------------------------------------------------------- module graph
+// Every named import must exist as an export in the target module.
+const SCRIPTS_ROOT = path.join(BP, "scripts");
+function listScripts(dir, out) {
+  const files = out || [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) listScripts(full, files);
+    else if (entry.name.endsWith(".js")) files.push(full);
+  }
+  return files;
+}
+const scriptPaths = listScripts(SCRIPTS_ROOT);
+const exportCache = new Map();
+function exportsOf(full) {
+  if (exportCache.has(full)) return exportCache.get(full);
+  const source = fs.readFileSync(full, "utf8");
+  const names = new Set();
+  for (const match of source.matchAll(/export\s+(?:async\s+)?function\s+([A-Za-z0-9_$]+)/g)) names.add(match[1]);
+  for (const match of source.matchAll(/export\s+(?:const|let|var|class)\s+([A-Za-z0-9_$]+)/g)) names.add(match[1]);
+  for (const match of source.matchAll(/export\s*\{([^}]*)\}/g)) {
+    for (const part of match[1].split(",")) {
+      const name = part.trim().split(/\s+as\s+/).pop().trim();
+      if (name) names.add(name);
+    }
+  }
+  exportCache.set(full, names);
+  return names;
+}
+for (const full of scriptPaths) {
+  const source = fs.readFileSync(full, "utf8");
+  const label = path.relative(SCRIPTS_ROOT, full);
+  for (const match of source.matchAll(/import\s*\{([^}]*)\}\s*from\s*"(\.[^"]+)"/g)) {
+    const target = path.resolve(path.dirname(full), match[2]);
+    if (!fs.existsSync(target)) {
+      fail("modules", `${label} imports missing module ${match[2]}`);
+      continue;
+    }
+    const available = exportsOf(target);
+    for (const part of match[1].split(",")) {
+      const name = part.trim().split(/\s+as\s+/)[0].trim();
+      if (!name) continue;
+      if (!available.has(name)) {
+        fail("modules", `${label} imports ${name} from ${match[2]}, which does not export it`);
+      }
+    }
+  }
 }
 
 // ---------------------------------------------------------------- script API
@@ -383,7 +501,7 @@ if (mainSource.includes("startQuestSystem")) {
 const registeredCommands = new Set(
   [...commandSource.matchAll(/name:\s*"(eng:[a-z_]+)"/g)].map((m) => m[1])
 );
-const expectedCommands = ["eng:words", "eng:sentences", "eng:quiz", "eng:book", "eng:review", "eng:progress", "eng:commands"];
+const expectedCommands = ["eng:words", "eng:sentences", "eng:quiz", "eng:book", "eng:phonics", "eng:review", "eng:progress", "eng:level", "eng:commands"];
 for (const name of expectedCommands) {
   if (!registeredCommands.has(name)) fail("commands", `custom command ${name} is not registered`);
 }
@@ -422,4 +540,4 @@ if (failures.length) {
 }
 
 const counts = levels.map((level, i) => `Lv${i + 1}=${level.entities.length + level.blocks.length + (level.items || []).length}`);
-console.log(`Validation passed: ${words.length} words (${counts.join(", ")}), ${phraseEntries.length} phrases, ${getSituationCount()} situations, ${Object.keys(soundDefs).length} sounds.`);
+console.log(`Validation passed: ${words.length} words (${counts.join(", ")}), ${phraseEntries.length} phrases, ${getSituationCount()} situations, ${PHONICS_SOUNDS.length} phonics sounds, ${PHONICS_LESSONS.length} phonics lessons, ${Object.keys(soundDefs).length} sounds.`);

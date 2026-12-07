@@ -8,6 +8,7 @@ import { celebrateLevelUp } from "./levelUp.js";
 import { playWordAudio } from "./voice.js";
 import { isOnCooldown, setCooldown } from "./cooldown.js";
 import { CONFIG } from "./config.js";
+import { isQuizActive } from "./quizState.js";
 
 const lastHeldItem = new Map();  // playerId -> itemTypeId
 const CHECK_INTERVAL = 20; // every 1 second
@@ -44,6 +45,7 @@ export function startItemLearning() {
 
     for (const player of players) {
       try {
+        if (isQuizActive(player.id)) continue;
         const inventory = player.getComponent("minecraft:inventory");
         if (!inventory) continue;
         const container = inventory.container;

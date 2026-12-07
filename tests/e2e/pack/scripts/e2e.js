@@ -12,16 +12,56 @@ import {
   syncQuizState,
   getQuizReviewEntry,
   handleBedInteraction,
-  giveQuizBook,
-  hasQuizBook,
   checkReviewSafety,
+  startQuiz,
 } from "./quizCore.js";
-import { unlockWord } from "./progress.js";
+import { unlockWord, unlockSentence, getProgress, getEffectiveStage, setPlayerStage, hasSituation } from "./progress.js";
+import {
+  setBookMenuDriver,
+  clearBookMenuDriver,
+  giveLearnCard,
+  hasLearnCard,
+  normalizeLearningItems,
+  createLearnCard,
+} from "./bookMenu.js";
+import {
+  isLearnCardItem,
+  isLegacyLearningItem,
+  LEARN_CARD_TYPE,
+  LEARN_CARD_NAME,
+  LEARN_CARD_LORE,
+  LEGACY_BOOK_TYPE,
+} from "./learnCard.js";
+import { STAGE_NOUNS, STAGE_PHRASES, STAGE_SENTENCES } from "./stage.js";
+import { showPhrase } from "./phraseCore.js";
+import { showSituation } from "./sentenceCore.js";
+import { allSituations } from "./sentenceData.js";
 import { buildQuestion, Q, mulberry32 } from "./quizQuestions.js";
 import { REVIEW_BY_KEY, REVIEW_ITEMS } from "./reviewData.js";
 import { REWARD_TYPES } from "./quizRewards.js";
 import { playWordAudio } from "./voice.js";
-import { isQuizBookItem, QUIZ_BOOK_TYPE } from "./quizBook.js";
+import {
+  openPhonicsMenu,
+  setPhonicsFormDriver,
+  clearPhonicsFormDriver,
+  clearPhonicsSession,
+  getPhonicsSessionState,
+} from "./phonicsCore.js";
+import {
+  getPhonicsStateSnapshot,
+  markWordsSeen,
+  setMode,
+  getMode,
+  isIntroDone,
+  markIntroDone,
+  isParentRead,
+} from "./phonicsProgress.js";
+import {
+  setIntroFormDriver,
+  clearIntroFormDriver,
+} from "./phonicsIntro.js";
+import { getLesson, reviewKeyForWord } from "./phonicsData.js";
+import { MODE_ADULT } from "./phonicsCodec.js";
 
 const TEST_WORDS = [
   ["entities", "minecraft:cow", 1],
@@ -97,9 +137,33 @@ function findInventorySlot(player, predicate) {
   return -1;
 }
 
+function removeCards(player) {
+  const inventory = player.getComponent("minecraft:inventory");
+  const container = inventory ? inventory.container : null;
+  if (!container) return;
+  for (let i = 0; i < container.size; i++) {
+    if (isLearnCardItem(container.getItem(i))) container.setItem(i, undefined);
+  }
+}
+
+function countCards(player) {
+  const inventory = player.getComponent("minecraft:inventory");
+  const container = inventory ? inventory.container : null;
+  if (!container) return 0;
+  let total = 0;
+  for (let i = 0; i < container.size; i++) {
+    if (isLearnCardItem(container.getItem(i))) total++;
+  }
+  return total;
+}
+
 function cleanupOnFinish(test, player) {
   test.runOnFinish(() => {
     clearQuizFormDriver(player.id);
+    clearBookMenuDriver(player.id);
+    clearPhonicsFormDriver(player.id);
+    clearIntroFormDriver(player.id);
+    clearPhonicsSession(player.id);
     try {
       player.disconnect();
     } catch (e) {}
@@ -370,23 +434,28 @@ registerAsync("E2E", "wrong_answer_resets_box_and_retries", async (test) => {
   test.succeed();
 }).maxTicks(1100).structureName("e2e:arena").tag("e2e");
 
-registerAsync("E2E", "quiz_book_starts_review", async (test) => {
-  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2EBookReview", GameMode.Creative);
+registerAsync("E2E", "card_starts_review", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2ECardReview", GameMode.Creative);
   cleanupOnFinish(test, player);
 
-  await test.idle(5);
+  await test.idle(60);
+  removeCards(player);
   setupLearned(player);
   CONFIG.quizFirstDelayMinutes = 0;
   syncQuizState(player.id);
 
-  test.assert(giveQuizBook(player, true), "could not give the quiz book");
-  test.assert(hasQuizBook(player), "quiz book is missing after giving");
-  test.assert(!giveQuizBook(player, false), "a second quiz book was given");
+  test.assert(giveLearnCard(player, true), "could not give the learning card");
+  test.assert(hasLearnCard(player), "card is missing after giving");
+  test.assert(!giveLearnCard(player, false), "a second card was given");
 
-  const slot = findInventorySlot(player, (item) => isQuizBookItem(item));
-  test.assert(slot >= 0, "quiz book slot not found");
+  const slot = findInventorySlot(player, (item) => isLearnCardItem(item));
+  test.assert(slot >= 0, "card slot not found");
 
-  const driver = { sawQuestion: false, rewardSelected: false };
+  const driver = { sawQuestion: false, rewardSelected: false, menuOpened: false };
+  setBookMenuDriver(() => {
+    driver.menuOpened = true;
+    return { canceled: false, selection: 0 };
+  }, player.id);
   setQuizFormDriver((formPlayer, ctx) => {
     if (ctx.kind === "question") {
       driver.sawQuestion = true;
@@ -402,44 +471,125 @@ registerAsync("E2E", "quiz_book_starts_review", async (test) => {
   }, player.id);
 
   const used = player.useItemInSlot(slot);
-  test.assert(used, "simulated player could not use the quiz book");
+  test.assert(used, "simulated player could not use the card");
 
   const started = await waitFor(test, () => isQuizSessionActive(player.id), 80);
-  test.assert(started, "quiz book did not start a review");
+  test.assert(driver.menuOpened, "card did not open the menu");
+  test.assert(started, "card did not start a review from the menu");
 
   const state = getQuizSessionState(player.id);
-  test.assert(!!state, "quiz book session state is missing");
-  test.assert(state.fromBook === true, "quiz session did not come from the book");
-  test.assert(hasQuizBook(player), "quiz book was consumed");
+  test.assert(!!state, "card session state is missing");
+  test.assert(state.fromBook === true, "quiz session did not come from the card");
+  test.assert(hasLearnCard(player), "card was consumed");
 
   const finished = await waitFor(test, () => !isQuizSessionActive(player.id), 900);
-  test.assert(finished, "quiz book session did not finish");
-  test.assert(driver.sawQuestion, "quiz book session asked no questions");
+  test.assert(finished, "card session did not finish");
+  test.assert(driver.sawQuestion, "card session asked no questions");
 
   const rewarded = await waitFor(test, () => driver.rewardSelected, 300);
-  test.assert(rewarded, "quiz book reward form was not shown");
+  test.assert(rewarded, "card reward form was not shown");
   await test.idle(5);
 
-  test.assert(player.getTotalXp() > 0, "quiz book review granted no XP");
+  test.assert(player.getTotalXp() > 0, "card review granted no XP");
 
   const inventory = countInventory(player);
   const food = new Set(REWARD_TYPES.find((type) => type.id === "food").items);
   const reward = inventory.items.find((item) => food.has(item.typeId));
   test.assert(!!reward, "food reward is missing");
   test.assert(reward.amount === 5, "expected 5 food items, got " + reward.amount);
-  test.assert(hasQuizBook(player), "quiz book disappeared after the review");
+  test.assert(hasLearnCard(player), "card disappeared after the review");
 
   test.succeed();
-}).maxTicks(1200).structureName("e2e:arena").tag("e2e");
+}).maxTicks(1300).structureName("e2e:arena").tag("e2e");
 
-registerAsync("E2E", "plain_written_book_does_not_start", async (test) => {
+registerAsync("E2E", "card_menu_opens_without_review", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2ECardMenu", GameMode.Creative);
+  cleanupOnFinish(test, player);
+
+  await test.idle(60);
+  removeCards(player);
+  setupLearned(player);
+  syncQuizState(player.id);
+
+  test.assert(giveLearnCard(player, true), "could not give the learning card");
+  const slot = findInventorySlot(player, (item) => isLearnCardItem(item));
+  test.assert(slot >= 0, "card slot not found");
+
+  let calls = 0;
+  setBookMenuDriver(() => {
+    calls++;
+    return { canceled: false, selection: 4 };
+  }, player.id);
+
+  const used = player.useItemInSlot(slot);
+  test.assert(used, "simulated player could not use the card");
+
+  const opened = await waitFor(test, () => calls > 0, 80);
+  test.assert(opened, "card did not open the menu");
+
+  await test.idle(20);
+  test.assert(!isQuizSessionActive(player.id), "closing the menu started a review");
+  test.assert(hasLearnCard(player), "card was consumed by the menu");
+
+  test.succeed();
+}).maxTicks(400).structureName("e2e:arena").tag("e2e");
+
+registerAsync("E2E", "card_menu_navigation", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2ECardNav", GameMode.Creative);
+  cleanupOnFinish(test, player);
+
+  await test.idle(60);
+  removeCards(player);
+  setupLearned(player);
+  unlockSentence(player, "join_welcome", 1);
+  syncQuizState(player.id);
+
+  test.assert(giveLearnCard(player, true), "could not give the learning card");
+  const slot = findInventorySlot(player, (item) => isLearnCardItem(item));
+  test.assert(slot >= 0, "card slot not found");
+
+  // main records, album, level 1, word page -> records, sentences, level 1,
+  // first situation, detail -> records, records -> main, settings, stage,
+  // noun stage, stage -> settings, mode, adult mode, mode -> settings,
+  // settings -> main, main close
+  const steps = [2, 2, 0, 2, 3, 0, 0, 1, 4, 3, 1, 1, 4, 0, 1, 2, 3, 4];
+  let stepIndex = 0;
+  setBookMenuDriver(() => {
+    const selection = steps[Math.min(stepIndex, steps.length - 1)];
+    stepIndex++;
+    return { canceled: false, selection };
+  }, player.id);
+
+  const used = player.useItemInSlot(slot);
+  test.assert(used, "simulated player could not use the card");
+
+  const done = await waitFor(test, () => stepIndex >= steps.length, 300);
+  test.assert(done, "card menu navigation stopped at step " + stepIndex);
+  await test.idle(10);
+
+  test.assert(!isQuizSessionActive(player.id), "menu navigation started a review");
+  test.assert(getEffectiveStage(getProgress(player)) === STAGE_NOUNS, "stage menu did not apply the noun stage");
+  test.assert(getMode(player.id) === MODE_ADULT, "mode menu did not apply the adult mode");
+  test.assert(hasLearnCard(player), "card was consumed by the menu");
+
+  test.succeed();
+}).maxTicks(500).structureName("e2e:arena").tag("e2e");
+
+registerAsync("E2E", "plain_written_book_does_nothing", async (test) => {
   const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2EPlainBook", GameMode.Creative);
   cleanupOnFinish(test, player);
 
-  await test.idle(5);
+  await test.idle(60);
+  removeCards(player);
   setupLearned(player);
   CONFIG.quizFirstDelayMinutes = 0;
   syncQuizState(player.id);
+
+  let menuCalls = 0;
+  setBookMenuDriver(() => {
+    menuCalls++;
+    return { canceled: true };
+  }, player.id);
 
   const inventory = player.getComponent("minecraft:inventory");
   const container = inventory ? inventory.container : null;
@@ -450,114 +600,106 @@ registerAsync("E2E", "plain_written_book_does_not_start", async (test) => {
   test.assert(used, "plain written book could not be used");
 
   await test.idle(40);
+  test.assert(menuCalls === 0, "plain written book opened the card menu");
   test.assert(!isQuizSessionActive(player.id), "plain written book started a review");
 
   test.succeed();
-}).maxTicks(160).structureName("e2e:arena").tag("e2e");
+}).maxTicks(200).structureName("e2e:arena").tag("e2e");
 
-registerAsync("E2E", "book_survives_item_pickup", async (test) => {
-  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2EBookMine", GameMode.Creative);
+registerAsync("E2E", "card_survives_item_pickup", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2ECardMine", GameMode.Creative);
   cleanupOnFinish(test, player);
 
-  await test.idle(20);
+  await test.idle(60);
+  removeCards(player);
   setupLearned(player);
   syncQuizState(player.id);
 
-  test.assert(giveQuizBook(player, true), "could not give the quiz book");
-  const slot = findInventorySlot(player, (item) => isQuizBookItem(item));
-  test.assert(slot >= 0, "quiz book slot not found");
+  test.assert(giveLearnCard(player, true), "could not give the learning card");
+  const slot = findInventorySlot(player, (item) => isLearnCardItem(item));
+  test.assert(slot >= 0, "card slot not found");
   player.selectedSlotIndex = slot;
 
-  const probe = { seen: false, info: "none" };
-  world.afterEvents.entityItemPickup.subscribe((event) => {
-    try {
-      const items = event.items;
-      probe.seen = true;
-      probe.info =
-        "array=" + Array.isArray(items) +
-        " lengthType=" + (items ? typeof items.length : "none") +
-        " iterType=" + (items ? typeof items[Symbol.iterator] : "none");
-      console.warn("[E2E] pickup shape " + probe.info);
-    } catch (e) {
-      console.warn("[E2E] pickup probe failed: " + e);
-    }
-  });
-
-  // Simulated players cannot mine (breakBlock needs line of sight and lookAt
-  // is unsupported), so exercise the inventory resync with a real pickup.
+  // Simulated players cannot mine, so exercise the inventory resync with a
+  // real pickup instead.
   player.dimension.spawnItem(new ItemStack("minecraft:cobblestone", 1), player.location);
   await test.idle(60);
 
-  console.warn("[E2E] pickup probe seen=" + probe.seen + " " + probe.info);
-  test.assert(hasQuizBook(player), "quiz book disappeared after an item pickup");
-  test.assert(slot >= 0, "quiz book slot was lost");
+  test.assert(hasLearnCard(player), "card disappeared after an item pickup");
+  test.assert(countCards(player) === 1, "expected exactly one card after the pickup");
 
   test.succeed();
 }).maxTicks(400).structureName("e2e:arena").tag("e2e");
 
-registerAsync("E2E", "legacy_book_cleanup_keeps_custom_book", async (test) => {
+registerAsync("E2E", "legacy_items_are_replaced", async (test) => {
   const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2ELegacy", GameMode.Creative);
   cleanupOnFinish(test, player);
 
-  await test.idle(5);
+  await test.idle(60);
+  removeCards(player);
   const inventory = player.getComponent("minecraft:inventory");
   const container = inventory ? inventory.container : null;
   test.assert(!!container, "simulated player has no inventory");
 
-  test.assert(giveQuizBook(player, true), "could not give the quiz book");
-  const customSlot = findInventorySlot(player, (item) => isQuizBookItem(item));
-  test.assert(customSlot >= 0, "quiz book slot not found");
+  const legacyBook = new ItemStack("minecraft:written_book", 1);
+  legacyBook.nameTag = "§a英语复习书";
+  container.setItem(20, legacyBook);
+  container.setItem(21, new ItemStack(LEGACY_BOOK_TYPE, 1));
 
-  const legacy = new ItemStack("minecraft:written_book", 1);
-  legacy.nameTag = "§a英语复习书";
-  const legacySlot = 20;
-  container.setItem(legacySlot, legacy);
-  test.assert(!!container.getItem(legacySlot), "legacy book was not placed");
+  const oldCard = new ItemStack(LEARN_CARD_TYPE, 1);
+  oldCard.nameTag = "§b自然拼读卡";
+  oldCard.setLore(["§7右键打开拼读课程"]);
+  container.setItem(22, oldCard);
 
-  // Spawn restore runs the cleanup; call it through the public giver.
-  giveQuizBook(player, false);
+  const ok = normalizeLearningItems(player);
+  test.assert(ok, "normalizeLearningItems did not leave a card");
 
-  test.assert(!container.getItem(legacySlot), "legacy written book was not removed");
-  test.assert(hasQuizBook(player), "custom quiz book was removed with the legacy book");
-  test.assert(isQuizBookItem(container.getItem(customSlot)), "custom book slot changed");
+  test.assert(!container.getItem(20), "legacy written book was not removed");
+  test.assert(!container.getItem(21), "legacy quiz book item was not removed");
+
+  const card = container.getItem(22);
+  test.assert(isLearnCardItem(card), "old card was not kept");
+  test.assert(card.nameTag === LEARN_CARD_NAME, "card name was not refreshed: " + card.nameTag);
+  const lore = card.getLore();
+  test.assert(lore.length === LEARN_CARD_LORE.length, "card lore length is " + lore.length);
+  for (let i = 0; i < LEARN_CARD_LORE.length; i++) {
+    test.assert(lore[i] === LEARN_CARD_LORE[i], "card lore line " + i + " is " + lore[i]);
+  }
+  test.assert(countCards(player) === 1, "expected exactly one card, found " + countCards(player));
 
   test.succeed();
-}).maxTicks(120).structureName("e2e:arena").tag("e2e");
+}).maxTicks(200).structureName("e2e:arena").tag("e2e");
 
-
-registerAsync("E2E", "quiz_book_goes_to_inventory", async (test) => {
-  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2EBookJoin", GameMode.Creative);
+registerAsync("E2E", "card_goes_to_inventory", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2ECardJoin", GameMode.Creative);
   cleanupOnFinish(test, player);
 
-  await test.idle(5);
+  await test.idle(60);
+  removeCards(player);
   const inventory = player.getComponent("minecraft:inventory");
   const container = inventory ? inventory.container : null;
   test.assert(!!container, "simulated player has no inventory");
 
-  test.assert(giveQuizBook(player, false), "join did not give the quiz book");
-  test.assert(hasQuizBook(player), "quiz book is not in the inventory after join");
+  test.assert(giveLearnCard(player, false), "join did not give the learning card");
+  test.assert(hasLearnCard(player), "card is not in the inventory after join");
 
-  const slot = findInventorySlot(player, (item) => isQuizBookItem(item));
-  test.assert(slot >= 0, "quiz book slot not found");
+  const slot = findInventorySlot(player, (item) => isLearnCardItem(item));
+  test.assert(slot >= 0, "card slot not found");
 
   const first = container.getItem(slot);
-  test.assert(first.amount === 1, "quiz book stack size is " + first.amount);
-  test.assert(!giveQuizBook(player, false), "a duplicate quiz book was given");
-
-  let books = 0;
-  for (let i = 0; i < container.size; i++) {
-    if (isQuizBookItem(container.getItem(i))) books++;
-  }
-  test.assert(books === 1, "expected 1 quiz book, found " + books);
+  test.assert(first.amount === 1, "card stack size is " + first.amount);
+  test.assert(!giveLearnCard(player, false), "a duplicate card was given");
+  test.assert(countCards(player) === 1, "expected 1 card, found " + countCards(player));
 
   test.succeed();
-}).maxTicks(160).structureName("e2e:arena").tag("e2e");
+}).maxTicks(200).structureName("e2e:arena").tag("e2e");
 
-registerAsync("E2E", "quiz_book_drops_when_full_then_picked_up", async (test) => {
-  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2EBookFull", GameMode.Creative);
+registerAsync("E2E", "card_drops_when_full_then_picked_up", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2ECardFull", GameMode.Creative);
   cleanupOnFinish(test, player);
 
-  await test.idle(5);
+  await test.idle(60);
+  removeCards(player);
   const inventory = player.getComponent("minecraft:inventory");
   const container = inventory ? inventory.container : null;
   test.assert(!!container, "simulated player has no inventory");
@@ -565,17 +707,17 @@ registerAsync("E2E", "quiz_book_drops_when_full_then_picked_up", async (test) =>
   for (let i = 0; i < container.size; i++) {
     container.setItem(i, new ItemStack("minecraft:dirt", 64));
   }
-  test.assert(!hasQuizBook(player), "player already has a quiz book");
+  test.assert(!hasLearnCard(player), "player already has a card");
 
-  test.assert(giveQuizBook(player, true), "could not give the quiz book");
-  test.assert(!hasQuizBook(player), "full inventory accepted the quiz book");
+  test.assert(giveLearnCard(player, true), "could not give the learning card");
+  test.assert(!hasLearnCard(player), "full inventory accepted the card");
 
   container.setItem(5, undefined);
   await test.idle(80);
-  test.assert(hasQuizBook(player), "dropped quiz book was not picked up");
+  test.assert(hasLearnCard(player), "dropped card was not picked up");
 
   test.succeed();
-}).maxTicks(220).structureName("e2e:arena").tag("e2e");
+}).maxTicks(260).structureName("e2e:arena").tag("e2e");
 
 function spawnMonster(player, dx, dz) {
   // The GameTest world starts on peaceful, and hostile mobs cannot spawn there.
@@ -651,3 +793,537 @@ registerAsync("E2E", "monster_behind_wall_allows_review", async (test) => {
   try { zombie.kill(); } catch (e) {}
   test.succeed();
 }).maxTicks(200).structureName("e2e:arena").tag("e2e");
+
+
+registerAsync("E2E", "sentence_question_in_review", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2ESentence", GameMode.Creative);
+  cleanupOnFinish(test, player);
+
+  await test.idle(5);
+  setupLearned(player);
+  unlockSentence(player, "write_a_book", 2);
+  CONFIG.quizFirstDelayMinutes = 0;
+  syncQuizState(player.id);
+
+  let sawSentence = false;
+  let questionCount = 0;
+  setQuizFormDriver((formPlayer, ctx) => {
+    if (ctx.kind === "question") {
+      questionCount++;
+      if (ctx.question.type === Q.SENTENCE_MEANING || ctx.question.type === Q.SENTENCE_WORD) {
+        sawSentence = true;
+      }
+      return { canceled: false, selection: ctx.question.correctIndex };
+    }
+    if (ctx.kind === "feedback") return { canceled: false, selection: 0 };
+    if (ctx.kind === "summary") return { canceled: false, selection: 1 };
+    if (ctx.kind === "reward") return { canceled: false, selection: 1 };
+    return { canceled: true };
+  }, player.id);
+
+  startQuiz(player);
+  const started = await waitFor(test, () => isQuizSessionActive(player.id), 80);
+  test.assert(started, "review did not start");
+
+  const finished = await waitFor(test, () => !isQuizSessionActive(player.id), 900);
+  test.assert(finished, "review did not finish");
+  console.warn("[E2E] sentence questions=" + (sawSentence ? "yes" : "no") + " count=" + questionCount);
+  test.assert(sawSentence, "no sentence question was asked");
+
+  test.succeed();
+}).maxTicks(1200).structureName("e2e:arena").tag("e2e");
+
+
+
+registerAsync("E2E", "stage_gates_phrases_and_sentences", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2EStage", GameMode.Creative);
+  cleanupOnFinish(test, player);
+
+  await test.idle(5);
+  setupLearned(player);
+
+  const phraseA = { en: "Feed the cow", cn: "喂奶牛", requires: "minecraft:cow" };
+  const phraseB = { en: "Pet the cat", cn: "摸摸猫", requires: "minecraft:cow" };
+  const situation = allSituations.find((s) => s.id === "feed_chicken");
+  test.assert(!!situation, "feed_chicken situation is missing");
+
+  setPlayerStage(player, STAGE_NOUNS);
+  test.assert(getEffectiveStage(getProgress(player)) === STAGE_NOUNS, "stage 1 was not saved");
+  test.assert(showPhrase(player, phraseA, 1) === false, "stage 1 showed a phrase");
+  test.assert(showSituation(player, situation) === false, "stage 1 showed a situation");
+
+  setPlayerStage(player, STAGE_PHRASES);
+  test.assert(showPhrase(player, phraseB, 1) === true, "stage 2 blocked a phrase");
+  test.assert(showSituation(player, situation) === false, "stage 2 showed a situation");
+
+  setPlayerStage(player, STAGE_SENTENCES);
+  test.assert(showSituation(player, situation) === true, "stage 3 blocked a situation");
+
+  console.warn("[E2E] stage gates ok");
+  test.succeed();
+}).maxTicks(400).structureName("e2e:arena").tag("e2e");
+
+registerAsync("E2E", "stage_noun_review_skips_hidden_content", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2EStageQuiz", GameMode.Creative);
+  cleanupOnFinish(test, player);
+
+  await test.idle(5);
+  setupLearned(player);
+  unlockSentence(player, "write_a_book", 2);
+  setPlayerStage(player, STAGE_NOUNS);
+  CONFIG.quizFirstDelayMinutes = 0;
+  syncQuizState(player.id);
+
+  const types = [];
+  setQuizFormDriver((formPlayer, ctx) => {
+    if (ctx.kind === "question") {
+      types.push(ctx.question.type);
+      return { canceled: false, selection: ctx.question.correctIndex };
+    }
+    if (ctx.kind === "feedback") return { canceled: false, selection: 0 };
+    if (ctx.kind === "summary") return { canceled: false, selection: 1 };
+    if (ctx.kind === "reward") return { canceled: false, selection: 1 };
+    return { canceled: true };
+  }, player.id);
+
+  startQuiz(player);
+  const started = await waitFor(test, () => isQuizSessionActive(player.id), 80);
+  test.assert(started, "review did not start");
+
+  const finished = await waitFor(test, () => !isQuizSessionActive(player.id), 900);
+  test.assert(finished, "review did not finish");
+
+  const hidden = types.filter((type) =>
+    type === Q.SENTENCE_MEANING ||
+    type === Q.SENTENCE_WORD ||
+    type === Q.PHRASE_MEANING ||
+    type === Q.LISTEN_PHRASE
+  );
+  console.warn("[E2E] stage 1 question types=" + types.join(","));
+  test.assert(types.length >= 3, "not enough questions");
+  test.assert(hidden.length === 0, "stage 1 asked hidden content: " + hidden.join(","));
+
+  test.succeed();
+}).maxTicks(1200).structureName("e2e:arena").tag("e2e");
+
+registerAsync("E2E", "stage_command_sets_and_resets", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2EStageCmd", GameMode.Creative);
+  cleanupOnFinish(test, player);
+
+  await test.idle(5);
+  setupLearned(player);
+
+  player.runCommand("eng:level nouns");
+  await test.idle(5);
+  test.assert(getEffectiveStage(getProgress(player)) === STAGE_NOUNS, "command did not set nouns");
+
+  player.runCommand("eng:level phrases");
+  await test.idle(5);
+  test.assert(getEffectiveStage(getProgress(player)) === STAGE_PHRASES, "command did not set phrases");
+
+  player.runCommand("eng:level all");
+  await test.idle(5);
+  test.assert(getEffectiveStage(getProgress(player)) === STAGE_SENTENCES, "command did not set all");
+
+  player.runCommand("eng:level auto");
+  await test.idle(5);
+  test.assert(getEffectiveStage(getProgress(player)) === STAGE_SENTENCES, "auto did not follow the default");
+  test.assert(getProgress(player).stage === 0, "auto did not clear the personal stage");
+
+  console.warn("[E2E] stage command ok");
+  test.succeed();
+}).maxTicks(200).structureName("e2e:arena").tag("e2e");
+
+
+registerAsync("E2E", "phonics_menu_opens", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2EPhonicsMenu", GameMode.Creative);
+  cleanupOnFinish(test, player);
+
+  await test.idle(5);
+  let seenMenu = false;
+  setPhonicsFormDriver((p, ctx) => {
+    if (ctx.kind === "menu") {
+      seenMenu = true;
+      return { canceled: true };
+    }
+    return { canceled: true };
+  }, player.id);
+
+  markIntroDone(player.id);
+  openPhonicsMenu(player);
+  const ok = await waitFor(test, () => seenMenu, 40);
+  test.assert(ok, "phonics menu did not open");
+
+  test.succeed();
+}).maxTicks(300).structureName("e2e:arena").tag("e2e");
+
+registerAsync("E2E", "phonics_lesson_completes", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2EPhonicsLesson", GameMode.Creative);
+  cleanupOnFinish(test, player);
+
+  await test.idle(5);
+  let answered = 0;
+  setPhonicsFormDriver((p, ctx) => {
+    if (ctx.kind === "menu") return { canceled: false, selection: 0 };
+    if (ctx.kind === "lesson") return { canceled: false, selection: 2 };
+    if (ctx.kind === "question") {
+      answered++;
+      return { canceled: false, selection: ctx.question.correctIndex };
+    }
+    if (ctx.kind === "feedback") return { canceled: false, selection: 0 };
+    if (ctx.kind === "summary") return { canceled: true };
+    return { canceled: true };
+  }, player.id);
+
+  markIntroDone(player.id);
+  openPhonicsMenu(player);
+  const done = await waitFor(test, () => {
+    const snapshot = getPhonicsStateSnapshot(player.id);
+    return snapshot.doneBits[0] === true;
+  }, 300);
+
+  test.assert(done, "first lesson was not completed");
+  test.assert(answered >= 5, "not enough questions answered: " + answered);
+  test.succeed();
+}).maxTicks(600).structureName("e2e:arena").tag("e2e");
+
+registerAsync("E2E", "phonics_wrong_enters_review", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2EPhonicsWrong", GameMode.Creative);
+  cleanupOnFinish(test, player);
+
+  await test.idle(5);
+  let target = null;
+  let wrongOnce = false;
+  setPhonicsFormDriver((p, ctx) => {
+    if (ctx.kind === "menu") return { canceled: false, selection: 0 };
+    if (ctx.kind === "lesson") return { canceled: false, selection: 2 };
+    if (ctx.kind === "question") {
+      const question = ctx.question;
+      if (!wrongOnce && question.word && question.type === "FIRST") {
+        wrongOnce = true;
+        target = question.word;
+        const wrong = question.correctIndex === 0 ? 1 : 0;
+        return { canceled: false, selection: wrong };
+      }
+      return { canceled: false, selection: question.correctIndex };
+    }
+    if (ctx.kind === "feedback") return { canceled: false, selection: 0 };
+    if (ctx.kind === "summary") return { canceled: true };
+    return { canceled: true };
+  }, player.id);
+
+  markIntroDone(player.id);
+  openPhonicsMenu(player);
+  const got = await waitFor(test, () => wrongOnce, 80);
+  test.assert(got, "no word question appeared");
+  test.assert(!!target, "wrong answer target is missing");
+
+  const entry = getQuizReviewEntry(player.id, reviewKeyForWord(target));
+  test.assert(!!entry, "wrong phonics word did not enter review");
+  test.assert(entry.box === 0, "wrong answer did not reset the review box");
+
+  test.succeed();
+}).maxTicks(400).structureName("e2e:arena").tag("e2e");
+
+registerAsync("E2E", "card_name_and_lore", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2ECardName", GameMode.Creative);
+  cleanupOnFinish(test, player);
+
+  await test.idle(60);
+  removeCards(player);
+
+  const card = createLearnCard();
+  test.assert(card.typeId === LEARN_CARD_TYPE, "card type is " + card.typeId);
+  test.assert(card.nameTag === LEARN_CARD_NAME, "card name is " + card.nameTag);
+  const lore = card.getLore();
+  test.assert(lore.length === LEARN_CARD_LORE.length, "card lore length is " + lore.length);
+  for (let i = 0; i < LEARN_CARD_LORE.length; i++) {
+    test.assert(lore[i] === LEARN_CARD_LORE[i], "card lore line " + i + " is " + lore[i]);
+  }
+  test.assert(!isLegacyLearningItem(card), "the card was detected as a legacy item");
+
+  test.succeed();
+}).maxTicks(200).structureName("e2e:arena").tag("e2e");
+
+registerAsync("E2E", "phonics_adult_dictation", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2EPhonicsAdult", GameMode.Creative);
+  cleanupOnFinish(test, player);
+
+  await test.idle(5);
+  const changed = setMode(player.id, MODE_ADULT);
+  test.assert(changed, "setMode returned false");
+  test.assert(getMode(player.id) === MODE_ADULT, "adult mode did not stick");
+  let dictations = 0;
+  const seenTypes = [];
+  setPhonicsFormDriver((p, ctx) => {
+    if (ctx.kind === "menu") return { canceled: false, selection: 0 };
+    if (ctx.kind === "lesson") return { canceled: false, selection: 2 };
+    if (ctx.kind === "dictationReady") return { canceled: false, selection: 1 };
+    if (ctx.kind === "question") {
+      seenTypes.push(ctx.question.type);
+      if (ctx.dictation) {
+        dictations++;
+        return { canceled: false, formValues: [ctx.question.answer] };
+      }
+      return { canceled: false, selection: ctx.question.correctIndex };
+    }
+    if (ctx.kind === "feedback") return { canceled: false, selection: 0 };
+    if (ctx.kind === "summary") return { canceled: true };
+    return { canceled: true };
+  }, player.id);
+
+  markIntroDone(player.id);
+  openPhonicsMenu(player);
+  const ok = await waitFor(test, () => dictations >= 1, 240);
+  test.assert(ok, "no dictation question appeared; types=" + seenTypes.join(","));
+  test.succeed();
+}).maxTicks(500).structureName("e2e:arena").tag("e2e");
+
+registerAsync("E2E", "phonics_dictation_replay", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2EPhonicsReplay", GameMode.Creative);
+  cleanupOnFinish(test, player);
+
+  await test.idle(5);
+  setMode(player.id, MODE_ADULT);
+
+  let ready = 0;
+  let replays = 0;
+  let inputs = 0;
+  let sessionReplays = -1;
+  setPhonicsFormDriver((p, ctx) => {
+    if (ctx.kind === "menu") return { canceled: false, selection: 0 };
+    if (ctx.kind === "lesson") return { canceled: false, selection: 2 };
+    if (ctx.kind === "dictationReady") {
+      ready++;
+      const state = getPhonicsSessionState(p.id);
+      if (state) sessionReplays = state.replays;
+      if (replays < 1) {
+        replays++;
+        return { canceled: false, selection: 0 };
+      }
+      return { canceled: false, selection: 1 };
+    }
+    if (ctx.kind === "question") {
+      if (ctx.dictation) {
+        inputs++;
+        return { canceled: false, formValues: [ctx.question.answer] };
+      }
+      return { canceled: false, selection: ctx.question.correctIndex };
+    }
+    if (ctx.kind === "feedback") return { canceled: false, selection: 0 };
+    if (ctx.kind === "summary") return { canceled: true };
+    return { canceled: true };
+  }, player.id);
+
+  markIntroDone(player.id);
+  openPhonicsMenu(player);
+  const ok = await waitFor(test, () => inputs >= 1, 300);
+  test.assert(ok, "no dictation input form appeared; ready=" + ready);
+  test.assert(ready >= 2, "the replay page was not shown again; ready=" + ready);
+  test.assert(replays >= 1, "the replay button was not used");
+  test.assert(sessionReplays >= 1, "session replay count is " + sessionReplays);
+
+  test.succeed();
+}).maxTicks(500).structureName("e2e:arena").tag("e2e");
+
+registerAsync("E2E", "phonics_intro_first_run", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2EIntroFirst", GameMode.Creative);
+  cleanupOnFinish(test, player);
+
+  await test.idle(5);
+  test.assert(!isIntroDone(player.id), "intro flag is already set");
+
+  const seen = { pages: 0, tryQuestions: 0, tryFeedback: 0, tryResult: false, menu: false };
+  setIntroFormDriver((p, ctx) => {
+    if (ctx.kind === "introPage") {
+      seen.pages++;
+      // page 0 has no previous button, the try page starts the practice,
+      // the last page finishes the guide
+      if (ctx.index === 0) return { canceled: false, selection: 1 };
+      if (ctx.index === 5) return { canceled: false, selection: 2 };
+      if (ctx.index === 6) return { canceled: false, selection: 2 };
+      return { canceled: false, selection: 2 };
+    }
+    if (ctx.kind === "tryQuestion") {
+      seen.tryQuestions++;
+      return { canceled: false, selection: ctx.question.correctIndex };
+    }
+    if (ctx.kind === "tryFeedback") {
+      seen.tryFeedback++;
+      return { canceled: false, selection: 0 };
+    }
+    if (ctx.kind === "tryResult") {
+      seen.tryResult = true;
+      return { canceled: false, selection: 0 };
+    }
+    return { canceled: true };
+  }, player.id);
+  setPhonicsFormDriver((p, ctx) => {
+    if (ctx.kind === "menu") {
+      seen.menu = true;
+      return { canceled: true };
+    }
+    return { canceled: true };
+  }, player.id);
+
+  openPhonicsMenu(player);
+  const done = await waitFor(test, () => seen.menu, 300);
+  test.assert(done, "intro did not hand over to the phonics menu");
+  test.assert(isIntroDone(player.id), "intro flag was not set");
+  test.assert(seen.pages >= 7, "intro showed " + seen.pages + " pages");
+  test.assert(seen.tryQuestions === 3, "intro practice asked " + seen.tryQuestions + " questions");
+  test.assert(seen.tryFeedback === 3, "intro practice showed " + seen.tryFeedback + " feedback pages");
+  test.assert(seen.tryResult, "intro practice result page was not shown");
+
+  test.succeed();
+}).maxTicks(500).structureName("e2e:arena").tag("e2e");
+
+registerAsync("E2E", "phonics_intro_skip", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2EIntroSkip", GameMode.Creative);
+  cleanupOnFinish(test, player);
+
+  await test.idle(5);
+  const seen = { pages: 0, tryQuestions: 0, menu: false };
+  setIntroFormDriver((p, ctx) => {
+    if (ctx.kind === "introPage") {
+      seen.pages++;
+      return { canceled: false, selection: ctx.index === 0 ? 2 : 3 };
+    }
+    if (ctx.kind === "tryQuestion") seen.tryQuestions++;
+    return { canceled: true };
+  }, player.id);
+  setPhonicsFormDriver((p, ctx) => {
+    if (ctx.kind === "menu") {
+      seen.menu = true;
+      return { canceled: true };
+    }
+    return { canceled: true };
+  }, player.id);
+
+  openPhonicsMenu(player);
+  const done = await waitFor(test, () => seen.menu, 120);
+  test.assert(done, "skipping the intro did not open the phonics menu");
+  test.assert(isIntroDone(player.id), "skip did not set the intro flag");
+  test.assert(seen.pages === 1, "skip showed " + seen.pages + " pages");
+  test.assert(seen.tryQuestions === 0, "skip started the practice");
+
+  test.succeed();
+}).maxTicks(300).structureName("e2e:arena").tag("e2e");
+
+registerAsync("E2E", "phonics_sound_table", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2ESoundTable", GameMode.Creative);
+  cleanupOnFinish(test, player);
+
+  await test.idle(5);
+  markIntroDone(player.id);
+
+  const seen = { tables: 0, details: 0, menu: false };
+  setIntroFormDriver((p, ctx) => {
+    if (ctx.kind === "soundTable") {
+      seen.tables++;
+      // first pass opens the first sound, second pass uses the back button
+      return { canceled: false, selection: seen.tables === 1 ? 0 : 10 };
+    }
+    if (ctx.kind === "soundDetail") {
+      seen.details++;
+      return { canceled: false, selection: 2 };
+    }
+    return { canceled: true };
+  }, player.id);
+  setPhonicsFormDriver((p, ctx) => {
+    if (ctx.kind === "menu") {
+      if (!seen.menu) {
+        seen.menu = true;
+        return { canceled: false, selection: 2 };
+      }
+      return { canceled: true };
+    }
+    return { canceled: true };
+  }, player.id);
+
+  openPhonicsMenu(player);
+  const done = await waitFor(test, () => seen.tables >= 2, 200);
+  test.assert(done, "sound table did not return to the list; tables=" + seen.tables);
+  test.assert(seen.details === 1, "sound detail was shown " + seen.details + " times");
+
+  test.succeed();
+}).maxTicks(400).structureName("e2e:arena").tag("e2e");
+
+registerAsync("E2E", "phonics_parent_guide", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2EParentGuide", GameMode.Creative);
+  cleanupOnFinish(test, player);
+
+  await test.idle(5);
+  markIntroDone(player.id);
+
+  const seen = { pages: 0, more: false, menuAfter: false };
+  setIntroFormDriver((p, ctx) => {
+    if (ctx.kind === "parentPage") {
+      seen.pages++;
+      return { canceled: false, selection: ctx.index === 0 ? 1 : 2 };
+    }
+    return { canceled: true };
+  }, player.id);
+  setPhonicsFormDriver((p, ctx) => {
+    if (ctx.kind === "menu") {
+      if (!seen.more) return { canceled: false, selection: 4 };
+      seen.menuAfter = true;
+      return { canceled: true };
+    }
+    if (ctx.kind === "more") {
+      seen.more = true;
+      return { canceled: false, selection: 1 };
+    }
+    return { canceled: true };
+  }, player.id);
+
+  openPhonicsMenu(player);
+  const done = await waitFor(test, () => seen.menuAfter, 200);
+  test.assert(done, "parent guide did not return to the phonics menu");
+  test.assert(seen.pages === 2, "parent guide showed " + seen.pages + " pages");
+  test.assert(isParentRead(player.id), "parent guide flag was not set");
+
+  test.succeed();
+}).maxTicks(400).structureName("e2e:arena").tag("e2e");
+
+registerAsync("E2E", "phonics_stage_one_visible", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2EPhonicsStage", GameMode.Creative);
+  cleanupOnFinish(test, player);
+
+  await test.idle(5);
+  setPlayerStage(player, STAGE_NOUNS);
+  const lesson = getLesson("g1");
+  test.assert(!!lesson, "g1 lesson is missing");
+  markWordsSeen(player.id, lesson.words);
+  CONFIG.quizFirstDelayMinutes = 0;
+  syncQuizState(player.id);
+
+  const entry = getQuizReviewEntry(player.id, reviewKeyForWord(lesson.words[0]));
+  test.assert(!!entry, "phonics word did not join the review state");
+
+  setQuizFormDriver((p, ctx) => ({ canceled: true }), player.id);
+  startQuiz(player);
+  const state = getPhonicsSessionState(player.id);
+  test.assert(!state, "phonics session should be idle");
+  test.assert(isQuizSessionActive(player.id), "stage 1 did not start a review with phonics words");
+
+  test.succeed();
+}).maxTicks(300).structureName("e2e:arena").tag("e2e");
+
+
+registerAsync("E2E", "pickup_situation_fires_on_inventory_change", async (test) => {
+  const player = test.spawnSimulatedPlayer(PLAYER_LOCATION, "E2EPickup", GameMode.Creative);
+  cleanupOnFinish(test, player);
+
+  await test.idle(10);
+  const inventory = player.getComponent("minecraft:inventory");
+  const container = inventory ? inventory.container : null;
+  test.assert(!!container, "no inventory");
+
+  container.addItem(new ItemStack("minecraft:apple", 1));
+  const fired = await waitFor(test, () => hasSituation(player, "first_apple"), 80);
+  test.assert(fired, "pickup situation did not fire");
+
+  test.succeed();
+}).maxTicks(300).structureName("e2e:arena").tag("e2e");
+

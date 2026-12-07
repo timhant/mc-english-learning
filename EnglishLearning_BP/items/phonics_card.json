@@ -1,0 +1,16 @@
+{
+  "format_version": "1.26.10",
+  "minecraft:item": {
+    "description": {
+      "identifier": "eng:phonics_card",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "phonics_card",
+      "minecraft:max_stack_size": 1,
+      "eng:phonics_card_use": {}
+    }
+  }
+}

@@ -23,9 +23,11 @@ export function displayWord(text) {
 }
 
 /**
- * Display English for a catalog item. Phrases are authored in sentence case.
+ * Display English for a catalog item. Phrases and situation lines are authored
+ * in sentence case.
  */
 export function displayItemEn(item) {
   if (!item) return "";
-  return item.type === "phrase" ? String(item.en) : displayWord(item.en);
+  if (item.type === "phrase" || item.type === "sentence") return String(item.en);
+  return displayWord(item.en);
 }

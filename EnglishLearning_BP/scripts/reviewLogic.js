@@ -1,7 +1,7 @@
 // reviewLogic.js - Pure review state, hashing, scheduling and streak logic.
 // This module must not import @minecraft/server. Tests load it in Node.js.
 
-export const STATE_VERSION = 1;
+export const STATE_VERSION = 3;
 export const BOX_MAX = 5;
 
 export const BOX_INTERVALS_MS = Object.freeze([
@@ -29,6 +29,61 @@ export function hashKey(key) {
     h2 = Math.imul(h2 ^ c, 0x85ebca6b) >>> 0;
   }
   return (h1 * 0x200000 + (h2 & 0x1fffff)).toString(36);
+}
+
+/**
+ * Compact 40-bit state key derived from the frozen 53-bit hash.
+ * 10 hex characters, so five bytes fit in the packed format. The mapping is
+ * deterministic, which lets old JSON states migrate without the original keys.
+ */
+export function stateHash(hashText) {
+  const text = String(hashText == null ? "" : hashText);
+  let a = 0x811c9dc5 >>> 0;
+  let b = 0x9e3779b9 >>> 0;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    a = Math.imul(a ^ c, 0x01000193) >>> 0;
+    b = Math.imul(b ^ c, 0x85ebca6b) >>> 0;
+  }
+  return (b & 0xff).toString(16).padStart(2, "0") + a.toString(16).padStart(8, "0");
+}
+
+const BASE64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+export function bytesToBase64(bytes) {
+  let out = "";
+  for (let i = 0; i < bytes.length; i += 3) {
+    const b0 = bytes[i];
+    const b1 = i + 1 < bytes.length ? bytes[i + 1] : 0;
+    const b2 = i + 2 < bytes.length ? bytes[i + 2] : 0;
+    const n = (b0 << 16) | (b1 << 8) | b2;
+    out += BASE64[(n >> 18) & 63];
+    out += BASE64[(n >> 12) & 63];
+    out += BASE64[(n >> 6) & 63];
+    out += BASE64[n & 63];
+  }
+  const remainder = bytes.length % 3;
+  if (remainder === 1) return out.slice(0, -2) + "==";
+  if (remainder === 2) return out.slice(0, -1) + "=";
+  return out;
+}
+
+export function base64ToBytes(text) {
+  const clean = String(text).replace(/=+$/, "");
+  const bytes = [];
+  let buffer = 0;
+  let bits = 0;
+  for (let i = 0; i < clean.length; i++) {
+    const value = BASE64.indexOf(clean[i]);
+    if (value < 0) throw new Error("invalid base64");
+    buffer = ((buffer << 6) | value) & 0xffffff;
+    bits += 6;
+    if (bits >= 8) {
+      bits -= 8;
+      bytes.push((buffer >> bits) & 255);
+    }
+  }
+  return bytes;
 }
 
 export function createState() {
@@ -61,8 +116,56 @@ function parseEntry(value) {
   };
 }
 
+function decodeJsonState(text) {
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch (e) {
+    return null;
+  }
+
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+  if (parsed.v !== 1 && parsed.v !== 2) return null;
+  if (!parsed.s || typeof parsed.s !== "object" || Array.isArray(parsed.s)) return null;
+
+  const s = new Map();
+  for (const hash of Object.keys(parsed.s)) {
+    if (!hash || hash.length > 32) continue;
+    const entry = parseEntry(parsed.s[hash]);
+    if (!entry) continue;
+    s.set(stateHash(hash), entry);
+  }
+  return { v: STATE_VERSION, s };
+}
+
+function decodePackedState(text) {
+  const bytes = base64ToBytes(text.slice(2));
+  const s = new Map();
+  const entrySize = 10;
+  const count = Math.floor(bytes.length / entrySize);
+
+  for (let i = 0; i < count; i++) {
+    const offset = i * entrySize;
+    let hash = "";
+    for (let j = 0; j < 5; j++) {
+      hash += bytes[offset + j].toString(16).padStart(2, "0");
+    }
+    const dueMin =
+      ((bytes[offset + 5] << 24) |
+        (bytes[offset + 6] << 16) |
+        (bytes[offset + 7] << 8) |
+        bytes[offset + 8]) >>>
+      0;
+    const box = Math.max(0, Math.min(BOX_MAX, bytes[offset + 9]));
+    s.set(hash, { box, dueMs: dueMin * 60000 });
+  }
+
+  return { v: STATE_VERSION, s };
+}
+
 /**
  * Decode a stored state string. Every failure mode returns an empty state.
+ * Accepts packed v3, JSON v1/v2, and old array entries.
  */
 export function decodeState(raw) {
   const empty = createState();
@@ -71,36 +174,48 @@ export function decodeState(raw) {
   const text = raw.trim();
   if (!text) return empty;
 
-  let parsed;
-  try {
-    parsed = JSON.parse(text);
-  } catch (e) {
-    return empty;
+  if (text.startsWith("3:")) {
+    try {
+      return decodePackedState(text);
+    } catch (e) {
+      return empty;
+    }
   }
 
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return empty;
-  if (parsed.v !== STATE_VERSION) return empty;
-  if (!parsed.s || typeof parsed.s !== "object" || Array.isArray(parsed.s)) return empty;
-
-  const s = new Map();
-  for (const hash of Object.keys(parsed.s)) {
-    if (!hash || hash.length > 16) continue;
-    const entry = parseEntry(parsed.s[hash]);
-    if (!entry) continue;
-    s.set(hash, entry);
+  if (text.startsWith("{")) {
+    const decoded = decodeJsonState(text);
+    return decoded || empty;
   }
 
-  return { v: STATE_VERSION, s };
+  return empty;
 }
 
 export function encodeState(state) {
-  const s = {};
-  const hashes = Array.from(state.s.keys()).sort();
+  const hashes = Array.from(state.s.keys())
+    .filter((hash) => /^[0-9a-f]{10}$/.test(hash))
+    .sort();
+
+  const bytes = [];
   for (const hash of hashes) {
     const entry = state.s.get(hash);
-    s[hash] = entry.box + ":" + Math.floor(entry.dueMs / 60000);
+    const dueMin = Math.max(
+      0,
+      Math.min(0xffffffff, Math.floor(entry.dueMs / 60000))
+    );
+    const box = Math.max(0, Math.min(255, Math.floor(entry.box)));
+    for (let i = 0; i < 10; i += 2) {
+      bytes.push(parseInt(hash.slice(i, i + 2), 16));
+    }
+    bytes.push(
+      (dueMin >>> 24) & 255,
+      (dueMin >>> 16) & 255,
+      (dueMin >>> 8) & 255,
+      dueMin & 255,
+      box
+    );
   }
-  return JSON.stringify({ v: STATE_VERSION, s });
+
+  return "3:" + bytesToBase64(bytes);
 }
 
 /**
@@ -127,7 +242,7 @@ export function syncLearned(state, catalog, learnedKeys, now, firstDelayMs) {
   const delay = Number.isFinite(firstDelayMs) ? firstDelayMs : BOX_INTERVALS_MS[0];
   const dueMs = now + delay;
   for (const key of learnedKeys) {
-    const item = byKey.get(key);
+    const item = byKey.get(String(key));
     if (!item) continue;
     if (state.s.has(item.hash)) continue;
     state.s.set(item.hash, { box: 0, dueMs });
