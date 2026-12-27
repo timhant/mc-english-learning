@@ -23,14 +23,14 @@ import { levels, getTotalWordCount } from "./vocab/index.js";
 import { getPhraseCount } from "./phraseData.js";
 import { getSituationCount } from "./sentenceData.js";
 
-console.warn("[English Learning v4.10.0] Loading...");
-try { startProximityDetection(); console.warn("[English Learning v4.10.0] Proximity OK"); } catch (e) { console.warn("[English Learning v4.10.0] Proximity FAIL: " + e); }
-try { startSentenceTriggers(); console.warn("[English Learning v4.10.0] Sentences OK"); } catch (e) { console.warn("[English Learning v4.10.0] Sentences FAIL: " + e); }
-try { startBlockLearning(); console.warn("[English Learning v4.10.0] BlockLearn OK"); } catch (e) { console.warn("[English Learning v4.10.0] BlockLearn FAIL: " + e); }
-try { startItemLearning(); console.warn("[English Learning v4.10.0] ItemLearn OK"); } catch (e) { console.warn("[English Learning v4.10.0] ItemLearn FAIL: " + e); }
-try { startPhraseKill(); console.warn("[English Learning v4.10.0] PhraseKill OK"); } catch (e) { console.warn("[English Learning v4.10.0] PhraseKill FAIL: " + e); }
-try { startPhraseEvents(); console.warn("[English Learning v4.10.0] PhraseEvents OK"); } catch (e) { console.warn("[English Learning v4.10.0] PhraseEvents FAIL: " + e); }
-try { startQuizSystem(); console.warn("[English Learning v4.10.0] Quiz OK"); } catch (e) { console.warn("[English Learning v4.10.0] Quiz FAIL: " + e); }
+console.warn("[English Learning v4.10.1] Loading...");
+try { startProximityDetection(); console.warn("[English Learning v4.10.1] Proximity OK"); } catch (e) { console.warn("[English Learning v4.10.1] Proximity FAIL: " + e); }
+try { startSentenceTriggers(); console.warn("[English Learning v4.10.1] Sentences OK"); } catch (e) { console.warn("[English Learning v4.10.1] Sentences FAIL: " + e); }
+try { startBlockLearning(); console.warn("[English Learning v4.10.1] BlockLearn OK"); } catch (e) { console.warn("[English Learning v4.10.1] BlockLearn FAIL: " + e); }
+try { startItemLearning(); console.warn("[English Learning v4.10.1] ItemLearn OK"); } catch (e) { console.warn("[English Learning v4.10.1] ItemLearn FAIL: " + e); }
+try { startPhraseKill(); console.warn("[English Learning v4.10.1] PhraseKill OK"); } catch (e) { console.warn("[English Learning v4.10.1] PhraseKill FAIL: " + e); }
+try { startPhraseEvents(); console.warn("[English Learning v4.10.1] PhraseEvents OK"); } catch (e) { console.warn("[English Learning v4.10.1] PhraseEvents FAIL: " + e); }
+try { startQuizSystem(); console.warn("[English Learning v4.10.1] Quiz OK"); } catch (e) { console.warn("[English Learning v4.10.1] Quiz FAIL: " + e); }
 
 // Custom commands: /eng:words, /eng:sentences, /eng:quiz, /eng:review, /eng:progress, /eng:commands
 try {
@@ -39,7 +39,7 @@ try {
     registerCommands(event.customCommandRegistry);
   });
 } catch (e) {
-  console.warn("[English Learning v4.10.0] Command registration FAIL: " + e);
+  console.warn("[English Learning v4.10.1] Command registration FAIL: " + e);
 }
 
 // Welcome message on first spawn
@@ -62,7 +62,7 @@ world.afterEvents.playerSpawn.subscribe((event) => {
         const progress = getProgress(p);
         const lvl = levels[progress.level - 1];
         const msg = JSON.stringify({ rawtext: [{ text:
-          "§a§l🎓 英语启蒙 English Learning v4.10.0§r\n" +
+          "§a§l🎓 英语启蒙 English Learning v4.10.1§r\n" +
           "§f当前等级: " + lvl.star + " Lv." + progress.level + " " + lvl.nameCn + "§r\n" +
           "§7靠近动物 · 挖/放方块 · 切换手持物品 · 击杀怪物 来学习英语§r\n" +
           "§7学习阶段: " + stageLabel(getEffectiveStage(progress)) + " · /eng:level 修改§r\n" +
@@ -87,16 +87,16 @@ world.afterEvents.playerLeave.subscribe((event) => {
 system.run(() => {
   try {
     const probe = new ItemStack(LEARN_CARD_TYPE, 1);
-    console.warn("[English Learning v4.10.0] Learn card item OK: " + probe.typeId);
+    console.warn("[English Learning v4.10.1] Learn card item OK: " + probe.typeId);
   } catch (e) {
-    console.warn("[English Learning v4.10.0] Quiz book item FAIL: " + e);
+    console.warn("[English Learning v4.10.1] Quiz book item FAIL: " + e);
   }
   try {
     const probe = new ItemStack("eng:quiz_book", 1);
-    console.warn("[English Learning v4.10.0] Legacy book item OK: " + probe.typeId);
+    console.warn("[English Learning v4.10.1] Legacy book item OK: " + probe.typeId);
   } catch (e) {
-    console.warn("[English Learning v4.10.0] Legacy book item FAIL: " + e);
+    console.warn("[English Learning v4.10.1] Legacy book item FAIL: " + e);
   }
 });
 
-console.warn("[English Learning v4.10.0] Addon loaded! 5 levels, " + getTotalWordCount() + " words, " + getPhraseCount() + " phrases, " + getSituationCount() + " situations, " + PHONICS_LESSONS.length + " phonics lessons, " + PHONICS_WORDS.length + " phonics words");
+console.warn("[English Learning v4.10.1] Addon loaded! 5 levels, " + getTotalWordCount() + " words, " + getPhraseCount() + " phrases, " + getSituationCount() + " situations, " + PHONICS_LESSONS.length + " phonics lessons, " + PHONICS_WORDS.length + " phonics words");

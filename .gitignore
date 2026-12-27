@@ -34,3 +34,6 @@ GEMINI.md
 # HyperFrames intro-video project (local only).
 # The published MP4 and GIF live in docs/media/ and stay tracked.
 video/
+
+# Built release packages (uploaded as release assets, not committed).
+dist/
